@@ -2,7 +2,7 @@
 
 **Le moteur d'intelligence, d'expérimentation et d'optimisation de GROUPE TAKATAK.**
 
-**Status / Statut (2026-11-18): Architecture & development foundation — NOT LIVE.**
+**Status / Statut (2026-12-05): Current-main P0 policy rebuilt; draft PR #514 CI running — NOT LIVE.**
 
 This is the **product architecture, coordination and integration-contract repository** for TAKATAK Intelligence OS. The existing [TAKATAK-V1](https://github.com/takatakca/takatak-v1) application remains the deployable dashboard, authority for client accounts, billing and production releases. Do not create a second customer database, login or production environment here.
 
@@ -31,16 +31,18 @@ Unlike a standalone content generator, this loop connects the existing website, 
 
 - **This repository:** durable product decisions, technical contracts, rollout plan and cross-repository mission coordination.
 - **Executable implementation:** [TAKATAK-V1](https://github.com/takatakca/takatak-v1), where the web UI, API, database schemas and runtime should live unless a separately justified service is approved.
-- [V1 tracking issue #334](https://github.com/takatakca/takatak-v1/issues/334) describes the product.
-- [V1 draft PR #335](https://github.com/takatakca/takatak-v1/pull/335) includes the first pure server-side A/B allocation policy, synthetic tests and CI; **not merged or deployed as of this checkpoint**. Its exact-head [GitHub CI #44259072459](https://github.com/takatakca/takatak-v1/actions/runs/44259072459) completed successfully.
-- [Intelligence OS mission #1](https://github.com/takatakca/TAKATAK-Intelligence-OS/issues/1) is the cross-repository roadmap.
+- [Current Intelligence OS mission #2](https://github.com/takatakca/TAKATAK-Intelligence-OS/issues/2) is the canonical cross-repository tracker. Issue #1 is the earlier closed documentation milestone.
+- [V1 implementation issue #512](https://github.com/takatakca/takatak-v1/issues/512) tracks executable work.
+- Historical V1 [PR #335](https://github.com/takatakca/takatak-v1/pull/335) was **closed unmerged on 2026-11-29**; its code is not on main. Fresh-main PR #513 was superseded and closed because main advanced during concurrent work; it was not merged.
+- Current [V1 draft PR #514](https://github.com/takatakca/takatak-v1/pull/514) is based on current main `07da0f1`. It adds a server-only experiment lifecycle/consent/HMAC assignment policy and synthetic QA. Exact-head CI #47579445199 was running at this checkpoint. **No UI/API, DB migration, event persistence, website changes, provider spend or billing; NOT LIVE.**
 
 ## Start here
 
 1. [Architecture and boundaries](docs/ARCHITECTURE.md)
 2. [Implementation roadmap and acceptance](docs/ROADMAP.md)
 3. [Integration contract for V1](docs/INTEGRATION_CONTRACT.md)
-4. [Instructions for collaborating agents](AGENTS.md)
+4. [P1 tenant-safe data model design](docs/DATA_MODEL.md)
+5. [Instructions for collaborating agents](AGENTS.md)
 
 ## Non-negotiable guardrails
 
