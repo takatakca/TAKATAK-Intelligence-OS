@@ -6,7 +6,7 @@ All executable stages belong in existing TAKATAK-V1. No separate auth, client da
 
 | Phase | Deliverable | Acceptance evidence | Current status |
 |---|---|---|---|
-| P0 | First-party experiment lifecycle + allocation policy | Tenant/site/approval/consent gates, synthetic QA, exact-head CI | Current [V1 draft PR #514](https://github.com/takatakca/takatak-v1/pull/514), latest head `898742ce`; exact-head CI #47580576934 queued. Previous head `48808d16` passed typecheck, lint, policy QA and ephemeral PostgreSQL/RLS/tenant-isolation checks; docs-only handoff commits triggered a fresh exact-head run. NOT LIVE |
+| P0 | First-party experiment lifecycle + allocation policy | Tenant/site/approval/consent gates, synthetic QA, exact-head CI | Canonical [V1 draft PR #518](https://github.com/takatakca/takatak-v1/pull/518), base `b8de99f0`, head `3f57ecc7`; exact-head CI #47581148788 queued. Earlier drafts #513/#514 were superseded during concurrent main advancement; NOT LIVE |
 | P1 | Manager experiments UI + audited tenant-owned schema | FR/EN, access checks, verified site, approval lifecycle, RLS and two-workspace tests | Data model and manager UX documented in [DATA_MODEL.md](DATA_MODEL.md) and [EXPERIMENT_MANAGER_UI.md](EXPERIMENT_MANAGER_UI.md); executable schema/UI not built |
 | P2 | Sticky assignments, consent-aware exposure and conversion events | Server validation, idempotency, retention/deletion, statistical uncertainty | Not built/verified |
 | P3 | TAKBOT growth recommendations | Read-only verified analytics/SEO/creative evidence, cited provenance, central credit metering and human approval | Not built/verified |
@@ -16,8 +16,8 @@ All executable stages belong in existing TAKATAK-V1. No separate auth, client da
 ## Historical correction
 
 - V1 PR #335 was closed **unmerged** on 2026-11-29; its code is absent from main.
-- Fresh-main PR #513 was superseded and closed because V1 main advanced during concurrent work; it was not merged.
-- Current PR #514 was recreated from updated V1 main `07da0f1`. It remains a draft. Do not report P0 as merged or live until exact-head CI and review complete.
+- Fresh-main PRs #513 and #514 were superseded and closed because V1 main advanced during concurrent work; neither was merged.
+- Canonical PR #518 was recreated from updated V1 main `b8de99f0`. It remains a draft. Do not report P0 as merged or live until exact-head CI and review complete.
 
 ## Immediate next actions
 
