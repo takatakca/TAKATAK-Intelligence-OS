@@ -42,7 +42,8 @@ Unlike a standalone content generator, this loop connects the existing website, 
 2. [Implementation roadmap and acceptance](docs/ROADMAP.md)
 3. [Integration contract for V1](docs/INTEGRATION_CONTRACT.md)
 4. [P1 tenant-safe data model design](docs/DATA_MODEL.md)
-5. [Instructions for collaborating agents](AGENTS.md)
+5. [P1 experiment manager UI specification](docs/EXPERIMENT_MANAGER_UI.md)
+6. [Instructions for collaborating agents](AGENTS.md)
 
 ## Non-negotiable guardrails
 
