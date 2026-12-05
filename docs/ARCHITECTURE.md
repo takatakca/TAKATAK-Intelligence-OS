@@ -1,6 +1,6 @@
 # Architecture — TAKATAK Intelligence OS
 
-## Decision ADR-001 (2026-11-18): first-party intelligence inside existing TAKATAK-V1
+## Decision ADR-001 (2026-11-18, reaffirmed 2026-12-05): first-party intelligence inside existing TAKATAK-V1
 
 **Decision:** This repository owns the product specification and cross-repository contracts. `takatak-v1` owns the executable APIs, dashboard, customer authorization, data model, billing, provider connections and its existing Coolify deployment. A separately deployed service must be justified by a concrete scaling/security bottleneck and approved explicitly; it must not duplicate client identity or payment authority.
 
@@ -33,7 +33,7 @@ Authenticated TAKATAK client / manager (FR/EN)
 1. **Identity & access:** resolve active client ID, permissions and roles from V1 server session; never permit client-supplied identity, storage credentials or hidden cross-workspace queries.
 2. **Experiments:** immutable/controlled revisions; explicit review approval; state machine `draft → approved → running → paused/completed` with a global server kill switch.
 3. **Targeting:** first-party, owner-verified sites and only allowlisted editable content surfaces (e.g., headings, CTA copy); no arbitrary JavaScript, remote snippets, DNS writes or unrestricted CSS.
-4. **Assignment:** server-defined flags, audience consent, pseudonymous IDs and sticky assignment persistence. The current P0 HMAC helper in [V1 PR #335](https://github.com/takatakca/takatak-v1/pull/335) is a *policy prototype*, not production visitor delivery.
+4. **Assignment:** server-defined flags, audience consent, pseudonymous IDs and sticky assignment persistence. The current P0 server-only lifecycle/assignment policy is proposed in [V1 draft PR #514](https://github.com/takatakca/takatak-v1/pull/514). It requires active tenant, verified site, revision-bound approval, explicit consent and server HMAC, but is not connected to a route or production visitor delivery. Historical PR #335 was closed unmerged; PR #513 was superseded before review.
 5. **Measurement:** signed/idempotent exposure and conversion events, typed goals, safe attribution windows, consent/retention rules, traffic caps and explicit uncertainty. Never manufacture revenue or statistical certainty.
 6. **AI:** use existing TAKBOT and central provider/credit store; suggestions remain proposals, each identifying underlying data and costs. Approvals for writing, publishing, ads and provider billing are separate.
 7. **Operations:** exact-head CI, protected reviewed migrations, real production canary, metric checks, rollback and served-SHA verification. No staging infrastructure.
@@ -51,4 +51,4 @@ Full Optimizely feature parity, an independent customer CMS, omnichannel profile
 - Kill switch and rollback must be available even if AI systems/providers fail.
 - Secrets and customer personal data never go into this public planning repository.
 
-**Evidence status:** documents and V1 P0 code exist; dashboard, events, schema and production launch are not verified implemented.
+**Evidence status (2026-12-05):** architecture and P1 data-model design are documented; V1 PR #514 is draft with exact-head CI running; dashboard, event persistence, database schema and production launch are not implemented or verified.
