@@ -4,7 +4,7 @@ This is the independent planning/architecture repository, **not a separate clien
 
 Before action:
 1. Read README, docs/ARCHITECTURE.md, docs/ROADMAP.md and docs/INTEGRATION_CONTRACT.md.
-2. Consult linked V1 project issue #334, PR #335 (or successors), current V1 AGENTS.md, WORKLOG.md, latest main and open PRs.
+2. Consult linked V1 project issue #512, current V1 PR #514 (or successor), current V1 AGENTS.md, WORKLOG.md, latest main and open PRs. Historical #335 is closed unmerged and #513 was superseded; do not treat either as merged.
 3. Check TAKATAK shared agent board https://github.com/takatakca/foodhubca/issues/105 to prevent conflicts.
 4. Record source-only vs CI-green vs merged vs verified-live honestly and link exact evidence.
 
