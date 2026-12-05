@@ -7,7 +7,7 @@ All executable stages belong in existing TAKATAK-V1. No separate auth, client da
 | Phase | Deliverable | Acceptance evidence | Current status |
 |---|---|---|---|
 | P0 | First-party experiment lifecycle + allocation policy | Tenant/site/approval/consent gates, synthetic QA, exact-head CI | Current [V1 draft PR #514](https://github.com/takatakca/takatak-v1/pull/514), latest head `898742ce`; exact-head CI #47580576934 queued. Previous head `48808d16` passed typecheck, lint, policy QA and ephemeral PostgreSQL/RLS/tenant-isolation checks; docs-only handoff commits triggered a fresh exact-head run. NOT LIVE |
-| P1 | Manager experiments UI + audited tenant-owned schema | FR/EN, access checks, verified site, approval lifecycle, RLS and two-workspace tests | Data model design completed in [DATA_MODEL.md](DATA_MODEL.md); executable schema/UI not built |
+| P1 | Manager experiments UI + audited tenant-owned schema | FR/EN, access checks, verified site, approval lifecycle, RLS and two-workspace tests | Data model and manager UX documented in [DATA_MODEL.md](DATA_MODEL.md) and [EXPERIMENT_MANAGER_UI.md](EXPERIMENT_MANAGER_UI.md); executable schema/UI not built |
 | P2 | Sticky assignments, consent-aware exposure and conversion events | Server validation, idempotency, retention/deletion, statistical uncertainty | Not built/verified |
 | P3 | TAKBOT growth recommendations | Read-only verified analytics/SEO/creative evidence, cited provenance, central credit metering and human approval | Not built/verified |
 | P4 | First controlled live website experiment | One owner-verified site, kill switch, rollback, actual Coolify SHA and two-tenant smoke | Not built/verified |
