@@ -34,7 +34,7 @@ The policy requires:
 - an opaque UUID subject issued only after consent, and a private HMAC secret of at least 32 bytes;
 - 2–5 variants with unique keys, exactly one control and weights totaling 10000 basis points.
 
-The output contains only experiment/revision/variant and an HMAC assignment-key hash. The helper performs no I/O and is not connected to a route or site adapter. Exact-head CI #47579706306 is running on head `48808d16` after a focused type-narrowing fix; prior run #47579445199 exposed that issue. **This is not a live A/B service.**
+The output contains only experiment/revision/variant and an HMAC assignment-key hash. The helper performs no I/O and is not connected to a route or site adapter. Exact-head CI #47580576934 is queued on latest head `898742ce`. Previous head `48808d16` passed typecheck, lint, policy QA and ephemeral PostgreSQL/RLS/tenant-isolation checks; documentation-only handoff updates triggered a fresh exact-head run. **This is not a live A/B service.**
 
 ## 4. P1 proposed relational model
 
