@@ -34,7 +34,7 @@ Unlike a standalone content generator, this loop connects the existing website, 
 - [Current Intelligence OS mission #2](https://github.com/takatakca/TAKATAK-Intelligence-OS/issues/2) is the canonical cross-repository tracker. Issue #1 is the earlier closed documentation milestone.
 - [V1 implementation issue #512](https://github.com/takatakca/takatak-v1/issues/512) tracks executable work.
 - Historical V1 [PR #335](https://github.com/takatakca/takatak-v1/pull/335) was **closed unmerged on 2026-11-29**; its code is not on main. Fresh-main PR #513 was superseded and closed because main advanced during concurrent work; it was not merged.
-- Current [V1 draft PR #514](https://github.com/takatakca/takatak-v1/pull/514) is based on current main `07da0f1`, head `48808d16`. It adds a server-only experiment lifecycle/consent/HMAC assignment policy and synthetic QA. Exact-head CI #47579706306 is running after a focused TypeScript correction; prior run #47579445199 caught that type issue. **No UI/API, DB migration, event persistence, website changes, provider spend or billing; NOT LIVE.**
+- Current [V1 draft PR #514](https://github.com/takatakca/takatak-v1/pull/514) is based on current main `07da0f1`, latest head `898742ce`. It adds a server-only experiment lifecycle/consent/HMAC assignment policy and synthetic QA. Exact-head CI #47580576934 is queued; previous head `48808d16` passed TypeScript, ESLint, policy QA and ephemeral PostgreSQL/RLS/tenant-isolation checks before documentation-only handoff updates. **No UI/API, DB migration, event persistence, website changes, provider spend or billing; NOT LIVE.**
 
 ## Start here
 
