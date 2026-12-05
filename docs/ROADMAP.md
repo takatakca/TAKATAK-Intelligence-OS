@@ -1,28 +1,37 @@
 # Execution roadmap — TAKATAK Intelligence OS
 
-Date: 2026-11-18. Product coordination issue: [#1](https://github.com/takatakca/TAKATAK-Intelligence-OS/issues/1).
-All stages target V1's existing production application with feature flags OFF until their release gates are met.
+Date: 2026-12-05. Canonical tracker: [issue #2](https://github.com/takatakca/TAKATAK-Intelligence-OS/issues/2). V1 implementation: [issue #512](https://github.com/takatakca/takatak-v1/issues/512).
 
-| Phase | Deliverable | Acceptance evidence | Status |
+All executable stages belong in existing TAKATAK-V1. No separate auth, client database, billing ledger, hosting platform or staging environment.
+
+| Phase | Deliverable | Acceptance evidence | Current status |
 |---|---|---|---|
-| P0 | Safe first-party assignment policy + architecture | Source reviewed, tenant isolation tests, exact-head CI | V1 [draft PR #335](https://github.com/takatakca/takatak-v1/pull/335); [CI #44259072459](https://github.com/takatakca/takatak-v1/actions/runs/44259072459) passed; NOT LIVE |
-| P1 | Manager experiments UI & approved lifecycle | FR/EN, access checks, workspace isolation, lifecycle audit | Not built/verified |
-| P2 | Privacy-aware events, sticky assignment & conversion reporting | Server validation, idempotency, tests, credible uncertainty | Not built/verified |
-| P3 | TAKBOT-powered SEO/conversion recommendations | Read-only evidence, cited source data, spending controls, human-reviewed drafts | Not built/verified |
-| P4 | First controlled live website experiment | Owner-verified site, rollback, kill switch, Coolify exact served SHA and two-client smoke | Not built/verified |
-| P5 | Repeatable approved optimization/personalization | Consent-aware targeting, accurate reporting and approval workflows | Not built/verified |
+| P0 | First-party experiment lifecycle + allocation policy | Tenant/site/approval/consent gates, synthetic QA, exact-head CI | Current [V1 draft PR #514](https://github.com/takatakca/takatak-v1/pull/514); CI #47579445199 running at checkpoint; NOT LIVE |
+| P1 | Manager experiments UI + audited tenant-owned schema | FR/EN, access checks, verified site, approval lifecycle, RLS and two-workspace tests | Data model design completed in [DATA_MODEL.md](DATA_MODEL.md); executable schema/UI not built |
+| P2 | Sticky assignments, consent-aware exposure and conversion events | Server validation, idempotency, retention/deletion, statistical uncertainty | Not built/verified |
+| P3 | TAKBOT growth recommendations | Read-only verified analytics/SEO/creative evidence, cited provenance, central credit metering and human approval | Not built/verified |
+| P4 | First controlled live website experiment | One owner-verified site, kill switch, rollback, actual Coolify SHA and two-tenant smoke | Not built/verified |
+| P5 | Repeatable approved optimization/personalization | Consent-aware targeting, accurate reports, approval and rollback | Not built/verified |
 
-## Immediate next action
+## Historical correction
 
-1. Review exact-green P0 draft PR #335; merge only reviewed source after checking current V1 main and coordination board.
-2. Design P1 schema with FK/RLS, permission matrix, launch/kill audit and migration plan. **Before modifying a real DB**, verify protected backup and review affected data.
-3. Implement P1 user interface and APIs in V1 behind server-only false-by-default flags; never expose arbitrary website scripts.
-4. Add P2 events, conversion goals and consent-aware sticky assignment before any visitor experiment traffic.
-5. Complete P3 & P4 progressively, with real production verification rather than presumed deployment.
+- V1 PR #335 was closed **unmerged** on 2026-11-29; its code is absent from main.
+- Fresh-main PR #513 was superseded and closed because V1 main advanced during concurrent work; it was not merged.
+- Current PR #514 was recreated from updated V1 main `07da0f1`. It remains a draft. Do not report P0 as merged or live until exact-head CI and review complete.
 
-## Work coordination
+## Immediate next actions
 
-- Read V1 `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, current GitHub CI and open PRs before touching V1 code.
-- Multi-agent board: https://github.com/takatakca/foodhubca/issues/105.
-- Separate this roadmap repository from the executable V1 source to avoid conflicting dashboard changes. Keep cross-repo issue links and explicit statuses.
-- Status labels: `planned`, `source-only`, `CI-green`, `merged`, `runtime-verified`. Never label LIVE without last status.
+1. Finish exact-head CI for V1 PR #514 and inspect every result; correct any test/type/lint/build failures on the same branch.
+2. Obtain review, reconcile against current main and merge only the reviewed exact head.
+3. Implement P1 additive Prisma models, composite tenant/site foreign keys, audit and RLS in V1. Use disposable CI PostgreSQL tests only; before any production migration, verify a protected backup and rollback.
+4. Implement manager UI and server actions with current V1 AUTH, `manage_services` and `approve_content` permissions. Never accept tenant, approver or site ownership from the browser.
+5. Implement P2 consent-aware sticky assignment persistence and idempotent exposure/conversion events before website visitor traffic is touched.
+6. Connect TAKBOT for recommendations only after measured data exists; charge through existing AI credits and require approval for edits/publishing/ads.
+7. Enable one real pilot only after site ownership, consent, kill switch, rollback and Coolify-served SHA are verified.
+
+## Coordination
+
+- Read V1 `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`, latest main and open PRs before touching V1.
+- Shared agent board: https://github.com/takatakca/foodhubca/issues/105.
+- Preserve other active agents' changes; rebase onto fresh main if it advances.
+- Status labels: `planned`, `source-only`, `CI-green`, `merged`, `runtime-verified`. Never label LIVE without exact served-SHA and client-level evidence.
