@@ -59,7 +59,13 @@ Exact sequence, once authorized:
    - A second audit run passes.
 7. **Rollback, if needed and before any data exists.** Drop the six tables, the two guard functions, the three enums and the index `analytics_sites_id_clientId_key`, all within one owner-approved transaction. Nothing else is touched.
 
-## 5. What stays off
+## 5. Owner action C — enable P1b after the migration
+
+1. Merge #534 (stacked on #533) after #533 is merged and the migration is applied and verified. Re-run exact-head CI first.
+2. Set the application environment variable `TAKATAK_EXPERIMENTS_MANAGER=on` in Coolify for takatak.ca (name only), then redeploy.
+3. Verify live: `X-TAKATAK-Release` equals the merged `main` SHA. A manager can open `/dashboard/growth/experiments` and create one draft on a domain-verified site; the draft shows 0% traffic and one `created` audit row. Without the variable, the page returns 404.
+
+## 6. What stays off
 
 The work in sections 1–4 adds no visible route, manager UI, event collection, website snippet, provider spend or billing. P1b (the manager UI) starts after section 4, or as a draft stacked on #533 that stays behind a default-OFF flag.
 

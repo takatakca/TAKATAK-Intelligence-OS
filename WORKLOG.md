@@ -1,5 +1,16 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-06 21:50 UTC (16:50 HNE) — P1b écran gestionnaire en draft PR #534, CI verte — Taktak
+
+- Branche `taktak/intelligence-p1b-manager-20261206`, empilée sur #533. Service serveur (liste + création de brouillon), action, page `/dashboard/growth/experiments` FR/EN, drapeau `TAKATAK_EXPERIMENTS_MANAGER` désactivé par défaut (404).
+- Règles : site actif **et** domaine vérifié du même espace, restriction de marque respectée, 0 % du trafic, ligne d'audit `created` dans la même transaction.
+- Tests ajoutés à `qa:growth-experiments-db` (drapeau, entrées, site non vérifié, inter-clients, marque, audit, liste par client).
+- [Draft PR #534](https://github.com/takatakca/takatak-v1/pull/534) : CI exacte [run 47703806482](https://github.com/takatakca/takatak-v1/actions/runs/47703806482) success 146/146, ligne « P1b draft service … PASS ».
+- Runbook : section 5 (activation P1b après migration).
+- Rien fusionné, rien appliqué, rien activé en production. Approbation/lancement = P2.
+
+— Taktak
+
 ## 2026-12-06 21:25 UTC (16:25 HNE) — P0 servi en production ; runbook go-live ; triage CI — Taktak
 
 ### Vérifié en direct
