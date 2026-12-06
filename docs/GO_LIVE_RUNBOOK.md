@@ -1,0 +1,66 @@
+# Go-live runbook — TAKATAK V1 (Intelligence OS slices)
+
+Prepared 2026-12-06 by **Taktak**. Names only: no secret value, token, password or database URL belongs in this public repository, in an issue, or on the agent board.
+
+## 1. Verified live state (2026-12-06 21:20 UTC)
+
+| Item | Value | Evidence |
+| --- | --- | --- |
+| V1 `main` | `3af9ba0dcae871c604a559246eda3a4d006af60b` | GitHub API |
+| Served release (`X-TAKATAK-Release` on `takatak.ca/api/health/ready`) | `3af9ba0dcae871c604a559246eda3a4d006af60b` | [GUARDIAN run 47703260090](https://github.com/takatakca/takatak-v1/actions/runs/47703260090): all public checks OK, readiness "database and Supabase ok" |
+| P0 experiment policy (#518, `bda69652`) | **Served** (ancestor of `3af9ba0d`) | same run. P0 is a default-OFF server helper with no route, so it changes no visible behaviour |
+| P1a schema (draft PR #533) | **Not merged, not applied** | PR head `7ea27129`, `mergeable_state=clean`, exact-head CI green (run 47691124673) |
+
+Production moved from `7dbaae67` (18:40 UTC) to `3af9ba0d` (seen 19:37 UTC) **outside** the GitHub deploy workflow: every `TAKATAK Coolify production deploy` run on `bda69652` and `3af9ba0d` failed or was skipped. The release was therefore triggered from Coolify itself.
+
+## 2. Owner action A — automatic deploy from GitHub (Matt)
+
+The workflow `.github/workflows/coolify-production-deploy.yml` runs after green CI on a push to `main`. It reads two **environment secrets** and refuses to run without them (fail-closed, no fallback).
+
+Where to set them: GitHub → `takatakca/takatak-v1` → **Settings → Environments → `production` → Environment secrets → Add secret**. Set them on the `production` environment, not as repository secrets: the job declares `environment: production`.
+
+| Secret name | What it must contain | Guard in the workflow |
+| --- | --- | --- |
+| `COOLIFY_TAKATAK_DEPLOY_WEBHOOK` | The deploy webhook URL that Coolify shows for the takatak.ca application (VPS1 application `lt05flq7furdzxfqtmfmujek` per V1 `docs/DEPLOYMENT.md`; confirm the UUID in Coolify before copying) | Must start with `https://coolify.takatak.ca/api/v1/deploy`, otherwise the job stops |
+| `COOLIFY_TAKATAK_API_TOKEN` | A Coolify API token allowed to deploy that application, created in Coolify's API token settings | Sent as `Authorization: Bearer …`; never printed |
+
+Verification after setting them (no new code needed):
+1. The next push to `main` (or re-run the latest failed `TAKATAK Coolify production deploy` run) should pass the step "Request Coolify deploy from exact main source".
+2. The workflow then polls readiness until `X-TAKATAK-Release` equals the CI-verified SHA.
+3. Independent check: dispatch `GUARDIAN public smoke` and confirm `apex_release` shows the expected `main` SHA.
+
+Until then, a release only goes live if someone deploys from Coolify by hand, and an agent cannot do it from a session that has no browser.
+
+## 3. CI triage on `bda69652` / `3af9ba0d`
+
+| Failing check | Cause (from the logs) | New with #518? | Owner of the fix |
+| --- | --- | --- | --- |
+| TAKATAK Coolify production deploy | `Production deploy blocked: set COOLIFY_TAKATAK_DEPLOY_WEBHOOK and COOLIFY_TAKATAK_API_TOKEN in the GitHub production environment` | No; it was the same on `7dbaae67` | Matt (section 2) |
+| Reconcile staging migrations (audit) | `Staging has applied Prisma migrations missing from this checkout: 20261201010000_workspace_files` | No; it also failed on `7dbaae67` (run 47668920517) | Owner. The staging database holds a record from an earlier workspace-files attempt; the current proposal (#519) uses a different name, `20261201233500_workspace_files`. Resolve it together with #519: remove or rename the stale record in staging under an owner-approved procedure, or land #519 with a matching name. No agent writes to staging or production databases without approval. |
+
+CI, artifact validation and GUARDIAN are green on `3af9ba0d`.
+
+## 4. Owner action B — P1a migration (draft PR #533)
+
+The migration is **source-only**. Never add it to the approved list or run `apply` without Matt's explicit authorization and a verified protected backup (the same rule as #519).
+
+Blocker found on 2026-12-06: the last manual production reconcile run ([46775651069](https://github.com/takatakca/takatak-v1/actions/runs/46775651069), 2026-12-02) failed with `TAKATAK_PRODUCTION_DATABASE_URL secret is missing`. Push-triggered audits only warn and skip in that case. Production migrations therefore cannot be audited or applied from GitHub until the owner restores that secret.
+
+Exact sequence, once authorized:
+1. **Backup.** Take and verify a protected production backup, then record the backup reference privately (never here).
+2. **Secret.** Make sure `TAKATAK_PRODUCTION_DATABASE_URL` exists for `takatakca/takatak-v1` Actions (name only).
+3. **Approve in code.** In PR #533, append `"20261206190000_growth_experiments_p1"` to `APPROVED_DEPLOY_MIGRATIONS` in `scripts/reconcile-production-migrations.mjs`, with a comment naming the approval date and the backup check. Wait for exact-head CI to go green.
+4. **Merge** #533. The push audit runs in `audit` mode only.
+5. **Apply.** Actions → `Reconcile TAKATAK production migrations` → Run workflow on `main`, `confirm_project_ref` = the production project ref, `apply` = true.
+6. **Verify (read-only):**
+   - The six `growth_experiment*` tables exist with `relrowsecurity = true`.
+   - `information_schema.role_table_grants` lists no `anon`, `authenticated` or `PUBLIC` grants on them.
+   - The index `analytics_sites_id_clientId_key` exists.
+   - A second audit run passes.
+7. **Rollback, if needed and before any data exists.** Drop the six tables, the two guard functions, the three enums and the index `analytics_sites_id_clientId_key`, all within one owner-approved transaction. Nothing else is touched.
+
+## 5. What stays off
+
+The work in sections 1–4 adds no visible route, manager UI, event collection, website snippet, provider spend or billing. P1b (the manager UI) starts after section 4, or as a draft stacked on #533 that stays behind a default-OFF flag.
+
+— Taktak

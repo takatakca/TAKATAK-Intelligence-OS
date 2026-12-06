@@ -1,5 +1,18 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-06 21:25 UTC (16:25 HNE) — P0 servi en production ; runbook go-live ; triage CI — Taktak
+
+### Vérifié en direct
+- Main V1 `3af9ba0d`. GUARDIAN [run 47703260090](https://github.com/takatakca/takatak-v1/actions/runs/47703260090) : `X-TAKATAK-Release` = `3af9ba0dcae871c604a559246eda3a4d006af60b`, readiness base + Supabase OK, tous les contrôles publics OK. #518 (`bda69652`) est donc **servi** (helper désactivé, aucune route).
+- Ce déploiement est passé par Coolify directement : le workflow GitHub de déploiement a échoué/sauté sur `bda69652` et `3af9ba0d` (secrets manquants).
+- Triage CI : (1) déploiement Coolify — secrets `COOLIFY_TAKATAK_DEPLOY_WEBHOOK` / `COOLIFY_TAKATAK_API_TOKEN` absents de l'environnement `production` ; (2) réconciliation staging — staging contient l'enregistrement `20261201010000_workspace_files` absent du code (ancienne tentative workspace-files ; #519 utilise `20261201233500`). Les deux échouaient déjà sur `7dbaae67` : aucun n'est causé par #518.
+- Nouveau blocage : la réconciliation production manuelle du 2 déc. (run 46775651069) a échoué faute du secret `TAKATAK_PRODUCTION_DATABASE_URL`.
+
+### Fait
+- [docs/GO_LIVE_RUNBOOK.md](docs/GO_LIVE_RUNBOOK.md) : où poser chaque secret (noms seulement), vérification, triage, séquence exacte de migration P1a avec sauvegarde, vérification et retour arrière.
+
+— Taktak
+
 ## 2026-12-06 19:30 UTC (14:30 HNE) — P1a schéma en PR brouillon #533, CI verte — Taktak
 
 ### Avant

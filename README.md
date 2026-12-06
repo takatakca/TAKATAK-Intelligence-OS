@@ -2,7 +2,7 @@
 
 **Le moteur d'intelligence, d'expérimentation et d'optimisation de GROUPE TAKATAK.**
 
-**Status / Statut (2026-12-06 18:45 UTC): P0 policy MERGED in V1 main `bda696520f43dd738db7aa5b3ea8ef7016271edd` ([PR #518](https://github.com/takatakca/takatak-v1/pull/518), exact-head CI 47683591165 145/145; main CI 47684800146 green). NOT LIVE yet: GUARDIAN probe at 18:40 UTC shows production still serving `7dbaae67b5df7caa08aee15a829e43c7fbf279f1`; the Coolify deploy workflow fails closed because the owner-side secrets `COOLIFY_TAKATAK_DEPLOY_WEBHOOK` / `COOLIFY_TAKATAK_API_TOKEN` are not set. Even once served, P0 is a default-OFF helper with no route.**
+**Status / Statut (2026-12-06 21:20 UTC): P0 policy SERVED in production — `X-TAKATAK-Release` = V1 main `3af9ba0dcae871c604a559246eda3a4d006af60b` (contains #518 `bda69652`), [GUARDIAN run 47703260090](https://github.com/takatakca/takatak-v1/actions/runs/47703260090) all checks OK. P0 is a default-OFF helper with no route. P1a schema: draft PR #533, CI-green, owner-gated (not applied). Go-live and migration steps: [docs/GO_LIVE_RUNBOOK.md](docs/GO_LIVE_RUNBOOK.md).**
 
 This is the **product architecture, coordination and integration-contract repository** for TAKATAK Intelligence OS. The existing [TAKATAK-V1](https://github.com/takatakca/takatak-v1) application remains the deployable dashboard, authority for client accounts, billing and production releases. Do not create a second customer database, login or production environment here.
 
