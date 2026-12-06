@@ -2,7 +2,7 @@
 
 **Le moteur d'intelligence, d'expérimentation et d'optimisation de GROUPE TAKATAK.**
 
-**Status / Statut (2026-12-06 04:10 UTC): P0 policy in V1 PR #518 — open, unmerged, `mergeable_state=clean`, exact-head CI GREEN for head `106af820be167c405ff7dd72b13ba6fec8e8eb98` on base `685433e66bde62af98b250761ff54294c3917abe` ([CI run 47606051942](https://github.com/takatakca/takatak-v1/actions/runs/47606051942), job `linux-quality-and-artifact` 144/144). Source-only + CI-green; NOT merged, NOT LIVE.**
+**Status / Statut (2026-12-06 18:45 UTC): P0 policy MERGED in V1 main `bda696520f43dd738db7aa5b3ea8ef7016271edd` ([PR #518](https://github.com/takatakca/takatak-v1/pull/518), exact-head CI 47683591165 145/145; main CI 47684800146 green). NOT LIVE yet: GUARDIAN probe at 18:40 UTC shows production still serving `7dbaae67b5df7caa08aee15a829e43c7fbf279f1`; the Coolify deploy workflow fails closed because the owner-side secrets `COOLIFY_TAKATAK_DEPLOY_WEBHOOK` / `COOLIFY_TAKATAK_API_TOKEN` are not set. Even once served, P0 is a default-OFF helper with no route.**
 
 This is the **product architecture, coordination and integration-contract repository** for TAKATAK Intelligence OS. The existing [TAKATAK-V1](https://github.com/takatakca/takatak-v1) application remains the deployable dashboard, authority for client accounts, billing and production releases. Do not create a second customer database, login or production environment here.
 

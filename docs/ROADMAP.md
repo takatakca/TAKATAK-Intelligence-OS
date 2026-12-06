@@ -6,7 +6,7 @@ All executable stages belong in existing TAKATAK-V1. No separate auth, client da
 
 | Phase | Deliverable | Acceptance evidence | Current status |
 |---|---|---|---|
-| P0 | First-party experiment lifecycle + allocation policy | Tenant/site/approval/consent gates, synthetic QA, exact-head CI | **CI-green, unmerged.** [V1 PR #518](https://github.com/takatakca/takatak-v1/pull/518): head `106af820be167c405ff7dd72b13ba6fec8e8eb98`, base `685433e66bde62af98b250761ff54294c3917abe`, `mergeable_state=clean`; exact-head [CI run 47606051942](https://github.com/takatakca/takatak-v1/actions/runs/47606051942) success 144/144. Merge pending Matt's approval; NOT LIVE |
+| P0 | First-party experiment lifecycle + allocation policy | Tenant/site/approval/consent gates, synthetic QA, exact-head CI | **Merged** into V1 main `bda696520f43dd738db7aa5b3ea8ef7016271edd` via [PR #518](https://github.com/takatakca/takatak-v1/pull/518) (CI green before and after merge). Not yet served: production at `7dbaae67` (GUARDIAN 18:40 UTC); deploy blocked on owner Coolify secrets |
 | P1 | Manager experiments UI + audited tenant-owned schema | FR/EN, access checks, verified site, approval lifecycle, RLS and two-workspace tests | Data model and manager UX documented in [DATA_MODEL.md](DATA_MODEL.md) and [EXPERIMENT_MANAGER_UI.md](EXPERIMENT_MANAGER_UI.md); executable schema/UI not built |
 | P2 | Sticky assignments, consent-aware exposure and conversion events | Server validation, idempotency, retention/deletion, statistical uncertainty | Not built/verified |
 | P3 | TAKBOT growth recommendations | Read-only verified analytics/SEO/creative evidence, cited provenance, central credit metering and human approval | Not built/verified |
@@ -21,8 +21,8 @@ All executable stages belong in existing TAKATAK-V1. No separate auth, client da
 
 ## Immediate next actions
 
-1. **Merge PR #518** once Matt approves (exact head `106af820be167c405ff7dd72b13ba6fec8e8eb98` is CI-green and clean against main `685433e66bde62af98b250761ff54294c3917abe`). If main advances first, merge main into the branch again (no force-push) and re-run exact-head CI.
-2. After merge, record the merged main SHA here. P0 is a pure helper with no route; merging it does not make anything LIVE.
+1. **Owner (Matt):** set `COOLIFY_TAKATAK_DEPLOY_WEBHOOK` and `COOLIFY_TAKATAK_API_TOKEN` in the GitHub `production` environment of takatak-v1 (or deploy main from Coolify), then confirm `X-TAKATAK-Release` equals the main SHA.
+2. **P1 (schema + manager UI) is owner-gated:** it adds a production Prisma migration. The 2026-12-06 finalization (V1 #530/#519) parks every production migration until Matt authorizes it with verified backup; the staging-migration reconcile workflow is also failing on main. Do not start P1 migrations without that authorization.
 3. Implement P1 additive Prisma models, composite tenant/site foreign keys, audit and RLS in V1. Use disposable CI PostgreSQL tests only; before any production migration, verify a protected backup and rollback.
 4. Implement manager UI and server actions with current V1 AUTH, `manage_services` and `approve_content` permissions. Never accept tenant, approver or site ownership from the browser.
 5. Implement P2 consent-aware sticky assignment persistence and idempotent exposure/conversion events before website visitor traffic is touched.

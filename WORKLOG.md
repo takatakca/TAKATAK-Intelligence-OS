@@ -1,5 +1,28 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-06 18:45 UTC (13:45 HNE) — Finalisation : PR #518 fusionnée ; LIVE bloqué — Taktak
+
+### Avant
+- Ordre de Matt (finalisation 2026-12-06) : fusionner #518 si tout est vert. Main V1 avait avancé à `7dbaae67` (#530, qui avait mis #518 de côté).
+- Production vérifiée (GUARDIAN run 47683677609, 18:11 UTC) : sert `7dbaae67`, base + Supabase OK.
+
+### Pendant
+- Main `7dbaae67` fusionné dans la branche (conflit WORKLOG seul, sans force-push) → tête `b5b1a958`.
+- CI exacte 47683591165 : success 145/145 ; `mergeable_state=clean`, base = main.
+- Fusion squash de #518 → main V1 **`bda696520f43dd738db7aa5b3ea8ef7016271edd`**.
+
+### Après — vérifié en direct
+- CI main 47684800146 : success. Validation d'artefact 47686084460 : success.
+- Déploiement Coolify 47686084539 : **échec volontaire (fail-closed)** — secrets `COOLIFY_TAKATAK_DEPLOY_WEBHOOK` / `COOLIFY_TAKATAK_API_TOKEN` absents de l'environnement GitHub `production`.
+- GUARDIAN 18:40 UTC : production sert toujours **`7dbaae67`** → #518 **NON LIVE**.
+- Aucun navigateur connecté dans cette session pour agir dans Coolify.
+
+### Blocages (Matt)
+1. Poser les deux secrets Coolify (ou déployer main depuis Coolify) ; ensuite vérifier `X-TAKATAK-Release = bda696520f43dd738db7aa5b3ea8ef7016271edd`.
+2. P1 (migration Prisma + UI) : migration de production — en attente de l'autorisation de Matt et d'une sauvegarde vérifiée (même règle que #519).
+
+— Taktak
+
 ## 2026-12-06 04:10 UTC (2026-12-05 23:10 HNE) — PR #518 débloquée, CI exacte verte — Taktak
 
 ### Avant
