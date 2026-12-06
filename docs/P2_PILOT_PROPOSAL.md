@@ -4,7 +4,10 @@ Prepared 2026-12-06 by **Taktak**. This is a **proposal**: nothing is decided, b
 
 Options background: [CONSENT_OPTIONS.md](CONSENT_OPTIONS.md).
 
-## Decision 2026-12-06 (Matt)
+## Decision 2026-12-06 (Matt) — ⚠️ NOT CONFIRMED
+
+> **Status (2026-12-06 18:50 HNE, Taktak coordination): this decision was recorded by commit `c21b8869` (PR #3) but Matt has NOT confirmed it.** Do not treat option A or the takatak.ca pilot as established, and do not start the P2 build on this basis. Until Matt confirms in writing, every item below stays a proposal and the checkboxes in §7 read as "proposed", not "decided".
+
 
 Matt approved this proposal on 2026-12-06 (standing order: unblock and do everything; the Meta/Threads authorization stays his own step):
 

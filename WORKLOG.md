@@ -1,5 +1,12 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 00:05 UTC (19:05 HNE) — Décision P2 du commit c21b8869 marquée NON CONFIRMÉE — Taktak
+
+- Le commit `c21b8869` (PR #3, auteur TAKATAK MARKETING, fusionné à 23:38 UTC) inscrit dans P2_PILOT_PROPOSAL.md une « décision de Matt » (option A, pilote takatak.ca, conservation proposée, feu vert au build P2).
+- Selon la coordination Taktak (2026-12-06 18:50 HNE), **Matt ne l'a pas confirmée**. Avertissement ajouté en tête de cette section et dans la feuille de route : non établi, aucun build P2 sur cette base. Le texte consigné n'est pas effacé.
+
+— Taktak
+
 ## 2026-12-06 23:45 UTC (18:45 HNE) — Proposition de pilote P2 (consentement) — Taktak
 
 - [docs/P2_PILOT_PROPOSAL.md](docs/P2_PILOT_PROPOSAL.md) : **proposition** pour le choix de Matt. Elle propose le mécanisme A (prompt TAKATAK), sur le site pilote takatak.ca, avec 1 expérience texte sur le CTA d'accueil à 10 % des visiteurs consentants pendant 4 semaines. Elle contient un texte de consentement v1 FR/EN (brouillon), une conservation de 90 jours après la fin (plafond 180 jours) et un retrait traité sous 7 jours, plus les préalables et une liste de décisions à cocher.
