@@ -1,5 +1,13 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-06 23:45 UTC (18:45 HNE) — Proposition de pilote P2 (consentement) — Taktak
+
+- [docs/P2_PILOT_PROPOSAL.md](docs/P2_PILOT_PROPOSAL.md) : **proposition** pour le choix de Matt. Elle propose le mécanisme A (prompt TAKATAK), sur le site pilote takatak.ca, avec 1 expérience texte sur le CTA d'accueil à 10 % des visiteurs consentants pendant 4 semaines. Elle contient un texte de consentement v1 FR/EN (brouillon), une conservation de 90 jours après la fin (plafond 180 jours) et un retrait traité sous 7 jours, plus les préalables et une liste de décisions à cocher.
+- Constats vérifiés dans V1 main `3af9ba0d` : takatak.ca ne charge pas encore `takatak-analytics.js` ; `/privacy` n'a pas de section analytique/expériences et sa section conservation est générique.
+- Aucune décision prise ; revue juridique (Loi 25, art. 8.1) requise. Rien construit, fusionné ni activé. Veille suivante programmée vers 02:19 UTC.
+
+— Taktak
+
 ## 2026-12-06 23:25 UTC (18:25 HNE) — Veille + options de consentement P2 — Taktak
 
 - Veille : main V1 `3af9ba0d` inchangé ; GUARDIAN [run 47715129661](https://github.com/takatakca/takatak-v1/actions/runs/47715129661) (23:15 UTC) : `X-TAKATAK-Release` = `3af9ba0d`, 0 échec. PR ouvertes inchangées (#535, #534, #533, #531, #519). **Aucun changement à signaler.**

@@ -79,7 +79,7 @@ Exact sequence, once authorized:
 | 5 | P1a schema #533 | 🟡 CI-green draft; needs migration approval + verified backup | Matt |
 | 6 | P1b manager #534 | 🟡 CI-green draft; flag `TAKATAK_EXPERIMENTS_MANAGER` off | after 5 |
 | 7 | Lifecycle #535 | 🟡 CI-green draft | after 6 |
-| 8 | P2 assignment, consent, exposure/conversion events | ⬜ not built; options in [CONSENT_OPTIONS.md](CONSENT_OPTIONS.md), decision pending | Matt |
+| 8 | P2 assignment, consent, exposure/conversion events | ⬜ not built; options in [CONSENT_OPTIONS.md](CONSENT_OPTIONS.md), pilot proposal in [P2_PILOT_PROPOSAL.md](P2_PILOT_PROPOSAL.md), decision pending | Matt |
 | 9 | P3–P5 results, AI suggestions, provider adapters | ⬜ not built | later |
 
 ## 7. What stays off
