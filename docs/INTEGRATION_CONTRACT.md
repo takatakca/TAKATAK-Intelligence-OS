@@ -21,7 +21,7 @@ Draft contract, updated 2026-12-05. This is not a claim that endpoints, storage 
 | Analytics | `AnalyticsEvent` / Growth Analytics | existing `visitorHash` rotates daily; never use as a sticky experiment subject |
 | AI and billing | TAKBOT, provider store, central AI credit ledger | no direct provider spend or duplicated credits |
 
-## 3. P0 policy currently proposed in V1 PR #514
+## 3. P0 policy currently proposed in V1 PR #518
 
 V1 [PR #518](https://github.com/takatakca/takatak-v1/pull/518) adds `src/lib/intelligence/experiments/policy.ts`, a server-only pure policy module. It is the canonical fresh-main replacement after #335 was closed unmerged and drafts #513/#514 were superseded during concurrent main advancement.
 
@@ -34,7 +34,7 @@ The policy requires:
 - an opaque UUID subject issued only after consent, and a private HMAC secret of at least 32 bytes;
 - 2–5 variants with unique keys, exactly one control and weights totaling 10000 basis points.
 
-The output contains only experiment/revision/variant and an HMAC assignment-key hash. The helper performs no I/O and is not connected to a route or site adapter. Exact-head CI #47581148788 is queued on latest head `3f57ecc7` (base `b8de99f0`). Earlier code-head checks passed TypeScript, ESLint, policy QA and ephemeral PostgreSQL/RLS/tenant-isolation suites; this is the current canonical PR run. **This is not a live A/B service.**
+The output contains only experiment/revision/variant and an HMAC assignment-key hash. The helper performs no I/O and is not connected to a route or site adapter. Current PR metadata returns head `afac1d953b7f78fb50c16377e6db722b2c778301` and base `3c1a0ce48d58cb76729000167eb606177fe43c68`; the PR is open and unmerged, with `draft=false` and `mergeable=false`. The combined status endpoint returned no status entries, so exact-head CI is not verified here. Earlier commits had reported passing TypeScript, ESLint, policy QA and ephemeral PostgreSQL/RLS/tenant-isolation suites, but those results do not prove the latest head. **This is not a live A/B service.**
 
 ## 4. P1 proposed relational model
 
