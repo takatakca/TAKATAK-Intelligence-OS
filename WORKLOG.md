@@ -1,5 +1,29 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-06 04:10 UTC (2026-12-05 23:10 HNE) — PR #518 débloquée, CI exacte verte — Taktak
+
+### Avant
+- Relu : README, AGENTS, docs, WORKLOG (passe précédente 03:33 UTC), issue #2, tableau partagé foodhubca#105 (dernière mise à jour #518 par GPT-6 à 23:13 UTC le 5 déc. ; je reprends sa prochaine étape).
+- Drive : aucun document propre à Intelligence OS trouvé (recherches « Intelligence OS », « TAKATAK-Intelligence-OS »).
+- V1 PR #518 : head `afac1d95`, base `3c1a0ce4`, `mergeable_state=dirty` (main avancé à `685433e6` par #521).
+- **Correction de la passe précédente :** « aucune entrée de statut » venait de l'ancien endpoint combined-status, que GitHub Actions n'alimente pas. Les runs Actions montrent que la CI exacte de `afac1d95` était **verte** (run 47589352437).
+
+### Pendant
+- Fusion de `main` 685433e dans la branche de #518 (commit `45fd3284`, sans réécriture d'historique). Seul conflit : WORKLOG.md de V1 (les deux côtés conservés + ma ligne).
+- Tests synthétiques de la politique exécutés localement (Node 22) : tous PASS.
+- Mise à jour publiée sur foodhubca#105.
+
+### Après — vérifié
+- PR #518 : head `45fd32849ac316ce8a88b8e1a20adbc63c9e9282`, base `685433e66bde62af98b250761ff54294c3917abe` (= main), `mergeable=true`, `mergeable_state=clean`.
+- CI exacte : [run 47605158537](https://github.com/takatakca/takatak-v1/actions/runs/47605158537) **success**, job `linux-quality-and-artifact` 144/144 ; trois workflows domaine verts.
+- Statut : **source-only + CI-green**. Non fusionné, NON LIVE. Rien déployé, aucune migration, aucun achat, aucun envoi externe.
+
+### Blocages (décision humaine requise)
+1. **Fusion de #518 dans main V1 : en attente de l'accord de Matt.** Rien d'autre ne bloque techniquement.
+2. **P1 (schéma Prisma + UI) : non commencé volontairement.** Une migration de production exige une sauvegarde protégée vérifiée et une porte de release approuvée ; le tableau signale aussi un historique Prisma non résolu (`20261007190000_customer_intelligence_foundation`) qui bloque les migrations V1. P1 dépend de plus de la fusion de #518.
+
+— Taktak
+
 ## 2026-12-06 — Reprise / vérification du dernier état — Taktak
 
 ### Avant intervention
