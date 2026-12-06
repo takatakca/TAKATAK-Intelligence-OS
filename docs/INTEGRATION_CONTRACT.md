@@ -1,6 +1,6 @@
 # TAKATAK-V1 ↔ Intelligence OS integration contract
 
-Draft contract, updated 2026-12-05. This is not a claim that endpoints, storage or a live experiment exist.
+Draft contract, verification update 2026-12-06. This is not a claim that endpoints, storage or a live experiment exist.
 
 ## 1. Responsibility boundaries
 
