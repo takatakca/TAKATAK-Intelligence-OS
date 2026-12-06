@@ -1,5 +1,13 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-06 23:25 UTC (18:25 HNE) — Veille + options de consentement P2 — Taktak
+
+- Veille : main V1 `3af9ba0d` inchangé ; GUARDIAN [run 47715129661](https://github.com/takatakca/takatak-v1/actions/runs/47715129661) (23:15 UTC) : `X-TAKATAK-Release` = `3af9ba0d`, 0 échec. PR ouvertes inchangées (#535, #534, #533, #531, #519). **Aucun changement à signaler.**
+- [docs/CONSENT_OPTIONS.md](docs/CONSENT_OPTIONS.md) : quatre options de mécanisme de consentement pour P2 (A prompt TAKATAK, B CMP du client, C utilisateurs connectés seulement, D mode agrégé sans identifiant), avec l'existant vérifié, les exigences communes, une comparaison et les décisions à prendre. **Aucune décision prise.** Revue juridique (Loi 25, art. 8.1) à faire par un conseiller qualifié.
+- Rien fusionné, rien appliqué, rien activé.
+
+— Taktak
+
 ## 2026-12-06 22:55 UTC (17:55 HNE) — Revérification en direct ; cycle de vie en draft PR #535 ; checklist de finalisation — Taktak
 
 ### Vérifié en direct
