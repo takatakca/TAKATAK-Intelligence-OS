@@ -1,5 +1,27 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-06 19:30 UTC (14:30 HNE) — P1a schéma en PR brouillon #533, CI verte — Taktak
+
+### Avant
+- Sans navigateur : impossible de déclencher Coolify ; production toujours à `7dbaae67` (voir entrée précédente).
+- PR WORKLOG #532 fusionnée (main `3af9ba0d`).
+
+### Pendant
+- Branche `taktak/intelligence-p1-schema-20261206` depuis main `3af9ba0d`. Migration `20261206190000_growth_experiments_p1` + 6 modèles Prisma + test `qa:growth-experiments-db` branché dans la CI.
+- Test local sur PostgreSQL 16 jetable : 14 cas interdits rejetés, cascade de suppression du client OK. Un défaut trouvé et corrigé (une conversion sans objectif passait le CHECK à cause de NULL).
+- Première CI : seul le test catalogue échouait (type `name` non lisible par Prisma) ; corrigé par `::text`.
+
+### Après — vérifié
+- [Draft PR #533](https://github.com/takatakca/takatak-v1/pull/533), tête `fe204211` : CI exacte [run 47689908676](https://github.com/takatakca/takatak-v1/actions/runs/47689908676) success 146/146 ; ligne de test « Intelligence OS P1: … PASS ».
+- Rien appliqué en production ; migration absente de `APPROVED_DEPLOY_MIGRATIONS`. NON LIVE.
+
+### Blocages (Matt)
+1. Autoriser la migration P1a (sauvegarde protégée vérifiée), l'ajouter à la liste approuvée, puis fusionner #533.
+2. Secrets Coolify toujours manquants pour mettre main en ligne.
+3. P1b (écran gestionnaire FR/EN) dépend de la migration.
+
+— Taktak
+
 ## 2026-12-06 18:45 UTC (13:45 HNE) — Finalisation : PR #518 fusionnée ; LIVE bloqué — Taktak
 
 ### Avant
