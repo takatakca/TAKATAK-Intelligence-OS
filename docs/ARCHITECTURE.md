@@ -1,6 +1,6 @@
 # Architecture — TAKATAK Intelligence OS
 
-## Decision ADR-001 (2026-11-18, reaffirmed 2026-12-05): first-party intelligence inside existing TAKATAK-V1
+## Decision ADR-001 (2026-11-18, reaffirmed 2026-12-06): first-party intelligence inside existing TAKATAK-V1
 
 **Decision:** This repository owns the product specification and cross-repository contracts. `takatak-v1` owns the executable APIs, dashboard, customer authorization, data model, billing, provider connections and its existing Coolify deployment. A separately deployed service must be justified by a concrete scaling/security bottleneck and approved explicitly; it must not duplicate client identity or payment authority.
 
