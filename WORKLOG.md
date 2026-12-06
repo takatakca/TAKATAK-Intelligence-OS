@@ -1,5 +1,21 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-06 22:55 UTC (17:55 HNE) — Revérification en direct ; cycle de vie en draft PR #535 ; checklist de finalisation — Taktak
+
+### Vérifié en direct
+- Main V1 `3af9ba0d` (inchangé). GUARDIAN [run 47710757033](https://github.com/takatakca/takatak-v1/actions/runs/47710757033) (22:32 UTC) : `X-TAKATAK-Release` = `3af9ba0d`, 0 contrôle en échec. P0 servi.
+- PR ouvertes V1 : #535, #534, #533 (mes brouillons empilés), #531, #519 (non touchées).
+
+### Fait
+- [Draft PR #535](https://github.com/takatakca/takatak-v1/pull/535) (empilée sur #534) : variantes de brouillon (contenu borné + empreinte), approbation liée à la révision, lancement/pause/reprise/fin via `decideExperimentTransition` (P0), garde de statut optimiste, audit dans la même transaction. CI exacte [run 47711178544](https://github.com/takatakca/takatak-v1/actions/runs/47711178544) success 146/146, ligne « P2a lifecycle … PASS ».
+- Runbook : état revérifié (section 1) et checklist de finalisation (section 6).
+
+### Reste (propriétaire)
+- Secrets Coolify ; `TAKATAK_PRODUCTION_DATABASE_URL` ; migration P1a avec sauvegarde vérifiée ; enregistrement staging `20261201010000_workspace_files` (avec #519).
+- Ensuite : fusion #533 → #534 → #535, drapeau, vérification en direct. P2 (affectation + consentement) demande une décision sur le mécanisme de consentement.
+
+— Taktak
+
 ## 2026-12-06 21:50 UTC (16:50 HNE) — P1b écran gestionnaire en draft PR #534, CI verte — Taktak
 
 - Branche `taktak/intelligence-p1b-manager-20261206`, empilée sur #533. Service serveur (liste + création de brouillon), action, page `/dashboard/growth/experiments` FR/EN, drapeau `TAKATAK_EXPERIMENTS_MANAGER` désactivé par défaut (404).

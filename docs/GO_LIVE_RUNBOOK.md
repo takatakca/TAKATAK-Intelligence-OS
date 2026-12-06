@@ -2,16 +2,19 @@
 
 Prepared 2026-12-06 by **Taktak**. Names only: no secret value, token, password or database URL belongs in this public repository, in an issue, or on the agent board.
 
-## 1. Verified live state (2026-12-06 21:20 UTC)
+## 1. Verified live state (re-checked 2026-12-06 22:33 UTC)
 
 | Item | Value | Evidence |
 | --- | --- | --- |
-| V1 `main` | `3af9ba0dcae871c604a559246eda3a4d006af60b` | GitHub API |
-| Served release (`X-TAKATAK-Release` on `takatak.ca/api/health/ready`) | `3af9ba0dcae871c604a559246eda3a4d006af60b` | [GUARDIAN run 47703260090](https://github.com/takatakca/takatak-v1/actions/runs/47703260090): all public checks OK, readiness "database and Supabase ok" |
-| P0 experiment policy (#518, `bda69652`) | **Served** (ancestor of `3af9ba0d`) | same run. P0 is a default-OFF server helper with no route, so it changes no visible behaviour |
-| P1a schema (draft PR #533) | **Not merged, not applied** | PR head `7ea27129`, `mergeable_state=clean`, exact-head CI green (run 47691124673) |
+| V1 `main` | `3af9ba0dcae871c604a559246eda3a4d006af60b` (unchanged since 18:59 UTC) | GitHub API |
+| Served release (`X-TAKATAK-Release`) | `3af9ba0dcae871c604a559246eda3a4d006af60b` = `main` | [GUARDIAN run 47710757033](https://github.com/takatakca/takatak-v1/actions/runs/47710757033): 0 failed checks, readiness "database and Supabase ok" |
+| P0 experiment policy (#518, `bda69652`) | **Served** (ancestor of `3af9ba0d`) | same run; default-OFF helper, no route |
+| P1a schema — draft PR #533 | Not merged, not applied | head `7ea27129`, exact-head CI green (47691124673) |
+| P1b manager — draft PR #534 (on #533) | Not merged, flag off | head `e0a9fb2d`, exact-head CI green (47705117602) |
+| Lifecycle (approve/launch/pause/resume/complete) — draft PR #535 (on #534) | Not merged, flag off | CI green on `d37cd6e4` (47711178544); final head `0d96a7fc` is a WORKLOG-only change |
+| Other open V1 PRs | #531 (finalization notes), #519 (workspace files, owner-gated migration) | not touched |
 
-Production moved from `7dbaae67` (18:40 UTC) to `3af9ba0d` (seen 19:37 UTC) **outside** the GitHub deploy workflow: every `TAKATAK Coolify production deploy` run on `bda69652` and `3af9ba0d` failed or was skipped. The release was therefore triggered from Coolify itself.
+The move from `7dbaae67` to `3af9ba0d` happened through Coolify itself, not through the GitHub deploy workflow (still fail-closed, see section 2).
 
 ## 2. Owner action A — automatic deploy from GitHub (Matt)
 
@@ -65,7 +68,21 @@ Exact sequence, once authorized:
 2. Set the application environment variable `TAKATAK_EXPERIMENTS_MANAGER=on` in Coolify for takatak.ca (name only), then redeploy.
 3. Verify live: `X-TAKATAK-Release` equals the merged `main` SHA. A manager can open `/dashboard/growth/experiments` and create one draft on a domain-verified site; the draft shows 0% traffic and one `created` audit row. Without the variable, the page returns 404.
 
-## 6. What stays off
+## 6. Finalization checklist (Intelligence OS slice)
+
+| # | Item | State 2026-12-06 22:35 UTC | Who |
+| --- | --- | --- | --- |
+| 1 | P0 policy merged and served | ✅ verified live (`X-TAKATAK-Release` = `3af9ba0d`) | done |
+| 2 | GitHub automatic deploy (`COOLIFY_TAKATAK_DEPLOY_WEBHOOK`, `COOLIFY_TAKATAK_API_TOKEN`) | ❌ fail-closed, secrets missing | Matt |
+| 3 | Production migration channel (`TAKATAK_PRODUCTION_DATABASE_URL`) | ❌ missing since at least 2026-12-02 | Matt |
+| 4 | Staging audit (`20261201010000_workspace_files` record) | ❌ fails; existed before #518 | Matt, with #519 |
+| 5 | P1a schema #533 | 🟡 CI-green draft; needs migration approval + verified backup | Matt |
+| 6 | P1b manager #534 | 🟡 CI-green draft; flag `TAKATAK_EXPERIMENTS_MANAGER` off | after 5 |
+| 7 | Lifecycle #535 | 🟡 CI-green draft | after 6 |
+| 8 | P2 assignment, consent, exposure/conversion events | ⬜ not built; needs a consent mechanism decision | next |
+| 9 | P3–P5 results, AI suggestions, provider adapters | ⬜ not built | later |
+
+## 7. What stays off
 
 The work in sections 1–4 adds no visible route, manager UI, event collection, website snippet, provider spend or billing. P1b (the manager UI) starts after section 4, or as a draft stacked on #533 that stays behind a default-OFF flag.
 
