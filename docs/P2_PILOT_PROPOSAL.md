@@ -4,6 +4,19 @@ Prepared 2026-12-06 by **Taktak**. This is a **proposal**: nothing is decided, b
 
 Options background: [CONSENT_OPTIONS.md](CONSENT_OPTIONS.md).
 
+## Decision 2026-12-06 (Matt)
+
+Matt approved this proposal on 2026-12-06 (standing order: unblock and do everything; the Meta/Threads authorization stays his own step):
+
+- Mechanism: **option A** (TAKATAK first-party prompt), pilot only.
+- Pilot site: **takatak.ca** (TAKATAK's own site).
+- Consent text v1 (FR/EN, §4): approved as a draft for counsel review, not as final legal text.
+- Retention (§5): as proposed — assignments/events deleted 90 days after the experiment completes, never more than 180 days after assignment; withdrawal deletes within 7 days; browser identifier at most 12 months.
+- Counsel review (Law 25) required before any visitor is enrolled; the privacy-page « Experiments » section is added before the pilot.
+- Go to start the P2 build on a draft branch (code only; nothing enabled, no visitor enrolled).
+
+The P2 build itself is not done by this decision; it is follow-up work for the V1 session, behind the gates in §6.
+
 ## 1. Proposed mechanism: option A (TAKATAK first-party prompt), limited to one pilot site
 
 Why A for a pilot (Matt can pick another):
@@ -73,11 +86,12 @@ The existing privacy page (`/privacy`) has no section on analytics or experiment
 
 ## 7. Decisions for Matt
 
-- [ ] Mechanism: A (proposed) / B / C / D / combination
-- [ ] Pilot site: takatak.ca (proposed) / a named client site
-- [ ] Consent text v1: approve, edit, or send to counsel first
-- [ ] Retention: 90 days after completion / 180-day cap / 7-day withdrawal (proposed), or other values
-- [ ] Counsel review: who, and before which step
-- [ ] Go to start the P2 build on a draft branch (code only; nothing enabled)
+- [x] Mechanism: A (proposed) — **decided 2026-12-06: A**
+- [x] Pilot site: takatak.ca (proposed) — **decided 2026-12-06: takatak.ca**
+- [x] Consent text v1: approve, edit, or send to counsel first — **decided 2026-12-06: approved as draft for counsel review**
+- [x] Retention: 90 days after completion / 180-day cap / 7-day withdrawal (proposed), or other values — **decided 2026-12-06: as proposed**
+- [x] Counsel review: who, and before which step — **decided 2026-12-06: required before any visitor is enrolled**
+- [x] Go to start the P2 build on a draft branch (code only; nothing enabled) — **decided 2026-12-06: go**
 
 — Taktak
+
