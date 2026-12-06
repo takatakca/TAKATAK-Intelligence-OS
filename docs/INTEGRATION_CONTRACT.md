@@ -34,7 +34,7 @@ The policy requires:
 - an opaque UUID subject issued only after consent, and a private HMAC secret of at least 32 bytes;
 - 2–5 variants with unique keys, exactly one control and weights totaling 10000 basis points.
 
-The output contains only experiment/revision/variant and an HMAC assignment-key hash. The helper performs no I/O and is not connected to a route or site adapter. Current PR head `45fd32849ac316ce8a88b8e1a20adbc63c9e9282`, base `685433e66bde62af98b250761ff54294c3917abe`; open, unmerged, `mergeable_state=clean`. Exact-head [CI run 47605158537](https://github.com/takatakca/takatak-v1/actions/runs/47605158537) passed 144/144 (TypeScript, ESLint, policy QA, ephemeral PostgreSQL/RLS/tenant isolation, webpack build). **This is not a live A/B service.**
+The output contains only experiment/revision/variant and an HMAC assignment-key hash. The helper performs no I/O and is not connected to a route or site adapter. Current PR head `106af820be167c405ff7dd72b13ba6fec8e8eb98`, base `685433e66bde62af98b250761ff54294c3917abe`; open, unmerged, `mergeable_state=clean`. Exact-head [CI run 47606051942](https://github.com/takatakca/takatak-v1/actions/runs/47606051942) passed 144/144 (TypeScript, ESLint, policy QA, ephemeral PostgreSQL/RLS/tenant isolation, webpack build). **This is not a live A/B service.**
 
 ## 4. P1 proposed relational model
 

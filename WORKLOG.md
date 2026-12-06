@@ -16,6 +16,7 @@
 ### Après — vérifié
 - PR #518 : head `45fd32849ac316ce8a88b8e1a20adbc63c9e9282`, base `685433e66bde62af98b250761ff54294c3917abe` (= main), `mergeable=true`, `mergeable_state=clean`.
 - CI exacte : [run 47605158537](https://github.com/takatakca/takatak-v1/actions/runs/47605158537) **success**, job `linux-quality-and-artifact` 144/144 ; trois workflows domaine verts.
+- Ligne WORKLOG V1 mise à jour (commit `106af820be167c405ff7dd72b13ba6fec8e8eb98`, nouvelle tête) : CI exacte [run 47606051942](https://github.com/takatakca/takatak-v1/actions/runs/47606051942) **success**, `mergeable_state=clean`. C'est la tête à fusionner.
 - Statut : **source-only + CI-green**. Non fusionné, NON LIVE. Rien déployé, aucune migration, aucun achat, aucun envoi externe.
 
 ### Blocages (décision humaine requise)
