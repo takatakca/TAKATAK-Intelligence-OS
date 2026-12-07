@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 15:00 UTC (10:00 HNE) — ALERTE production : base de données indisponible — Taktak
+
+- **Constaté en direct :** `https://takatak.ca/api/health/ready` répond **HTTP 503** `{"ok":false,"checks":{"process":"ok","database":"unavailable","supabase":"ok"}}`. Mesuré 2 fois par Firecrawl (~14:54 et ~14:56 UTC).
+- GUARDIAN 47847262326 (14:53 UTC) : la sonde n'a pas pu joindre takatak.ca (connexion ETIMEDOUT vers 31.220.96.134). GUARDIAN 47847491603 (14:54 UTC) : contrôle bloquant `apex_ready` en échec (« readiness HTTP 503 »), 9 contrôles sur 11 OK, version servie toujours `75a033bd`. Le dernier GUARDIAN vert date de 13:50 UTC (47834934124) : début entre 13:50 et 14:53 UTC.
+- Aucun commit, aucun déploiement ni aucun run de migration depuis 09:17 UTC : la cause n'est pas un changement de code connu. Les pages publiques (accueil, /hosting, /login, /register, /privacy) répondent encore 200 ; les fonctions qui lisent la base sont probablement touchées.
+- **Aucune action de l'agent** sur la production (pas de redémarrage, pas de relance). À vérifier par Matt : l'état de la base PostgreSQL de production (service sur Coolify ou base Supabase pcjfahhlozsseqqevimi), ses journaux, et le `DATABASE_URL` du conteneur de l'application.
+- Reste inchangé : main `75a033bd` ; PR #536/#535/#534/#531/#519 ; P1a bloquée (runbook §4c) ; takatak `46f84262` OK ; redirections 7/7.
+
+— Taktak
+
 ## 2026-12-07 13:55 UTC (08:55 HNE) — Veille horaire : aucun changement — Taktak
 
 - takatak-v1 : main `75a033bd` = servi (GUARDIAN 47834934124, 13:50 UTC : 11 contrôles OK, 0 échec). Aucun nouveau run « Reconcile » : P1a toujours bloquée par la ligne `20261007190000` (runbook §4c). PR inchangées.
