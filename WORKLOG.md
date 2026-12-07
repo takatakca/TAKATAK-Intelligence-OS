@@ -1,5 +1,17 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 20:45 UTC (15:45 HNE) — Veille horaire : #537 fusionnée, production sur 5d564554 — Taktak
+
+- **Changement :** PR #537 fusionnée par `takatakca` à 19:40 UTC (merge `5d564554`). C'est maintenant la tête de `main` de takatak-v1.
+- GitHub Actions fonctionne de nouveau : CI 47903825058 sur main (19:49) success ; staging build/deploy 47906512400 success ; reconcile staging 47906223415 success ; validation de l'artefact de production 47906224312 success.
+- Run Coolify 47906223837 (20:00–20:17 UTC) : **failure, encore un faux rouge**. Pendant les 48 essais (~15 min), la santé est restée OK (HTTP 200, base et Supabase ok), mais l'en-tête de version ne valait pas encore `5d564554` (deux fois absent pendant le redémarrage). La construction Coolify a dépassé même la nouvelle fenêtre de 15 min.
+- **Vérifié ensuite en direct :** GUARDIAN 47913905009 (20:39 UTC) : X-TAKATAK-Release = `5d5645540037317899e72cb9e3cc4b34bf31d975`, 11 contrôles OK, 0 échec. `/api/health/ready` HTTP 200, base ok. La production sert donc bien `5d564554`.
+- Reste noté : le run GUARDIAN 47900787601 (19:29) reste « queued » ; GitHub refuse de l'annuler (409, « not been queued yet »). Il est sans effet sur la production.
+- Inchangé : P1a bloquée (runbook §4c) ; PR #536/#535/#534/#531/#519 ouvertes ; takatak main `51b9c440`, déploiement success ; redirections 7/7.
+- Courriel de fin non envoyé (SMTP seul demandé, pas d'accès SMTP).
+
+— Taktak
+
 ## 2026-12-07 19:45 UTC (14:45 HNE) — Veille horaire : nouveautés GitHub (PR #537 ; jobs Actions bloqués) — Taktak
 
 - Production : `https://takatak.ca/api/health/ready` HTTP 200, base ok (~19:30 UTC, lecture directe). Pas de rechute.

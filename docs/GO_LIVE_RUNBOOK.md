@@ -97,6 +97,10 @@ Decision for Matt (no agent acts on it):
 2. Then settle that one row in one of two ways. Either mark it rolled back (`prisma migrate resolve --rolled-back 20261007190000_customer_intelligence_foundation`), if its objects must not be considered applied. Or mark it applied (`--applied` for that single migration), only if its objects are verified complete and identical. Do this after a verified backup.
 3. Then run the audit again, and only after that the P1a apply.
 
+### 4d. Note 2026-12-07 20:45 UTC — deploy wait window (Taktak)
+
+PR #537 (merged 19:40 UTC, `5d564554`) widened the Coolify wait to 48 × 15 s (~15 min). The first run after it, 47906223837, still went red: health stayed OK, but the release header only showed `5d564554` after the window closed. GUARDIAN 47913905009 at 20:39 UTC then confirmed `5d564554` live with 0 failures. The Coolify build of this app takes **more than 15 minutes**. A red deploy run must be checked against GUARDIAN before it is read as a real failure. A longer window, or a second read of the release once Coolify reports success, would remove the false reds. That is Matt's decision; no agent changes the workflow.
+
 ## 5. Owner action C — enable P1b after the migration
 
 1. Merge #534 (stacked on #533) after #533 is merged and the migration is applied and verified. Re-run exact-head CI first.
