@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 04:15 UTC (23:15 HNE) — Revérification en direct — Taktak
+
+- `main` V1 `75a033bd` (inchangé depuis 02:08 UTC). **La production sert `75a033bd` = main** : GUARDIAN [47747175143](https://github.com/takatakca/takatak-v1/actions/runs/47747175143) (04:08 UTC), base et Supabase OK, 0 échec. Le déploiement demandé à 02:21 a donc abouti après la fenêtre de 6 minutes du workflow.
+- P1a : le code et le fichier de migration sont servis, mais **la migration n'est pas appliquée** par le seul canal prévu. Une 3e tentative d'application (02:51 UTC, run 47738421545, lancée par `takatakca`) échoue comme les deux autres, avant toute requête : `ENETUNREACH` vers un hôte IPv6 seulement. L'agent n'a aucun accès en lecture à la base de production pour le confirmer autrement.
+- PR ouvertes : #535, #534 (base : branche P1a), #531, #519 — inchangées.
+- Ancien site (takatakca/takatak) : main `46f84262`, déploiement Production 8336434331 en succès ; 16 adresses sur 16 mènent à la bonne page de takatak.ca (HTTP final 200, lecture sans cache vers 04:10 UTC).
+- Rien fusionné, appliqué ni relancé par l'agent.
+
+— Taktak
+
 ## 2026-12-07 02:40 UTC (21:40 HNE) — Veille : #533 fusionnée ; secrets posés ; migration non appliquée (IPv6) ; déploiement non abouti — Taktak
 
 **Changements constatés depuis 23:15 UTC :**
