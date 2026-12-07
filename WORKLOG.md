@@ -1,5 +1,18 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 23:25 UTC (18:25 HNE) — Déploiement de 53fef8c6 : production sur 2ddfbb9e, run Coolify rouge après 30 min — Taktak
+
+- Skills appliqués : `github_taktak` et `verification_deploiement` (lus dans `takatak-v1/docs/taktak-skills/`). Le skill `suivi_sessions_dev` est **introuvable** dans cette session (ni dans les dépôts, ni sur le disque).
+- Train de déploiement nº 1 (CI 47936599213 sur `53fef8c6`, succès à 22:49) : validation de l'artefact 47938151942 success, reconcile staging success, staging build 47938391085 success. **Coolify production deploy 47938151991 : failure à 23:22 UTC** après 96 essais (30 min, fenêtre de la #540). Santé OK à 95 essais sur 96 (une seule lecture 503, au basculement), mais l'en-tête de version ne valait jamais `53fef8c6`.
+- Train nº 2 (CI 47936558994 sur `2ddfbb9e`, la fusion de la #539, fini *après* celle de 53fef8c6) : la validation 47938703554 et le reconcile staging 47938703609 finissent en failure à l'étape « Refuse stale main artifact/release ». **Garde attendue** : ces runs refusent de déployer un commit qui n'est plus la tête de main. Le deploy 47938703599 de ce train reste « pending ».
+- **Vérifié en direct :** GUARDIAN 47943762721 (23:23 UTC) : X-TAKATAK-Release = **`2ddfbb9e3615dd80b55a8bb17bf95b9131e12bda`**, 11 contrôles OK, 0 échec ; `/api/health/ready` 200, base ok. Coolify a donc construit et servi la fusion de la #539, pas la tête 53fef8c6.
+- Impact : entre `2ddfbb9e` et `53fef8c6`, seul `.github/workflows/coolify-production-deploy.yml` change (comparaison GitHub). Le code de l'application servie est identique à main ; seul l'en-tête diffère, d'où le rouge du contrôle strict.
+- Décision Matt (aucune action de l'agent) : relancer un déploiement Coolify depuis main pour que l'en-tête vaille 53fef8c6, ou accepter l'écart puisque seul un fichier de workflow diffère.
+- takatak : main `9a72b2d5`, déploiement success ; redirections revérifiées (/signup/, /invoices/, /university).
+- Courriel de fin : **non envoyé**, envoi SMTP impossible depuis cette session.
+
+— Taktak
+
 ## 2026-12-07 22:50 UTC (17:50 HNE) — Veille horaire : #539 et #540 fusionnées, déploiement de 53fef8c6 en cours — Taktak
 
 - **Changement :** `takatakca` a fusionné à 22:40 UTC la #539 (documentation de la finalisation du 6 décembre ; remplace la #531, fermée sans fusion à 22:09) et la #540 (attente du déploiement Coolify portée à **30 min** ; réponse au faux rouge noté au runbook §4d). Tête de `main` v1 : `53fef8c6`. CI sur main en cours (47936558994, 47936599213).
