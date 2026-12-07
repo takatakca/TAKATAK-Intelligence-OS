@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 19:45 UTC (14:45 HNE) — Veille horaire : nouveautés GitHub (PR #537 ; jobs Actions bloqués) — Taktak
+
+- Production : `https://takatak.ca/api/health/ready` HTTP 200, base ok (~19:30 UTC, lecture directe). Pas de rechute.
+- **Nouveau :** PR #537 ouverte par `takatakca` (`fix/coolify-deploy-wait-window-20261207`, tête `8af90c14`) : fenêtre d'attente du déploiement Coolify portée de ~6 à ~15 min (48 × 15 s), timeout du job 20 → 25 min. C'est le point « optionnel » déjà noté au runbook (faux rouge du run 47734977116). Non touchée, aucune fusion.
+- **Nouveau :** GitHub Actions ne lance plus de jobs sur takatak-v1 depuis ~19:13 UTC. La CI de la #537 (47899628472) est en file d'attente depuis 19:13 et GUARDIAN 47900787601 (19:29) aussi, sans runner attribué. Les runs 47900297703 (Coolify production deploy) et 47900300803 (Reconcile staging), déclenchés à 19:23 par une CI lancée à la main sur la branche de la #537, finissent en `startup_failure` avec 0 job. Aucun déploiement n'a eu lieu. Cause probable : capacité ou quota Actions du compte, à vérifier par Matt (Settings › Billing › Actions). Ce n'est pas un problème du site.
+- Inchangé : main `75a033bd` ; P1a bloquée (runbook §4c) ; takatak main `51b9c440` (commit de doc de 14:15 HNE), déploiement 8358195046 success ; redirections 7/7.
+- Courriel de fin non envoyé : la consigne du 2026-12-07 à 14:14 exige le SMTP seul, et cette session n'a pas d'accès SMTP.
+
+— Taktak
+
 ## 2026-12-07 18:30 UTC (13:30 HNE) — Veille horaire : aucune rechute, aucun changement — Taktak
 
 - `/api/health/ready` : HTTP 200, base ok (~18:27 UTC). GUARDIAN 47890737628 (18:27 UTC) : 11 contrôles OK, 0 échec, release `75a033bd`.
