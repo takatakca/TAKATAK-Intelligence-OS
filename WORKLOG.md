@@ -1,5 +1,23 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 02:40 UTC (21:40 HNE) — Veille : #533 fusionnée ; secrets posés ; migration non appliquée (IPv6) ; déploiement non abouti — Taktak
+
+**Changements constatés depuis 23:15 UTC :**
+- `main` V1 passe de `3af9ba0d` à **`75a033bd`** : PR #533 (schéma P1a) fusionnée par `takatakca` à 02:08 UTC. La version fusionnée (tête `8a694cc6`) ajoute `20261206190000_growth_experiments_p1` à `APPROVED_DEPLOY_MIGRATIONS`. CI de main : succès (47733543472).
+- `TAKATAK_PRODUCTION_DATABASE_URL` est **posé**. Audit (47733543422) et `apply` lancé à la main (47733655995) échouent tous les deux avant toute requête : `connect ENETUNREACH 2a05:d018:…:5432`. L'hôte ne se résout qu'en IPv6, et les machines GitHub n'en ont pas. **La migration P1a n'est pas appliquée.**
+- Les secrets Coolify sont **posés** : le workflow de déploiement (47734977116) a obtenu la réponse de Coolify à la demande, puis échoué à l'attente (« release header does not match expected commit », 24 essais en 6 minutes).
+- GUARDIAN 47736711944 (02:36 UTC) : la production sert toujours **`3af9ba0d`**, base et Supabase OK, 0 échec. La production est donc **en retard sur main** (P1a non servi).
+- Réconciliation staging : succès sur `75a033bd` (47734977186). L'échec `20261201010000_workspace_files` n'apparaît plus.
+- PR ouvertes : #535, #534 (base : la branche P1a, toujours présente), #531, #519.
+
+**À faire par Matt :**
+1. Remplacer `TAKATAK_PRODUCTION_DATABASE_URL` par une chaîne joignable en IPv4 (pooler de session), puis relancer `apply`.
+2. Lire le journal de déploiement Coolify de takatak.ca (build en échec, ou webhook visant une autre application ou branche ?).
+
+Rien fusionné, rien appliqué ni relancé par l'agent.
+
+— Taktak
+
 ## 2026-12-07 00:05 UTC (19:05 HNE) — Décision P2 du commit c21b8869 marquée NON CONFIRMÉE — Taktak
 
 - Le commit `c21b8869` (PR #3, auteur TAKATAK MARKETING, fusionné à 23:38 UTC) inscrit dans P2_PILOT_PROPOSAL.md une « décision de Matt » (option A, pilote takatak.ca, conservation proposée, feu vert au build P2).

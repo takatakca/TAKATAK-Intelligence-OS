@@ -73,10 +73,10 @@ Exact sequence, once authorized:
 | # | Item | State 2026-12-06 22:35 UTC | Who |
 | --- | --- | --- | --- |
 | 1 | P0 policy merged and served | ✅ verified live (`X-TAKATAK-Release` = `3af9ba0d`) | done |
-| 2 | GitHub automatic deploy (`COOLIFY_TAKATAK_DEPLOY_WEBHOOK`, `COOLIFY_TAKATAK_API_TOKEN`) | ❌ fail-closed, secrets missing | Matt |
-| 3 | Production migration channel (`TAKATAK_PRODUCTION_DATABASE_URL`) | ❌ missing since at least 2026-12-02 | Matt |
-| 4 | Staging audit (`20261201010000_workspace_files` record) | ❌ fails; existed before #518 | Matt, with #519 |
-| 5 | P1a schema #533 | 🟡 CI-green draft; needs migration approval + verified backup | Matt |
+| 2 | GitHub automatic deploy (`COOLIFY_TAKATAK_DEPLOY_WEBHOOK`, `COOLIFY_TAKATAK_API_TOKEN`) | 🟡 **secrets now set** (02:27 UTC, 2026-12-07): the deploy request for `75a033bd` was accepted (step success), but production still served `3af9ba0d` 13 minutes later (GUARDIAN 47736711944). The Coolify deployment log must be read | Matt (Coolify) |
+| 3 | Production migration channel (`TAKATAK_PRODUCTION_DATABASE_URL`) | 🟡 **secret now set**, but the connection fails: the host resolves only to IPv6 (`ENETUNREACH 2a05:…:5432`), and GitHub-hosted runners have no IPv6. An IPv4-reachable connection string (for example the provider's session pooler) is needed | Matt |
+| 4 | Staging audit (`20261201010000_workspace_files` record) | ✅ staging reconcile succeeded on `75a033bd` (run 47734977186) | done |
+| 5 | P1a schema #533 | 🟡 **merged** by `takatakca` into `main` `75a033bd` (02:08 UTC), with the migration added to `APPROVED_DEPLOY_MIGRATIONS`; `apply` dispatched (run 47733655995) but it **failed before any SQL** (row 3), so the migration is **not applied** | Matt (row 3) |
 | 6 | P1b manager #534 | 🟡 CI-green draft; flag `TAKATAK_EXPERIMENTS_MANAGER` off | after 5 |
 | 7 | Lifecycle #535 | 🟡 CI-green draft | after 6 |
 | 8 | P2 assignment, consent, exposure/conversion events | ⬜ not built; options in [CONSENT_OPTIONS.md](CONSENT_OPTIONS.md), pilot proposal in [P2_PILOT_PROPOSAL.md](P2_PILOT_PROPOSAL.md), decision pending | Matt |
