@@ -2,19 +2,21 @@
 
 Prepared 2026-12-06 by **Taktak**. Names only: no secret value, token, password or database URL belongs in this public repository, in an issue, or on the agent board.
 
-## 1. Verified live state (re-checked 2026-12-06 22:33 UTC)
+## 1. Verified live state (re-checked 2026-12-07 03:12 UTC)
 
 | Item | Value | Evidence |
 | --- | --- | --- |
-| V1 `main` | `3af9ba0dcae871c604a559246eda3a4d006af60b` (unchanged since 18:59 UTC) | GitHub API |
-| Served release (`X-TAKATAK-Release`) | `3af9ba0dcae871c604a559246eda3a4d006af60b` = `main` | [GUARDIAN run 47710757033](https://github.com/takatakca/takatak-v1/actions/runs/47710757033): 0 failed checks, readiness "database and Supabase ok" |
-| P0 experiment policy (#518, `bda69652`) | **Served** (ancestor of `3af9ba0d`) | same run; default-OFF helper, no route |
-| P1a schema — draft PR #533 | Not merged, not applied | head `7ea27129`, exact-head CI green (47691124673) |
+| V1 `main` | `75a033bdd99ef814f2136ad6d20553c3481ec29c` (PR #533 squash-merged 2026-12-07 01:40 UTC) | GitHub API |
+| Served release (`X-TAKATAK-Release`) | `75a033bdd99ef814f2136ad6d20553c3481ec29c` = `main` | GET `/api/health/ready` 03:12 UTC: `X-TAKATAK-Release` and `X-TAKATAK-Revision` = `75a033bd…`, body `{"ok":true,"checks":{"process":"ok","database":"ok","supabase":"ok"}}` |
+| P0 experiment policy (#518, `bda69652`) | **Served** (ancestor of `75a033bd`) | same check; default-OFF helper, no route |
+| P1a schema — PR #533 | **Merged**, **not applied** (see §4) | exact-head CI green (run 47720709996, 4/4 checks) |
 | P1b manager — draft PR #534 (on #533) | Not merged, flag off | head `e0a9fb2d`, exact-head CI green (47705117602) |
 | Lifecycle (approve/launch/pause/resume/complete) — draft PR #535 (on #534) | Not merged, flag off | CI green on `d37cd6e4` (47711178544); final head `0d96a7fc` is a WORKLOG-only change |
 | Other open V1 PRs | #531 (finalization notes), #519 (workspace files, owner-gated migration) | not touched |
 
-The move from `7dbaae67` to `3af9ba0d` happened through Coolify itself, not through the GitHub deploy workflow (still fail-closed, see section 2).
+How the release is verified (correction 2026-12-07): `X-TAKATAK-Release` is set ONLY on `/api/health/ready` (from the `SOURCE_COMMIT` environment variable, a full 40-hex SHA) and on `/api/health` (from the `BUILD_ID` file, `ci-<sha>` or `staging-<sha>`). It is NEVER set on the homepage or any other page — a missing header on `/` proves nothing. In Coolify builds `/api/health` emits no header (no `BUILD_ID` file); verify via `/api/health/ready` only.
+
+Deploy timing: the webhook deployment of `75a033bd` took 31m 01s (21:08–21:39 EST); the GitHub deploy workflow's 6-minute wait is too short for a full build, so run #1257 failed even though the deploy succeeded. A second API deployment of the same SHA finished 02:58 UTC. The deploy workflow's wait window needs lengthening.
 
 ## 2. Owner action A — automatic deploy from GitHub (Matt)
 
@@ -24,8 +26,8 @@ Where to set them: GitHub → `takatakca/takatak-v1` → **Settings → Environm
 
 | Secret name | What it must contain | Guard in the workflow |
 | --- | --- | --- |
-| `COOLIFY_TAKATAK_DEPLOY_WEBHOOK` | The deploy webhook URL that Coolify shows for the takatak.ca application (VPS1 application `lt05flq7furdzxfqtmfmujek` per V1 `docs/DEPLOYMENT.md`; confirm the UUID in Coolify before copying) | Must start with `https://coolify.takatak.ca/api/v1/deploy`, otherwise the job stops |
-| `COOLIFY_TAKATAK_API_TOKEN` | A Coolify API token allowed to deploy that application, created in Coolify's API token settings | Sent as `Authorization: Bearer …`; never printed |
+| `COOLIFY_TAKATAK_DEPLOY_WEBHOOK` | The deploy webhook URL that Coolify shows for the takatak.ca application (Coolify application UUID confirmed live 2026-12-06: `cu7j0hwri5jmgri2gozfqc6v`; the `lt05flq7furdzxfqtmfmujek` reference in V1 `docs/DEPLOYMENT.md` is stale, 2026-11-07) | Must start with `https://coolify.takatak.ca/api/v1/deploy`, otherwise the job stops |
+| `COOLIFY_TAKATAK_API_TOKEN` | A Coolify API token allowed to deploy that application, created in Coolify's API token settings (token `github-takatak-v1-deploy`, app-scoped Deploy+Read, created 2026-12-06, **expires 2027-01-05** — renew or replace before then) | Sent as `Authorization: Bearer …`; never printed |
 
 Verification after setting them (no new code needed):
 1. The next push to `main` (or re-run the latest failed `TAKATAK Coolify production deploy` run) should pass the step "Request Coolify deploy from exact main source".
@@ -34,27 +36,32 @@ Verification after setting them (no new code needed):
 
 Until then, a release only goes live if someone deploys from Coolify by hand, and an agent cannot do it from a session that has no browser.
 
-## 3. CI triage on `bda69652` / `3af9ba0d`
+## 3. CI triage on `75a033bd`
 
 | Failing check | Cause (from the logs) | New with #518? | Owner of the fix |
 | --- | --- | --- | --- |
-| TAKATAK Coolify production deploy | `Production deploy blocked: set COOLIFY_TAKATAK_DEPLOY_WEBHOOK and COOLIFY_TAKATAK_API_TOKEN in the GitHub production environment` | No; it was the same on `7dbaae67` | Matt (section 2) |
-| Reconcile staging migrations (audit) | `Staging has applied Prisma migrations missing from this checkout: 20261201010000_workspace_files` | No; it also failed on `7dbaae67` (run 47668920517) | Owner. The staging database holds a record from an earlier workspace-files attempt; the current proposal (#519) uses a different name, `20261201233500_workspace_files`. Resolve it together with #519: remove or rename the stale record in staging under an owner-approved procedure, or land #519 with a matching name. No agent writes to staging or production databases without approval. |
+| TAKATAK Coolify production deploy | Run #1257: the deploy request succeeded ("Coolify deploy queued"), but the 6-minute readiness wait expired before the 31-minute build finished. The deploy itself succeeded (live verified §1). The wait window is too short. | No | V1 session (lengthen the wait) |
+| Reconcile production migrations (apply/audit) | `connect ENETUNREACH …:5432` — the runner resolves the production database host to IPv6 and has no IPv6 route. Runs #32, #33, #34 failed identically before any SQL. See §4. | No | V1 session (force IPv4, §4) |
+| Reconcile staging migrations (audit) | Resolved: the stale `20261201010000_workspace_files` record was deleted from staging 2026-12-06 19:11–19:15 EST (verified 0 rows); the audit is green on `75a033bd` (run 47734977186). | No | done |
 
-CI, artifact validation and GUARDIAN are green on `3af9ba0d`.
+CI is green on `75a033bd` (run #2014). GUARDIAN was last green on `3af9ba0d` (run 47710757033); the live release is verified directly via `/api/health/ready` (§1).
 
-## 4. Owner action B — P1a migration (draft PR #533)
+## 4. Owner action B — P1a migration (PR #533, merged)
 
 The migration is **source-only**. Never add it to the approved list or run `apply` without Matt's explicit authorization and a verified protected backup (the same rule as #519).
 
-Blocker found on 2026-12-06: the last manual production reconcile run ([46775651069](https://github.com/takatakca/takatak-v1/actions/runs/46775651069), 2026-12-02) failed with `TAKATAK_PRODUCTION_DATABASE_URL secret is missing`. Push-triggered audits only warn and skip in that case. Production migrations therefore cannot be audited or applied from GitHub until the owner restores that secret.
+Status 2026-12-07: Matt authorized P1a on 2026-12-06. The approval is in code (commit `8a694cc6`, `20261206190000_growth_experiments_p1` appended to `APPROVED_DEPLOY_MIGRATIONS` with the backup check noted), the backup is verified (latest scheduled PHYSICAL backup 2026-12-06), and #533 is merged (2026-12-07 01:40 UTC). The earlier blocker (missing `TAKATAK_PRODUCTION_DATABASE_URL`, run 46775651069 on 2026-12-02) is resolved — the secret was set 2026-12-06.
+
+Current blocker: the reconcile workflow cannot reach the production database at all. Runs #32 (push audit, 47733543422), #33 (apply dispatch, 47733655995) and #34 (apply retry, 47738421545) all failed identically before any SQL with `connect ENETUNREACH <IPv6>:5432`. The script (`scripts/reconcile-production-migrations.mjs`, `pg` `new Client({connectionString, ssl})`, no DNS/family option) relies on Node's default resolution, which picks the host's IPv6 address first; GitHub-hosted runners have no IPv6 route. Do NOT keep re-dispatching — it fails the same way every time.
+
+Fix (V1 session; the gate script is safety-critical, so it goes through a reviewed PR): force IPv4 in the reconcile workflow — e.g. `NODE_OPTIONS=--dns-result-order=ipv4first` in the job env — or `dns.setDefaultResultOrder('ipv4first')` in the script. Alternative: point the repository secret at the provider's session pooler URL. Then re-dispatch `apply` and verify per step 6 below.
 
 Exact sequence, once authorized:
-1. **Backup.** Take and verify a protected production backup, then record the backup reference privately (never here).
-2. **Secret.** Make sure `TAKATAK_PRODUCTION_DATABASE_URL` exists for `takatakca/takatak-v1` Actions (name only).
-3. **Approve in code.** In PR #533, append `"20261206190000_growth_experiments_p1"` to `APPROVED_DEPLOY_MIGRATIONS` in `scripts/reconcile-production-migrations.mjs`, with a comment naming the approval date and the backup check. Wait for exact-head CI to go green.
-4. **Merge** #533. The push audit runs in `audit` mode only.
-5. **Apply.** Actions → `Reconcile TAKATAK production migrations` → Run workflow on `main`, `confirm_project_ref` = the production project ref, `apply` = true.
+1. **Backup.** Take and verify a protected production backup, then record the backup reference privately (never here). ✅ done 2026-12-06 (scheduled PHYSICAL backup verified).
+2. **Secret.** Make sure `TAKATAK_PRODUCTION_DATABASE_URL` exists for `takatakca/takatak-v1` Actions (name only). ✅ done 2026-12-06.
+3. **Approve in code.** In PR #533, append `"20261206190000_growth_experiments_p1"` to `APPROVED_DEPLOY_MIGRATIONS` in `scripts/reconcile-production-migrations.mjs`, with a comment naming the approval date and the backup check. Wait for exact-head CI to go green. ✅ done (commit `8a694cc6`, CI run 47720709996 green).
+4. **Merge** #533. The push audit runs in `audit` mode only. ✅ done 2026-12-07 01:40 UTC.
+5. **Apply.** Actions → `Reconcile TAKATAK production migrations` → Run workflow on `main`, `confirm_project_ref` = the production project ref, `apply` = true. 🔴 blocked — see the IPv6 blocker above; fix first, then dispatch once.
 6. **Verify (read-only):**
    - The six `growth_experiment*` tables exist with `relrowsecurity = true`.
    - `information_schema.role_table_grants` lists no `anon`, `authenticated` or `PUBLIC` grants on them.
@@ -70,16 +77,16 @@ Exact sequence, once authorized:
 
 ## 6. Finalization checklist (Intelligence OS slice)
 
-| # | Item | State 2026-12-06 22:35 UTC | Who |
+| # | Item | State 2026-12-07 03:15 UTC | Who |
 | --- | --- | --- | --- |
-| 1 | P0 policy merged and served | ✅ verified live (`X-TAKATAK-Release` = `3af9ba0d`) | done |
-| 2 | GitHub automatic deploy (`COOLIFY_TAKATAK_DEPLOY_WEBHOOK`, `COOLIFY_TAKATAK_API_TOKEN`) | 🟡 **secrets now set** (02:27 UTC, 2026-12-07): the deploy request for `75a033bd` was accepted (step success), but production still served `3af9ba0d` 13 minutes later (GUARDIAN 47736711944). The Coolify deployment log must be read | Matt (Coolify) |
-| 3 | Production migration channel (`TAKATAK_PRODUCTION_DATABASE_URL`) | 🟡 **secret now set**, but the connection fails: the host resolves only to IPv6 (`ENETUNREACH 2a05:…:5432`), and GitHub-hosted runners have no IPv6. An IPv4-reachable connection string (for example the provider's session pooler) is needed | Matt |
-| 4 | Staging audit (`20261201010000_workspace_files` record) | ✅ staging reconcile succeeded on `75a033bd` (run 47734977186) | done |
-| 5 | P1a schema #533 | 🟡 **merged** by `takatakca` into `main` `75a033bd` (02:08 UTC), with the migration added to `APPROVED_DEPLOY_MIGRATIONS`; `apply` dispatched (run 47733655995) but it **failed before any SQL** (row 3), so the migration is **not applied** | Matt (row 3) |
+| 1 | P0 policy merged and served | ✅ verified live (`X-TAKATAK-Release` = `75a033bd` via `/api/health/ready`, 03:12 UTC) | done |
+| 2 | GitHub automatic deploy (`COOLIFY_TAKATAK_DEPLOY_WEBHOOK`, `COOLIFY_TAKATAK_API_TOKEN`) | ✅ **secrets set** (2026-12-06) and **deploy proven**: request accepted, webhook deployment finished 02:39 UTC (31 min), live verified 03:12 UTC; run #1257 failed only on its 6-min wait. Coolify token expires **2027-01-05** — renew/replace before then | done (token renewal: Matt) |
+| 3 | Production migration channel (`TAKATAK_PRODUCTION_DATABASE_URL`) | 🔴 **secret set, connection blocked**: reconcile runs #32/#33/#34 fail identically before any SQL — `ENETUNREACH` to the database host's IPv6 address; GitHub runners have no IPv6 route. Fix: force IPv4 in the reconcile workflow (`NODE_OPTIONS=--dns-result-order=ipv4first`) or in the script; alternative: session-pooler URL. Then re-dispatch `apply` | V1 session |
+| 4 | Staging audit (`20261201010000_workspace_files` record) | ✅ orphan record deleted (2026-12-06, 19:11–19:15 EST, verified 0 rows); staging reconcile green on `75a033bd` (run 47734977186) | done |
+| 5 | P1a schema #533 | 🟡 **merged** into `main` `75a033bd` (01:40 UTC), migration in `APPROVED_DEPLOY_MIGRATIONS`; `apply` dispatched 2× (runs 47733655995, 47738421545) but **failed before any SQL** (row 3), so the migration is **not applied** | V1 session (row 3) |
 | 6 | P1b manager #534 | 🟡 CI-green draft; flag `TAKATAK_EXPERIMENTS_MANAGER` off | after 5 |
 | 7 | Lifecycle #535 | 🟡 CI-green draft | after 6 |
-| 8 | P2 assignment, consent, exposure/conversion events | ⬜ not built; options in [CONSENT_OPTIONS.md](CONSENT_OPTIONS.md), pilot proposal in [P2_PILOT_PROPOSAL.md](P2_PILOT_PROPOSAL.md), decision pending | Matt |
+| 8 | P2 assignment, consent, exposure/conversion events | 🟡 **decision recorded** (Intelligence-OS PR #3, main `c21b8869`): option A, pilot takatak.ca, retention 90 d / cap 180 d / withdrawal 7 d, Law 25 counsel review before any enrolment; **not built** | V1 session |
 | 9 | P3–P5 results, AI suggestions, provider adapters | ⬜ not built | later |
 
 ## 7. What stays off
