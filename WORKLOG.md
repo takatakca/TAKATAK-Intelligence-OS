@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 22:50 UTC (17:50 HNE) — Veille horaire : #539 et #540 fusionnées, déploiement de 53fef8c6 en cours — Taktak
+
+- **Changement :** `takatakca` a fusionné à 22:40 UTC la #539 (documentation de la finalisation du 6 décembre ; remplace la #531, fermée sans fusion à 22:09) et la #540 (attente du déploiement Coolify portée à **30 min** ; réponse au faux rouge noté au runbook §4d). Tête de `main` v1 : `53fef8c6`. CI sur main en cours (47936558994, 47936599213).
+- Production à 22:45 UTC : `/api/health/ready` 200, base ok. GUARDIAN 47937292894 : X-TAKATAK-Release = `5d564554` (déploiement de 53fef8c6 pas encore servi, normal pendant la CI), 11 contrôles OK, 0 échec.
+- takatak : main `9a72b2d5`, déploiement success, 0 PR ; redirections 7/7.
+- Prochain contrôle rapproché (~40 min) pour confirmer que 53fef8c6 est servi et que le run Coolify finit vert.
+- Courriel de fin : **non envoyé**, envoi SMTP impossible depuis cette session.
+
+— Taktak
+
 ## 2026-12-07 22:30 UTC (17:30 HNE) — Passe finalisation (coordination_taktak + verification_deploiement) — Taktak
 
 - Skills : l'index `~/workspace/custom-skills/TAKATAK-SKILLS-INDEX.md` est **absent** de cette session. `verification_deploiement` a été lu dans `takatak-v1/docs/taktak-skills/`, `coordination_taktak` dans `takatak/docs/taktak-skills/`.
