@@ -84,6 +84,19 @@ Steps for Matt (no value ever goes in a repo, an issue or a chat):
 3. Confirm that the protected backup is still valid, then run Actions → **Reconcile TAKATAK production migrations** on `main` with `confirm_project_ref = pcjfahhlozsseqqevimi` and `apply = true`.
 4. An agent then checks, read-only, that the run reports the migration as applied and that a second audit run passes, and records the evidence here.
 
+### 4c. Update 2026-12-07 09:40 UTC — IPv4 fixed; new blocker: an older migration left unfinished (Taktak)
+
+Verified in run 47788481520 (audit, dispatched by `takatakca` at 09:17 UTC, `main` `75a033bd`):
+- The connection now works: no `ENETUNREACH`. The script reached the production database. The owner step in §4b appears done.
+- The audit stops at its first safety check (`scripts/reconcile-production-migrations.mjs`, lines 188-197). In `public._prisma_migrations`, one row has `finished_at` and `rolled_back_at` both empty: **`20261007190000_customer_intelligence_foundation`**.
+- This is the known blocker in `takatak-v1/docs/mission-live-100/audit-30-jours.md`: this migration fails because its tables already exist, and the production database diverges from the model (shared database). The rule written there is: **never force `migrate deploy`, and never run `--applied` in bulk.**
+- Consequence: P1a (`20261206190000_growth_experiments_p1`) **cannot be applied** until this row is settled. The workflow refuses, as it should. Nothing was written to the database.
+
+Decision for Matt (no agent acts on it):
+1. Read-only first: compare what that migration creates with what already exists in production.
+2. Then settle that one row in one of two ways. Either mark it rolled back (`prisma migrate resolve --rolled-back 20261007190000_customer_intelligence_foundation`), if its objects must not be considered applied. Or mark it applied (`--applied` for that single migration), only if its objects are verified complete and identical. Do this after a verified backup.
+3. Then run the audit again, and only after that the P1a apply.
+
 ## 5. Owner action C — enable P1b after the migration
 
 1. Merge #534 (stacked on #533) after #533 is merged and the migration is applied and verified. Re-run exact-head CI first.

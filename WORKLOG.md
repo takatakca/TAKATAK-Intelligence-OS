@@ -1,5 +1,12 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 09:45 UTC (04:45 HNE) — Veille horaire : CHANGEMENT sur la migration — Taktak
+
+- **Changement :** run « Reconcile » 47788481520 (audit, lancé par `takatakca` à 09:17 UTC) : la connexion fonctionne, plus d'ENETUNREACH. L'audit s'arrête sur une migration ancienne restée incomplète en production : `20261007190000_customer_intelligence_foundation` (blocage déjà noté dans audit-30-jours.md). P1a n'est donc toujours pas applicable ; rien n'a été écrit en base. Décision de Matt : runbook §4c.
+- Inchangé : takatak-v1 main `75a033bd` = servi (GUARDIAN 47791895076, 09:38 UTC : 11 contrôles OK, 0 échec) ; PR #536/#535/#534/#531/#519 ; takatak main `46f84262`, déploiement success ; redirections 7/7.
+
+— Taktak
+
 ## 2026-12-07 08:40 UTC (03:40 HNE) — Veille horaire : aucun changement — Taktak
 
 - takatak-v1 : main `75a033bd` ; GUARDIAN 47781534762 (08:34 UTC) : X-TAKATAK-Release = `75a033bd`, 11 contrôles OK, 0 échec. Migration P1a toujours non appliquée (dernier run 47738421545, ENETUNREACH). Run Coolify 47777888299 (08:10) « skipped » : déclenché par un CI hors `main`, aucun déploiement attendu. PR ouvertes : #536, #535, #534, #531, #519 (inchangées).
