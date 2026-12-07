@@ -1,5 +1,14 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 21:45 UTC (16:45 HNE) — Veille horaire : aucun changement en production — Taktak
+
+- `/api/health/ready` : HTTP 200, base ok (~21:41 UTC). GUARDIAN 47925795427 (21:42 UTC) : X-TAKATAK-Release = `5d564554`, 11 contrôles OK, 0 échec.
+- takatak-v1 : main `5d564554` = servi ; aucun nouveau run de déploiement ou de migration depuis 20:00 UTC. PR ouvertes : #536/#535/#534/#531/#519. Seule activité : revue automatique de `claude[bot]` sur #531 à 20:39 UTC (pas d'action de l'agent).
+- takatak : main `9a72b2d5` (note d'état de 16:15 HNE), déploiement Production 8360634268 success, 0 PR ; redirections 7/7.
+- Courriel de fin : **non envoyé**, envoi SMTP impossible depuis cette session (consigne : SMTP seulement).
+
+— Taktak
+
 ## 2026-12-07 20:45 UTC (15:45 HNE) — Veille horaire : #537 fusionnée, production sur 5d564554 — Taktak
 
 - **Changement :** PR #537 fusionnée par `takatakca` à 19:40 UTC (merge `5d564554`). C'est maintenant la tête de `main` de takatak-v1.
