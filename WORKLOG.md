@@ -1,5 +1,12 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 13:55 UTC (08:55 HNE) — Veille horaire : aucun changement — Taktak
+
+- takatak-v1 : main `75a033bd` = servi (GUARDIAN 47834934124, 13:50 UTC : 11 contrôles OK, 0 échec). Aucun nouveau run « Reconcile » : P1a toujours bloquée par la ligne `20261007190000` (runbook §4c). PR inchangées.
+- takatak : main `46f84262`, déploiement success ; redirections 7/7.
+
+— Taktak
+
 ## 2026-12-07 12:50 UTC (07:50 HNE) — Veille horaire : aucun changement — Taktak
 
 - takatak-v1 : main `75a033bd` = servi (GUARDIAN 47823676923, 12:47 UTC : 11 contrôles OK, 0 échec). Aucun nouveau run « Reconcile » : P1a toujours bloquée par la ligne `20261007190000` (runbook §4c). PR inchangées.
