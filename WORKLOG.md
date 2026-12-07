@@ -1,5 +1,12 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 08:40 UTC (03:40 HNE) — Veille horaire : aucun changement — Taktak
+
+- takatak-v1 : main `75a033bd` ; GUARDIAN 47781534762 (08:34 UTC) : X-TAKATAK-Release = `75a033bd`, 11 contrôles OK, 0 échec. Migration P1a toujours non appliquée (dernier run 47738421545, ENETUNREACH). Run Coolify 47777888299 (08:10) « skipped » : déclenché par un CI hors `main`, aucun déploiement attendu. PR ouvertes : #536, #535, #534, #531, #519 (inchangées).
+- takatak : main `46f84262`, déploiement Production 8336434331 « success » ; 7 redirections sur 7 vers takatak.ca (HTTP 200, sans cache).
+
+— Taktak
+
 ## 2026-12-07 08:20 UTC (03:20 HNE) — Redirections revérifiées 16/16 ; préparation P1a (IPv4) — Taktak
 
 - Ancien site : 16 adresses sur 16 de takatak-delta.vercel.app mènent à la bonne page de takatak.ca (HTTP final 200, lecture sans cache vers 08:15 UTC).
