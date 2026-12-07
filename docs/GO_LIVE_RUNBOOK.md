@@ -69,6 +69,21 @@ Exact sequence, once authorized:
    - A second audit run passes.
 7. **Rollback, if needed and before any data exists.** Drop the six tables, the two guard functions, the three enums and the index `analytics_sites_id_clientId_key`, all within one owner-approved transaction. Nothing else is touched.
 
+### 4b. Fixing the IPv6-only connection (prepared 2026-12-07, Taktak — owner action, not done by an agent)
+
+Finding, verified in runs 47733543422, 47733655995 and 47738421545: the current `TAKATAK_PRODUCTION_DATABASE_URL` points to a host that resolves only to IPv6 (`2a05:d018:…`). GitHub-hosted runners have no IPv6 route, so every audit or apply stops at `connect ENETUNREACH` before any SQL runs. The migration is **not applied**.
+
+What the workflow accepts (read in `scripts/reconcile-production-migrations.mjs` on `main` `75a033bd`):
+- The URL only has to **contain** the project ref `pcjfahhlozsseqqevimi`. A Supabase pooler URL carries it in the user name (`postgres.<ref>`), so it passes this check.
+- The same URL is used for the `pg` client and for `prisma migrate` (`DATABASE_URL` and `DIRECT_URL`). Use the pooler in **session mode** (port 5432), which keeps session features. Transaction mode (port 6543) is not suitable for migrations.
+- TLS is used (`ssl: { rejectUnauthorized: false }`).
+
+Steps for Matt (no value ever goes in a repo, an issue or a chat):
+1. In the Supabase dashboard of project `pcjfahhlozsseqqevimi`: **Connect → Session pooler**, copy the connection string (IPv4-compatible) and fill in the database password.
+2. In GitHub: `takatakca/takatak-v1` → Settings → Secrets and variables → Actions, then replace `TAKATAK_PRODUCTION_DATABASE_URL` with that string. If the workflow reads the secret from the `production` environment instead, update it there.
+3. Confirm that the protected backup is still valid, then run Actions → **Reconcile TAKATAK production migrations** on `main` with `confirm_project_ref = pcjfahhlozsseqqevimi` and `apply = true`.
+4. An agent then checks, read-only, that the run reports the migration as applied and that a second audit run passes, and records the evidence here.
+
 ## 5. Owner action C — enable P1b after the migration
 
 1. Merge #534 (stacked on #533) after #533 is merged and the migration is applied and verified. Re-run exact-head CI first.

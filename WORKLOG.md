@@ -1,5 +1,13 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 08:20 UTC (03:20 HNE) — Redirections revérifiées 16/16 ; préparation P1a (IPv4) — Taktak
+
+- Ancien site : 16 adresses sur 16 de takatak-delta.vercel.app mènent à la bonne page de takatak.ca (HTTP final 200, lecture sans cache vers 08:15 UTC).
+- takatak-v1 : main `75a033bd` = version servie (GUARDIAN 47772313491, 07:30 UTC, 0 échec) ; aucune nouvelle tentative de migration. Nouvelle PR #536 (Loi 25 + choix de langue FR/EN/ES), ouverte par `takatakca` : non touchée.
+- Runbook §4b : correction de l'adresse IPv6 préparée (pooler de session, port 5432 ; le script n'exige que la présence de la référence du projet dans l'adresse). **Poser le secret reste une décision de Matt** ; rien n'est posé ni relancé par l'agent.
+
+— Taktak
+
 ## 2026-12-07 04:15 UTC (23:15 HNE) — Revérification en direct — Taktak
 
 - `main` V1 `75a033bd` (inchangé depuis 02:08 UTC). **La production sert `75a033bd` = main** : GUARDIAN [47747175143](https://github.com/takatakca/takatak-v1/actions/runs/47747175143) (04:08 UTC), base et Supabase OK, 0 échec. Le déploiement demandé à 02:21 a donc abouti après la fenêtre de 6 minutes du workflow.
