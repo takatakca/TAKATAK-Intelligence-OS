@@ -1,5 +1,13 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 17:30 UTC (12:30 HNE) — Veille horaire : aucune rechute, aucun changement — Taktak
+
+- `/api/health/ready` : HTTP 200, base ok (~17:24 UTC). GUARDIAN 47878301043 (17:24 UTC) : 11 contrôles OK, 0 échec, release `75a033bd`.
+- takatak-v1 : main `75a033bd` ; aucun nouveau run « Reconcile » (P1a bloquée, runbook §4c) ; PR inchangées.
+- takatak : main `46f84262`, déploiement success ; redirections 7/7.
+
+— Taktak
+
 ## 2026-12-07 16:25 UTC (11:25 HNE) — Veille horaire : aucune rechute, aucun changement — Taktak
 
 - `/api/health/ready` : HTTP 200, base ok (~16:21 UTC). GUARDIAN 47865313176 (16:21 UTC) : 11 contrôles OK, 0 échec, release `75a033bd`. Planificateur de production 47856854013 (15:40 UTC) : success.
