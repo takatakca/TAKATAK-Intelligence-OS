@@ -1,5 +1,17 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 22:30 UTC (17:30 HNE) — Passe finalisation (coordination_taktak + verification_deploiement) — Taktak
+
+- Skills : l'index `~/workspace/custom-skills/TAKATAK-SKILLS-INDEX.md` est **absent** de cette session. `verification_deploiement` a été lu dans `takatak-v1/docs/taktak-skills/`, `coordination_taktak` dans `takatak/docs/taktak-skills/`.
+- Révision prouvée par l'en-tête : GUARDIAN 47934178902 (22:29 UTC) : X-TAKATAK-Release = `5d564554` = main v1, 11 contrôles OK, 0 échec. « Reste en ligne » : `/api/health/ready` 200 (base ok) à chaque passe depuis 15:18 UTC, et encore à ~22:30.
+- Les runs v1 de 22:22 UTC (Coolify, Reconcile staging, staging build) sont « skipped » : aucun déploiement.
+- takatak : main `9a72b2d5`, déploiement Production 8360634268 success, 0 PR. Redirections revérifiées : `/invoices/` → `/login?next=…`, `/privacy&policy/` → `/privacy` ; 7 sur 7 à la passe horaire de 21:45.
+- Portage Drive revérifié par empreinte : la note Drive `1tR3g0o…` a le même sha256 (`f2969923…`) que `FINALISATION.md` sur main, et le fragment daté « 16 h 15 HNE » y figure une seule fois.
+- Liste de finalisation : aucune tâche faisable par un agent sans le propriétaire.
+- Courriel de fin : **non envoyé**, envoi SMTP impossible depuis cette session.
+
+— Taktak
+
 ## 2026-12-07 21:45 UTC (16:45 HNE) — Veille horaire : aucun changement en production — Taktak
 
 - `/api/health/ready` : HTTP 200, base ok (~21:41 UTC). GUARDIAN 47925795427 (21:42 UTC) : X-TAKATAK-Release = `5d564554`, 11 contrôles OK, 0 échec.
