@@ -1,5 +1,13 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-07 15:20 UTC (10:20 HNE) — Incident base de données : RÉTABLI — Taktak
+
+- `https://takatak.ca/api/health/ready` répond de nouveau **HTTP 200** `{"ok":true,"checks":{"process":"ok","database":"ok","supabase":"ok"}}` (~15:18 UTC). GUARDIAN 47852335506 (15:18 UTC) : 11 contrôles sur 11 OK, 0 échec, X-TAKATAK-Release = `75a033bd`.
+- Fenêtre d'indisponibilité observée : entre 13:50 UTC (dernier vert) et 14:56 UTC (dernière lecture 503) pour le début et la panne ; rétablie avant 15:18 UTC. Aucun commit, déploiement ni migration pendant la fenêtre ; aucune action de l'agent. Cause inconnue côté agent : à confirmer par Matt (journaux de la base / de Coolify).
+- Inchangé : main `75a033bd` ; PR #536/#535/#534/#531/#519 ; P1a bloquée (runbook §4c) ; takatak `46f84262` OK ; redirections 7/7.
+
+— Taktak
+
 ## 2026-12-07 15:00 UTC (10:00 HNE) — ALERTE production : base de données indisponible — Taktak
 
 - **Constaté en direct :** `https://takatak.ca/api/health/ready` répond **HTTP 503** `{"ok":false,"checks":{"process":"ok","database":"unavailable","supabase":"ok"}}`. Mesuré 2 fois par Firecrawl (~14:54 et ~14:56 UTC).
