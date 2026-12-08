@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 00:30 UTC (19:30 HNE) — Veille horaire : production sur 53fef8c6 = main ; nouvelle PR #541 (brouillon) — Taktak
+
+- **Résolu :** GUARDIAN 47954150408 (00:29 UTC) : X-TAKATAK-Release = **`53fef8c6f4c10b7f7c61fa56e431287adc02d747`** = main v1, 11 contrôles OK, 0 échec ; `/api/health/ready` 200, base ok. Coolify a fini par servir la tête de main après la fermeture de la fenêtre de 30 min (run 47938151991 rouge à 23:22). Aucune relance de l'agent. La construction Coolify dépasse donc parfois 30 min ; à confirmer par Matt dans les journaux Coolify.
+- Runs de 00:26 UTC (Coolify, Reconcile staging, Validate, staging build) : « skipped », déclenchés par la CI 47952193462 de la branche de la #541.
+- **Nouveau :** PR #541 (brouillon, `takatakca`, `feat/takatak-app-auth-scope-20261207`, tête `bd3d3451`, 2 fichiers +17/−2) : réserve la portée TAKATAK-APP et ajoute un test d'isolation ; permissions des routes existantes inchangées. Non touchée.
+- takatak : main `9a72b2d5`, déploiement success, 0 PR ; redirections 7/7.
+- Courriel de fin : **non envoyé**, envoi SMTP impossible depuis cette session.
+
+— Taktak
+
 ## 2026-12-07 23:25 UTC (18:25 HNE) — Déploiement de 53fef8c6 : production sur 2ddfbb9e, run Coolify rouge après 30 min — Taktak
 
 - Skills appliqués : `github_taktak` et `verification_deploiement` (lus dans `takatak-v1/docs/taktak-skills/`). Le skill `suivi_sessions_dev` est **introuvable** dans cette session (ni dans les dépôts, ni sur le disque).
