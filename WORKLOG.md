@@ -1,5 +1,20 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 13:42 UTC (08:42 HNE) — Veille — Taktak — PRODUCTION = MAIN `7a2f78d2` (#536 + #545 servies ; faux rouge Coolify)
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 13:38 et 13:39 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- takatak-v1 : main = `7a2f78d2` (inchangé depuis 12:43 UTC).
+- GUARDIAN 48072413545 (13:39 UTC) : réussi, 11 contrôles OK, 0 échec. **`apex_release` = `7a2f78d240d3f487dca69501aa7899ea4a5522c6` = main**, et `apex_ready` = « database and Supabase ok ».
+- **Le code de #536 (Loi 25 + langues FR/EN/ES) et de #545 (Dashboard) est donc servi en production.** Le retard sur main, ouvert depuis 07:17 UTC, est fermé.
+- Le déploiement Coolify 48064780361 (12:56 → 13:27 UTC) est marqué en échec, mais la révision est servie : **faux rouge** (construction plus longue que la fenêtre de 30 min, §4d du runbook).
+- PR ouvertes : #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`. Les 7 redirections ont été relues sans cache à 13:39 UTC, toutes en 200 sur takatak.ca : `/` → /, `/hosting/` → /hosting, `/login/` → /login, `/signup/` → /register, `/invoices/` → /login?next=/dashboard/invoices, `/privacy&policy/` → /privacy, `/university` → /.
+- Reste ouvert pour le propriétaire : corriger le garde de déploiement (validation `skipped` / « Main has moved since CI » à tort, voir la note de 08:15 UTC). Ce défaut a bloqué #543 puis #536/#545 ; il a été contourné, pas corrigé.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : ~14:40 UTC. Attendus : v1 `7a2f78d2`, takatak `ceaced7`.
+
+— Taktak
+
 ## 2026-12-08 13:18 UTC (08:18 HNE) — Veille — Taktak — nouveau train de déploiement EN COURS (inclut #536 + #545)
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 13:15 et 13:16 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
