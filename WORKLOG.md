@@ -1,5 +1,21 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 23:51 UTC (18:51 HNE) — Veille de contrôle après rechute — Taktak
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 23:48 et 23:49 UTC : HTTP 200 les deux fois, process/database/supabase = ok. Pas de nouvelle rechute depuis 23:27 UTC.
+- GUARDIAN 48190142928 (23:48 UTC) : réussi du premier coup, 11 contrôles OK, 0 échec ; `apex_release` = `7a2f78d2` (main `a6b859ba`, docs seulement, non servi) ; `apex_ready` OK.
+- Le run « public pages in a real browser » 48188252128 (23:36 UTC) a réussi.
+- PR ouvertes inchangées : #551 brouillon, #550, #548, #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`. Redirection relue par sondage sans cache : `/signup/` → takatak.ca/register (200). Les 7 redirections étaient toutes OK à 22:26 UTC.
+- Restent ouverts pour le propriétaire :
+  - les coupures brèves de 05:11, ~15:40 et ~23:25 UTC (journaux de l'hôte, de la base et de Coolify) ;
+  - le déploiement `a6b859ba` non servi ;
+  - le garde de déploiement.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : ~00:50 UTC (retour à l'horaire).
+
+— Taktak
+
 ## 2026-12-08 23:30 UTC (18:30 HNE) — Veille — Taktak — RECHUTE BRÈVE takatak.ca (3e de la journée), rétablie
 
 - ~23:25–23:26 UTC :
