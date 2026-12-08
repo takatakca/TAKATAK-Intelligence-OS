@@ -1,5 +1,16 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 01:05 UTC (20:05 HNE) — Passe finalisation : registre takatak mis à jour (v1 53fef8c6) ; copie Drive renouvelée — Taktak
+
+- AVANT : notes GitHub (WORKLOG, issue nº 2, takatak/WORKLOG) et Drive (dossier `docs`) relues.
+- État vivant : v1 main `53fef8c6` = servi (GUARDIAN 47958004702, 00:55 UTC, 11 contrôles OK, 0 échec ; ready 200). Run « site prices match billing » 47956788642 success (00:46). PR v1 ouvertes : #541 (brouillon), #536, #535, #534, #519.
+- PENDANT : `takatak/FINALISATION.md` et `WORKLOG.md` mis à jour (commit `9967043`) et relus identiques sur GitHub. Déploiement Production 8365253497 sur `9967043` « success ». Les 7 redirections ont été revérifiées ensuite (HTTP final 200).
+- Drive : nouvelle note `1Wl9CLTB…` (« 2026-12-07 19h55 — … — Taktak.md »), sha256 `2b0ec514…` identique au fichier du dépôt, fragment daté présent une fois. L'ancienne note `1tR3g0o…` porte la description « Remplacé… » ; rien n'a été effacé.
+- APRÈS : aucune tâche faisable par un agent sans le propriétaire.
+- Courriel de fin : **non envoyé**, envoi SMTP impossible depuis cette session.
+
+— Taktak
+
 ## 2026-12-08 00:30 UTC (19:30 HNE) — Veille horaire : production sur 53fef8c6 = main ; nouvelle PR #541 (brouillon) — Taktak
 
 - **Résolu :** GUARDIAN 47954150408 (00:29 UTC) : X-TAKATAK-Release = **`53fef8c6f4c10b7f7c61fa56e431287adc02d747`** = main v1, 11 contrôles OK, 0 échec ; `/api/health/ready` 200, base ok. Coolify a fini par servir la tête de main après la fermeture de la fenêtre de 30 min (run 47938151991 rouge à 23:22). Aucune relance de l'agent. La construction Coolify dépasse donc parfois 30 min ; à confirmer par Matt dans les journaux Coolify.
