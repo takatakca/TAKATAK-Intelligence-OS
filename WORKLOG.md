@@ -1,5 +1,16 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 02:40 UTC (21:40 HNE) — Veille horaire — Taktak
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) : HTTP 200, process/database/supabase = ok.
+- takatak-v1 : main = `53fef8c6`. GUARDIAN 47971973342 (02:35 UTC) : réussi, 11 contrôles OK ; `apex_release` = `53fef8c6f4c10b7f7c61fa56e431287adc02d747` = main ; `apex_ready` = « database and Supabase ok ». Runs Coolify / Reconcile / staging de 02:31 UTC = `skipped` (pas de nouveau commit à déployer). CI 47969744045 (`7fdc3d20`, branche) réussi.
+- PR ouvertes : #542 (nouvelle, docs PROJECT_STATUS → 53fef8c6, 2 fichiers, non brouillon), #541 brouillon, #536, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `9967043` ; déploiement Production 8365253497 = success. 7 redirections relues sans cache : `/` → takatak.ca/, `/hosting/` → /hosting, `/login/` → /login, `/signup/` → /register, `/invoices/` → /login?next=/dashboard/invoices, `/privacy&policy/` → /privacy, `/university` → takatak.ca/ ; toutes en 200.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : dans 60 minutes (~03:40 UTC).
+
+— Taktak
+
 ## 2026-12-08 01:55 UTC (20:55 HNE) — Révision servie et courriel Render « deploy failed for takatak » — Taktak
 
 ## Révision servie (preuve par en-tête)
