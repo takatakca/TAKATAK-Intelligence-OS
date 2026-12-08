@@ -1,5 +1,19 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 22:29 UTC (17:29 HNE) — Veille — Taktak — `a6b859ba` NON servi (docs seulement, impact nul)
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 22:25 et 22:26 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- GUARDIAN 48176222602 (22:26 UTC) : réussi, 11 contrôles OK, 0 échec. **`apex_release` = `7a2f78d2`, toujours différent de main `a6b859ba`**, 28 min après le rouge Coolify 48165209690 (21:58 UTC).
+- Ce n'est donc **pas un faux rouge** : la révision `a6b859ba` n'a pas été servie. **Impact utilisateur nul** : `a6b859ba` = `7a2f78d2` + `WORKLOG.md` et `docs/DASHBOARD_LIVE_AUDIT_2026-12-08.md`, aucun code applicatif. Aucun nouveau train ne partira seul tant que main ne bouge pas.
+- **Décision du propriétaire** (l'agent ne relance rien) : relancer le déploiement de `a6b859ba` pour aligner l'en-tête de release, ou laisser en l'état jusqu'à la prochaine fusion (#548 ou #550 sont des docs ; leur fusion relancera un train). À vérifier aussi côté Coolify : pourquoi la construction de `a6b859ba` n'a pas basculé.
+- PR ouvertes : #551 brouillon, #550, #548, #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`, déploiement Production 8367900038 = success. Les 7 redirections ont été relues sans cache à 22:26 UTC, toutes en 200 sur takatak.ca : `/` → /, `/hosting/` → /hosting, `/login/` → /login, `/signup/` → /register, `/invoices/` → /login?next=/dashboard/invoices, `/privacy&policy/` → /privacy, `/university` → /.
+- Restent ouverts pour le propriétaire : le garde de déploiement (note de 08:15 UTC), les coupures brèves de l'hôte (05:11 et ~15:40 UTC) et le déploiement `a6b859ba` non servi.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : ~23:25 UTC. Le site est sain ; l'écart est documentaire.
+
+— Taktak
+
 ## 2026-12-08 22:06 UTC (17:06 HNE) — Veille — Taktak — Coolify `a6b859ba` rouge (à confirmer : faux rouge probable)
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 22:02 et 22:03 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
