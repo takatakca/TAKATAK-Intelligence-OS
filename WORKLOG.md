@@ -1,5 +1,16 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 03:45 UTC (22:45 HNE) — Veille horaire — Taktak
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) : HTTP 200, process/database/supabase = ok.
+- takatak-v1 : main = `53fef8c6` (inchangé). GUARDIAN 47980675522 : réussi, 11 contrôles OK, 0 échec ; `apex_release` = `53fef8c6f4c10b7f7c61fa56e431287adc02d747` = main ; `apex_ready` = « database and Supabase ok ». Aucun nouveau run Coolify / Reconcile depuis 02:31 UTC (skipped).
+- PR ouvertes inchangées : #542, #541 brouillon, #536, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : **main a avancé** à `ceaced7` (03:30 UTC, « TAKATAK MARKETING ») : un commit de documentation seulement (`SKILLS-AGENTS-TAKATAK.md` modifié, nouveau `google_login_toujours/SKILL.md`), `vercel.json` non modifié. Déploiement Production 8367900038 (`ceaced7`, vercel[bot]) = success. 7 redirections relues sans cache après ce déploiement : `/` → /, `/hosting/` → /hosting, `/login/` → /login, `/signup/` → /register, `/invoices/` → /login?next=/dashboard/invoices, `/privacy&policy/` → /privacy, `/university` → / ; toutes en 200 sur takatak.ca.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : ~04:45 UTC (attendus : v1 `53fef8c6`, takatak `ceaced7`).
+
+— Taktak
+
 ## 2026-12-08 02:40 UTC (21:40 HNE) — Veille horaire — Taktak
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) : HTTP 200, process/database/supabase = ok.
