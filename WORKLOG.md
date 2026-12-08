@@ -1,5 +1,18 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 21:44 UTC (16:44 HNE) — Veille — Taktak — déploiement docs EN COURS (#549)
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 21:40 et 21:41 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- takatak-v1 : **main = `a6b859ba`**. La PR #549 a été fusionnée par TAKATAK MARKETING à 21:13 UTC. Elle ne touche que de la documentation (`WORKLOG.md`, `docs/DASHBOARD_LIVE_AUDIT_2026-12-08.md`) ; le code applicatif est identique à `7a2f78d2`.
+- Train de `a6b859ba` : CI 48162721838 réussi, validation 48165209753 réussie, Reconcile 48165209836 réussi, staging 48165488304 réussi. **Coolify production 48165209690 en cours** depuis 21:26 UTC (fenêtre jusqu'à ~21:56 UTC).
+- GUARDIAN 48167976867 (21:41 UTC) : réussi, 11 contrôles OK, 0 échec. `apex_release` = `7a2f78d2` (révision précédente, même code applicatif, attendu pendant la construction) ; `apex_ready` OK.
+- PR ouvertes : #548 (docs), #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`, déploiement Production = success. Les 7 redirections étaient toutes OK à 18:41 UTC et `/` à 20:41 UTC ; pas de relecture à cette passe.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : dans 20 minutes (~22:02 UTC), à cause du déploiement en cours. Attendu : en-tête de release `a6b859ba`. Un rouge Coolify sera à confirmer par GUARDIAN.
+
+— Taktak
+
 ## 2026-12-08 20:44 UTC (15:44 HNE) — Veille horaire — Taktak
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 20:40 et 20:41 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
