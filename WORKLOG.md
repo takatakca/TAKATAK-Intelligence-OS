@@ -1,5 +1,22 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 23:30 UTC (18:30 HNE) — Veille — Taktak — RECHUTE BRÈVE takatak.ca (3e de la journée), rétablie
+
+- ~23:25–23:26 UTC :
+  - Firecrawl lit `/api/health/ready` en **HTTP 503** : `{"ok":false,"checks":{"process":"ok","database":"unavailable","supabase":"ok"}}` ;
+  - GUARDIAN 48186616231 est en **échec** sur `connect ETIMEDOUT 31.220.96.134:443`.
+- 23:27 UTC : `/api/health/ready` revient à HTTP 200, process/database/supabase = ok.
+- 23:28 UTC : GUARDIAN 48186929115 réussi, 11 contrôles OK, 0 échec ; `apex_release` = `7a2f78d2`, `apex_ready` OK.
+- backend.takatak.ca (hôte distinct) est resté `ready` (200) à 23:27 UTC.
+- **Motif récurrent** : coupure de connexion vers l'hôte 31.220.96.134, ou base indisponible, pendant 1 à 5 min, sans déploiement en cours cette fois. Occurrences : 05:11–05:16, ~15:40 et ~23:25 UTC. Même famille que l'incident base de données du 2026-12-07 (13:50–15:18 UTC). **Cause invisible depuis l'agent** : à examiner par Matt dans les journaux Coolify / PostgreSQL / hôte (redémarrages, OOM, pooler, réseau).
+- takatak-v1 : main = `a6b859ba` ; la révision servie reste `7a2f78d2` (déploiement docs non servi, impact nul, voir la note de 22:29 UTC). Aucun nouveau déploiement. Le run « site prices match billing » (22:37 UTC) a réussi.
+- PR ouvertes inchangées : #551 brouillon, #550, #548, #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`, déploiement Production = success. Les 7 redirections étaient toutes OK à 22:26 UTC ; pas de relecture à cette passe.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : dans 20 minutes (~23:47 UTC), à cause de la rechute.
+
+— Taktak
+
 ## 2026-12-08 22:29 UTC (17:29 HNE) — Veille — Taktak — `a6b859ba` NON servi (docs seulement, impact nul)
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 22:25 et 22:26 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
