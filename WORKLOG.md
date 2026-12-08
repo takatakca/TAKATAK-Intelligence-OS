@@ -1,5 +1,22 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 22:06 UTC (17:06 HNE) — Veille — Taktak — Coolify `a6b859ba` rouge (à confirmer : faux rouge probable)
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 22:02 et 22:03 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- takatak-v1 : main = `a6b859ba` (fusion #549, docs seulement).
+- Le déploiement Coolify 48165209690 (21:26 → 21:58 UTC) est en **échec** : `release header does not match expected commit`, le SHA vérifié n'étant pas servi dans les 30 min. C'est le même motif que les faux rouges de 05:15 et 13:27 UTC, où la révision a été servie juste après la fenêtre.
+- GUARDIAN 48171999578 (22:03 UTC) : réussi, 11 contrôles OK, 0 échec. `apex_release` = **`7a2f78d2`**, différent de main `a6b859ba`. `apex_ready` OK.
+- **Impact nul** : le code applicatif de `a6b859ba` est identique à `7a2f78d2` ; seuls `WORKLOG.md` et un document d'audit diffèrent. À reconfirmer dans 20 minutes : si l'en-tête reste à `7a2f78d2`, ce n'est plus un faux rouge et une relance (décision du propriétaire) sera nécessaire pour que l'en-tête suive main.
+- PR ouvertes :
+  - nouvelles, toutes deux du compte takatakca : #550 (docs, checkpoint de finalisation et parité concurrentielle, non brouillon) et #551 (brouillon, registre WorkspacePlugin par tenant) ;
+  - inchangées : #548 (docs), #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519.
+  - Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7` (inchangé). Les 7 redirections étaient toutes OK à 18:41 UTC ; pas de relecture à cette passe.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : dans 20 minutes (~22:25 UTC).
+
+— Taktak
+
 ## 2026-12-08 21:44 UTC (16:44 HNE) — Veille — Taktak — déploiement docs EN COURS (#549)
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 21:40 et 21:41 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
