@@ -1,5 +1,19 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 15:44 UTC (10:44 HNE) — Veille horaire — Taktak — coupure réseau brève vue par GUARDIAN
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 15:40 et 15:42 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- GUARDIAN 48096516873 (~15:40 UTC) en **échec** au job « production » : `connect ETIMEDOUT 31.220.96.134:443` (IPv6 `ENETUNREACH`). Le runner GitHub n'a pas joint takatak.ca, alors que Firecrawl le joignait à la même minute.
+- GUARDIAN 48096629083 (relancé, 15:41 UTC) : **réussi**, 11 contrôles OK, 0 échec ; `apex_release` = `7a2f78d240d3f487dca69501aa7899ea4a5522c6` = main ; `apex_ready` OK.
+- Lecture : coupure réseau brève entre le runner et l'hôte, sans effet observé côté site. C'est le même motif de `ConnectTimeout` que celui de 05:11 UTC, sans base de données en échec cette fois. Ce n'est pas établi et c'est à surveiller.
+- takatak-v1 : main = `7a2f78d2` (inchangé), aucun nouveau run de déploiement. PR ouvertes inchangées : #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519.
+- takatakca/takatak : main = `ceaced7`, déploiement Production = success. Redirection relue par sondage sans cache : `/university` → takatak.ca/ (200). Les 7 redirections étaient toutes OK à 13:39 UTC.
+- Reste ouvert pour le propriétaire : corriger le garde de déploiement (note de 08:15 UTC). À vérifier aussi dans les journaux de l'hôte 31.220.96.134 : les coupures brèves de 05:11 et ~15:40 UTC.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : ~16:40 UTC.
+
+— Taktak
+
 ## 2026-12-08 14:43 UTC (09:43 HNE) — Veille horaire — Taktak
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 14:40 et 14:41 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
