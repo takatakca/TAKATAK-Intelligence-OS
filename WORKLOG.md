@@ -1,5 +1,19 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 05:40 UTC (00:40 HNE) — Veille — Taktak — 9ebcf5b9 EN PRODUCTION (faux rouge Coolify)
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 05:37 et 05:38 UTC : HTTP 200 les deux fois, process/database/supabase = ok. Pas de rechute.
+- takatak-v1 : main = `9ebcf5b9` (fusion #542, documentation seulement).
+- GUARDIAN 47995761789 (05:38 UTC) : réussi, 11 contrôles OK, 0 échec. **`apex_release` = `9ebcf5b919114feac2fa69224bdfc72af651fe54` = main**, et `apex_ready` = « database and Supabase ok ».
+- Le déploiement Coolify 47988347212 est marqué **rouge à 05:15 UTC** (« attempt 96/96 … release header does not match » après 30 min). La construction a dépassé la fenêtre d'attente, puis la nouvelle révision a été servie : **faux rouge**, conforme au §4d du runbook.
+- L'instabilité de 05:11–05:16 UTC (ConnectTimeout, puis database unavailable) coïncide avec la fin de cette fenêtre. Hypothèse probable, non établie : la bascule du conteneur Coolify. À confirmer dans les journaux Coolify.
+- PR ouvertes : #544 (nouvelle, brouillon, compte takatakca : API droits vie privée R2F + accueil en espagnol), #543, #541 brouillon, #536, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent. Des runs CI et domaines en lecture seule étaient en cours sur `2a0f0e2d` (branche).
+- takatakca/takatak : main = `ceaced7`, déploiement Production 8367900038 = success. Les 7 redirections ont été relues sans cache, toutes en 200 sur takatak.ca : `/` → /, `/hosting/` → /hosting, `/login/` → /login, `/signup/` → /register, `/invoices/` → /login?next=/dashboard/invoices, `/privacy&policy/` → /privacy, `/university` → /.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : dans 60 minutes (~06:40 UTC). Attendus : v1 `9ebcf5b9`, takatak `ceaced7`.
+
+— Taktak
+
 ## 2026-12-08 05:17 UTC (00:17 HNE) — Veille (déploiement en cours) — Taktak — INSTABILITÉ BRÈVE
 
 - **Instabilité brève observée sur takatak.ca, avec récupération sans action de l'agent :**
