@@ -1,5 +1,20 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 20:44 UTC (15:44 HNE) — Veille horaire — Taktak
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 20:40 et 20:41 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- takatak-v1 : main = `7a2f78d2` (inchangé). GUARDIAN 48156556516 (20:41 UTC) : réussi, 11 contrôles OK, 0 échec ; `apex_release` = `7a2f78d240d3f487dca69501aa7899ea4a5522c6` = main ; `apex_ready` OK. Aucun nouveau déploiement.
+- PR ouvertes :
+  - nouvelles, toutes deux du compte takatakca et documentation seulement, non brouillons : #548 (« reconcile current live release and owner gates », 19:49 UTC) et #549 (« re-check dashboard audit against main 7a2f78d (live = main) », 20:19 UTC) ;
+  - inchangées : #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519.
+  - Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`, déploiement Production = success. Redirection relue par sondage sans cache : `/` → takatak.ca/ (200). Les 7 redirections étaient toutes OK à 18:41 UTC.
+- Restent ouverts pour le propriétaire : le garde de déploiement (note de 08:15 UTC) et les coupures brèves de l'hôte (05:11 et ~15:40 UTC). Une fusion de #548 ou #549 déclenchera un nouveau train ; ce sont des docs seulement, et la révision servie changera sans changer le code applicatif.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : ~21:40 UTC.
+
+— Taktak
+
 ## 2026-12-08 19:44 UTC (14:44 HNE) — Veille horaire — Taktak
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 19:40 et 19:41 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
