@@ -1,5 +1,24 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 08:15 UTC (03:15 HNE) — Veille — Taktak — PRODUCTION EN RETARD SUR MAIN (#536 + #545 non déployées)
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 08:10 et 08:11 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- takatak-v1 : main = `5aadf092` (#536 Loi 25/langues + #545 Dashboard, code applicatif, fusionnées à 07:17 UTC), inchangé depuis.
+- GUARDIAN 48013462427 (07:46 → 07:52 UTC) : réussi, mais **`apex_release` = `83a4409c`**. La production sert la révision d'avant #536/#545. Ce n'est pas un faux rouge, car le code applicatif diffère.
+- Les deux déploiements Coolify de `5aadf092` sont en **échec** :
+  - 48010957666 (07:28 → 07:50) : `Production artifact validation for 5aadf092… concluded skipped.` ;
+  - 48011369546 (07:31 → 07:52) : `Main has moved since CI: refusing stale production deploy.`, alors que main n'a pas bougé depuis 07:17 ;
+  - le Reconcile staging 48011369381 est en échec (« Refusing stale staging migration train ») ; le Reconcile 48010957693 et le staging 48013375165 ont réussi.
+  - Aucun nouveau train ne partira seul tant que main ne bouge pas.
+- **Défaut récurrent du garde de déploiement** : c'est le même motif que pour #543 à 05:52 UTC. Il apparaît dès que plusieurs workflow_run dupliqués existent sur le même SHA (67 runs ici, 123 pour `83a4409c`). L'attente lit une validation `skipped`, ou conclut à tort que main a bougé. Pour #543, la production a été rattrapée entre 06:41 et 07:17 UTC par une action hors agent.
+- **Décision du propriétaire** (l'agent ne relance rien) : relancer le déploiement production de `5aadf092`, puis confirmer par GUARDIAN. À plus long terme, corriger la sélection de la validation dans `coolify-production-deploy.yml` : retenir la dernière validation réussie pour le SHA exact, et ignorer les `skipped`.
+- PR ouvertes : #547, #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`, déploiement Production 8367900038 = success. Les 7 redirections ont été relues sans cache, toutes en 200 sur takatak.ca : `/` → /, `/hosting/` → /hosting, `/login/` → /login, `/signup/` → /register, `/invoices/` → /login?next=/dashboard/invoices, `/privacy&policy/` → /privacy, `/university` → /.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : dans 60 minutes (~09:15 UTC). La production est saine ; le retard attend une décision.
+
+— Taktak
+
 ## 2026-12-08 07:50 UTC (02:50 HNE) — Veille — Taktak — #543 servie ; #536 + #545 fusionnées, déploiement en file
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 07:45 et 07:50 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
