@@ -1,5 +1,20 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 11:18 UTC (06:18 HNE) — Veille horaire — Taktak — retard sur main inchangé
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 11:15 et 11:16 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- takatak-v1 : main = `5aadf092` (#536 + #545), inchangé. Aucun nouveau déploiement depuis l'échec de 07:52 UTC.
+- GUARDIAN 48048030397 (11:15 UTC) : réussi, 11 contrôles OK, 0 échec. **`apex_release` = `83a4409c`**, différent de main ; `apex_ready` OK.
+- La relance du déploiement production de `5aadf092` reste une **décision du propriétaire** ; l'agent ne relance rien. Le défaut du garde est décrit dans la note de 08:15 UTC.
+- PR ouvertes inchangées : #547, #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519.
+- takatakca/takatak : main = `ceaced7`, déploiement Production = success.
+  - Relus sans cache à 11:16 UTC, tous en 200 sur takatak.ca : `/` → /, `/signup/` → /register, `/invoices/` → /login?next=/dashboard/invoices, `/privacy&policy/` → /privacy, `/university` → /.
+  - `/login/` et `/hosting/` ont été relus à 09:16 et 10:16 UTC.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : ~12:15 UTC.
+
+— Taktak
+
 ## 2026-12-08 10:18 UTC (05:18 HNE) — Veille horaire — Taktak — retard sur main inchangé
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 10:15 et 10:16 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
