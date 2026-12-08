@@ -1,5 +1,25 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 06:45 UTC (01:45 HNE) — Veille — Taktak — PRODUCTION EN RETARD SUR MAIN (#543 non déployée)
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 06:41 et 06:42 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- takatak-v1 : **main = `83a4409c`**. La PR #543 a été fusionnée à 05:43 UTC par le compte takatakca (« working tools for clients » : AI trial auto-claim, Lab, ads, connecteurs). Elle compte 8 commits et 29 fichiers, **avec du code applicatif** (`src/app/dashboard/*`, `src/app/api/ai-studio/generate/route.ts`, `ci.yml`, `package.json`…).
+- GUARDIAN 48004280570 (06:41 UTC) : réussi, 11 contrôles OK, 0 échec. Mais **`apex_release` = `9ebcf5b9`** : la production sert la révision d'avant #543. Ce n'est pas un faux rouge, car le code applicatif diffère.
+- Cause relevée dans les runs :
+  - le seul déploiement Coolify réel pour `83a4409c` est le run 47997701971 (05:52 → 05:56 UTC), en **échec** ;
+  - l'étape « Wait for exact production artifact validation » se termine par `Production artifact validation for 83a4409c… concluded skipped.` ;
+  - la validation 47997701953 et le staging 47997984416 de la même révision ont pourtant réussi ;
+  - les 30 runs Coolify suivants (06:05 → 06:35 UTC, déclenchés par workflow_run) sont tous `skipped` ;
+  - main n'a pas bougé depuis 05:43 UTC.
+- Lecture probable, **non vérifiée** : l'attente a lu une des nombreuses validations dupliquées et `skipped` (123 runs sur ce SHA), au lieu de la validation réussie. Le garde « stale main » a alors refusé le déploiement. Aucun nouveau train ne relancera seul tant que main ne bouge pas.
+- **Décision du propriétaire** (l'agent ne relance rien) : relancer le déploiement production de `83a4409c` (workflow_dispatch du déploiement Coolify ou redéploiement Coolify), puis confirmer par GUARDIAN. Ou attendre la prochaine fusion sur main, qui produira un nouveau train.
+- PR ouvertes : #546 (nouvelle, docs audit app mobile), #545 (nouvelle, tableau de bord Plugins / Social / Ads), #544 brouillon, #541 brouillon, #536, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`, déploiement Production 8367900038 = success. Redirection relue par sondage sans cache : `/invoices/` → takatak.ca/login?next=/dashboard/invoices (200). Les 7 redirections étaient toutes OK à 05:38 UTC sur ce même déploiement.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : dans 60 minutes (~07:45 UTC). La production est saine ; le retard sur main attend une décision. Attendus : main `83a4409c`, servi `9ebcf5b9` tant que rien n'est relancé.
+
+— Taktak
+
 ## 2026-12-08 05:40 UTC (00:40 HNE) — Veille — Taktak — 9ebcf5b9 EN PRODUCTION (faux rouge Coolify)
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 05:37 et 05:38 UTC : HTTP 200 les deux fois, process/database/supabase = ok. Pas de rechute.
