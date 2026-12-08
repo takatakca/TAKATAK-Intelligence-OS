@@ -1,5 +1,24 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 07:50 UTC (02:50 HNE) — Veille — Taktak — #543 servie ; #536 + #545 fusionnées, déploiement en file
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 07:45 et 07:50 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- **#543 est maintenant servie** : GUARDIAN 48009340731, lancé par le compte takatakca à 07:17 UTC, donne `apex_release` = `83a4409c0dd47c7f8382c38129dea3ba32a77f88` et `apex_ready` OK. Le retard signalé à 06:45 UTC a donc été rattrapé entre 06:41 et 07:17 UTC, par une action hors agent.
+- takatak-v1 : **main = `5aadf092`**. Deux squash-merges ont été faits par TAKATAK MARKETING à 07:17 UTC : #536 (Loi 25 + choix de langue FR/EN/ES) et #545 (Dashboard : Plugins, cause du verrou Social, Ads). Ensemble, 33 fichiers, avec du code applicatif. #546 est fermée sans fusion.
+- Train de déploiement pour `5aadf092` :
+  - CI push 48009322374 : réussi ;
+  - Reconcile staging 48010957693 : réussi ;
+  - validation 48010957750 : annulée ; validation 48011369635 : en échec (« Current main advanced; skipping stale production artifact validation ») ;
+  - Coolify production 48010957666 : **en file**, et 48011369546 : **en attente** ;
+  - staging 48013375165 : en file.
+- Les runners GitHub Actions sont saturés : le GUARDIAN lancé par l'agent (48013462427, 07:46 UTC) est resté en file au moins 4 minutes, sans résultat à cette passe.
+- PR ouvertes : #547 (nouvelle), #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7` (inchangé), déploiement Production 8367900038 = success. Redirections non relues à cette passe ; elles étaient toutes OK à 05:38 UTC et `/invoices/` à 06:42 UTC, sur ce même déploiement.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : dans 20 minutes (~08:10 UTC), à cause du déploiement en file. Attendu : en-tête de release `5aadf092` une fois Coolify terminé.
+
+— Taktak
+
 ## 2026-12-08 06:45 UTC (01:45 HNE) — Veille — Taktak — PRODUCTION EN RETARD SUR MAIN (#543 non déployée)
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 06:41 et 06:42 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
