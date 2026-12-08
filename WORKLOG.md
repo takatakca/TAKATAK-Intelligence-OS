@@ -1,5 +1,20 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 16:44 UTC (11:44 HNE) — Veille horaire — Taktak
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 16:40 et 16:41 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- takatak-v1 : main = `7a2f78d2` (inchangé). GUARDIAN 48108996046 (16:41 UTC) : réussi, 11 contrôles OK, 0 échec, aucun délai de connexion ; `apex_release` = `7a2f78d240d3f487dca69501aa7899ea4a5522c6` = main ; `apex_ready` OK.
+- Aucun nouveau déploiement. Le scheduler de production 48100264623 (15:59 UTC) a réussi.
+- PR ouvertes inchangées : #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`, déploiement Production 8367900038 = success. Les 7 redirections ont été relues sans cache à 16:41 UTC, toutes en 200 sur takatak.ca : `/` → /, `/hosting/` → /hosting, `/login/` → /login, `/signup/` → /register, `/invoices/` → /login?next=/dashboard/invoices, `/privacy&policy/` → /privacy, `/university` → /.
+- Restent ouverts pour le propriétaire :
+  - corriger le garde de déploiement (note de 08:15 UTC) ;
+  - vérifier dans les journaux de l'hôte 31.220.96.134 les coupures brèves de 05:11 et ~15:40 UTC.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : ~17:40 UTC.
+
+— Taktak
+
 ## 2026-12-08 15:44 UTC (10:44 HNE) — Veille horaire — Taktak — coupure réseau brève vue par GUARDIAN
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 15:40 et 15:42 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
