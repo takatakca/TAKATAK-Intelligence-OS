@@ -1,5 +1,22 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 05:17 UTC (00:17 HNE) — Veille (déploiement en cours) — Taktak — INSTABILITÉ BRÈVE
+
+- **Instabilité brève observée sur takatak.ca, avec récupération sans action de l'agent :**
+  - ~05:11 UTC : GUARDIAN 47992193946 en échec. Job « production », étape « Probe public takatak.ca » : `ConnectTimeoutError` vers 31.220.96.134:443 (délai 10 s). À la même minute, Firecrawl ne joint pas `/api/health/ready` (tous les moteurs échouent).
+  - ~05:12 UTC : la page d'accueil takatak.ca répond 200 (Firecrawl, proxy stealth).
+  - 05:14 UTC : GUARDIAN 47992592919 réussi, 11 contrôles OK, 0 échec, `apex_release` = `53fef8c6`, `apex_ready` OK. Mais à 05:14 UTC, Firecrawl lit `/api/health/ready` en **HTTP 503** : `{"ok":false,"checks":{"process":"ok","database":"unavailable","supabase":"ok"}}`.
+  - 05:16 UTC : `/api/health/ready` revient à HTTP 200, process/database/supabase = ok.
+  - Même motif que l'incident base de données de l'après-midi du 2026-12-07 (13:50–15:18 UTC). Cause non visible depuis l'agent : à vérifier par Matt dans les journaux Coolify / PostgreSQL.
+- Le backend.takatak.ca (hôte distinct, 209.145.49.63) est resté `ready` (200) à 05:12 UTC.
+- takatak-v1 : main = `9ebcf5b9` (fusion #542, documentation seulement). Le déploiement Coolify production 47988347212 est **toujours en cours** (démarré à 04:40 UTC, en cours à 05:14). La production sert encore `53fef8c6`, avec un code applicatif identique. La coupure peut coïncider avec la construction ou la bascule Coolify ; ce n'est pas établi.
+- PR ouvertes : #543, #541 brouillon, #536, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7` (inchangé), déploiement Production 8367900038 = success. Les redirections n'ont pas été relues à cette passe ; elles étaient toutes OK à 03:45 UTC sur ce même déploiement.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : dans 20 minutes (~05:37 UTC), à cause de la rechute et du déploiement en cours.
+
+— Taktak
+
 ## 2026-12-08 04:50 UTC (23:50 HNE) — Veille horaire — Taktak
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) : HTTP 200, process/database/supabase = ok.
