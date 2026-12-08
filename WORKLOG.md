@@ -1,5 +1,25 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 01:55 UTC (20:55 HNE) — Révision servie et courriel Render « deploy failed for takatak » — Taktak
+
+## Révision servie (preuve par en-tête)
+- takatak.ca : GUARDIAN 47965628685 (01:52 UTC) — X-TAKATAK-Release = `53fef8c6f4c10b7f7c61fa56e431287adc02d747` = main de takatak-v1 ; 11 contrôles OK, 0 échec.
+- Backend de production `https://backend.takatak.ca` (Coolify, vps2) : `/health/version` = `26f4e8565f3048ad1c74eaa22baca783fe76d5c0`, `/health/ready` = `ready` (HTTP 200). `main` de takatakca/takatakbackend = `7694fcf` ; entre 26f4e85 et 7694fcf, seuls `WORKLOG.md` et `docs/DEPLOYMENT.md` changent : le code servi est celui de main.
+
+## Courriel Render du 2026-12-07 à 20:09:33 HNE (01:09:33 UTC)
+- Service : Render « takatak », `srv-d3dpn73uibrs73a8afqg`, déploiement `dep-dcblaefb9u1s73drjaj0`. Commit : `7694fcf` (fusion de la PR #21 de takatakbackend, documentation seulement).
+- Ce même service avait déjà échoué le 2026-12-06 à 23:07 UTC (commit `9ed060c`, `dep-dcaucqbtqb8s738i00jg`). C'est un échec récurrent, pas un incident nouveau.
+- Ce service Render est **l'ancien hôte** (`takatak.onrender.com`, offre gratuite). Lecture directe à 01:49 UTC : écran de réveil Render, HTTP 503 « Application loading ». La production du backend est sur Coolify (`backend.takatak.ca`) depuis le 2026-12-07, ce que confirme le WORKLOG de takatakbackend : déploiement de 26f4e85 vérifié en direct, verify-rotation 7/7.
+- Cause probable (les journaux Render demandent une connexion au tableau de bord, que l'agent n'a pas, donc **non vérifié**) : Render construit toujours `main` avec le `Dockerfile`. Celui-ci lance `scripts/check-release-readiness.js` avant le serveur, et ce contrôle exige `DATABASE_URL` (ou `PGHOST`/`PGDATABASE`/`PGUSER`/`PGPASSWORD`), `JWT_KEY_ID`, `ISSUER`, `CORS_ORIGINS` et les clés JWT inline. L'ancien service Render (configuré pour MongoDB) n'a vraisemblablement pas ces variables. De plus, la PR #20 a retiré `keys/private.pem` du dépôt. Le contrôle échoue, le conteneur s'arrête, et Render marque le déploiement en échec.
+- Impact : **aucun sur takatak.ca ni sur backend.takatak.ca**. L'ancien site takatak-delta redirige vers takatak.ca, donc plus aucune page publique n'appelle `takatak.onrender.com`.
+
+## Décision du propriétaire (aucune action de l'agent)
+- Suspendre l'ancien service Render « takatak » ou couper son déploiement automatique, pour arrêter ces courriels d'échec. Ou lire les journaux de `dep-dcblaefb9u1s73drjaj0` pour confirmer la cause avant de décider.
+
+Courriel de fin : non envoyé, envoi SMTP impossible depuis cette session.
+
+— Taktak
+
 ## 2026-12-08 01:35 UTC (20:35 HNE) — Veille horaire : aucun changement en production — Taktak
 
 - `/api/health/ready` 200, base ok (~01:31 UTC). GUARDIAN 47963312585 (01:32 UTC) : X-TAKATAK-Release = `53fef8c6` = main v1, 11 contrôles OK, 0 échec.
