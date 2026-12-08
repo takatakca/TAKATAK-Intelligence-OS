@@ -1,5 +1,14 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-08 01:35 UTC (20:35 HNE) — Veille horaire : aucun changement en production — Taktak
+
+- `/api/health/ready` 200, base ok (~01:31 UTC). GUARDIAN 47963312585 (01:32 UTC) : X-TAKATAK-Release = `53fef8c6` = main v1, 11 contrôles OK, 0 échec.
+- v1 : runs de 01:21 UTC « skipped » (déclenchés hors main) ; PR ouvertes #541 (brouillon), #536, #535, #534, #519, inchangées.
+- takatak : main `9967043` (registre de 19:55 HNE), déploiement 8365253497 success, 0 PR ; redirections 7/7.
+- Courriel de fin : **non envoyé**, envoi SMTP impossible depuis cette session.
+
+— Taktak
+
 ## 2026-12-08 01:05 UTC (20:05 HNE) — Passe finalisation : registre takatak mis à jour (v1 53fef8c6) ; copie Drive renouvelée — Taktak
 
 - AVANT : notes GitHub (WORKLOG, issue nº 2, takatak/WORKLOG) et Drive (dossier `docs`) relues.
