@@ -1,5 +1,28 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 23:48 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Base de données brièvement indisponible vers 23:46 UTC, rétablie en moins de 2 minutes.**
+- 23:44 UTC : `/api/health/ready` répond 200, `{"ok":true}`. GUARDIAN 48433381800 (23:45 UTC) : 11 contrôles sur 11 réussis. Le site sert **a6b859b**, ce qui correspond à la tête de main.
+- **~23:46 UTC** : `/api/health/ready` répond **503**, `{"ok":false,"checks":{"process":"ok","database":"unavailable","supabase":"ok"}}`, vu par Firecrawl.
+- 23:47 UTC : de nouveau 200, `{"ok":true}` ; database à « ok ».
+
+**Différence avec les épisodes de 14:30 et 17:01.**
+- Cette fois, ce n'est pas une connexion refusée vue seulement depuis GitHub. L'application répondait, mais **la base PostgreSQL ne répondait plus**.
+- C'est le même symptôme que l'épisode du 9 décembre ~01:51 UTC (503 « database unavailable »). L'épisode du 8 décembre ~23:25 UTC était à une heure voisine.
+- Pour Matt, à vérifier côté hôte vers 23:46 UTC :
+  - journaux PostgreSQL (redémarrage, OOM, pool de connexions saturé, sauvegarde ou vacuum planifié) ;
+  - journaux Coolify ;
+  - mémoire de l'hôte.
+
+**Inchangé.**
+- takatak-v1 : 11 PRs ouvertes ; #553 et #554 attendent Matt.
+- takatak (ancien site) : main = c234a59 ; /login/ mène à takatak.ca/login.
+
+**Accès manquants.** Journaux PostgreSQL, Coolify et hôte ; Render ; SMTP. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP.
+
+Recontrôle dans 20 minutes. Aucune action sur la production.
+
 ## 2026-12-09 22:44 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable : aucun changement depuis 21:41.**
