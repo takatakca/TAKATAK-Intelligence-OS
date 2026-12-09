@@ -2,7 +2,20 @@
 
 Prepared 2026-12-06 by **Taktak**. Names only: no secret value, token, password or database URL belongs in this public repository, in an issue, or on the agent board.
 
-## 1. Verified live state (re-checked 2026-12-07 03:12 UTC)
+## 0. Current verified state (re-checked 2026-12-09 13:50 UTC, Taktak)
+
+| Item | Value | Evidence |
+| --- | --- | --- |
+| V1 `main` | `a6b859bab9e5d8e997c9c4648c92fce44ff6f1f1` (docs-only #549) | GitHub API |
+| Served release | `a6b859ba…` = `main` | GUARDIAN 48312520800 (13:27 UTC): 11/11 checks, `apex_release` = `a6b859ba…`; `/api/health/ready` 200 `{"ok":true}` at 13:50 UTC |
+| Automatic deploy | Works, but shows false reds: duplicate `workflow_run` copies (67–123 per SHA) make the guard read a `skipped` validation copy, and superseded CI runs fail with "Main has moved since CI". **Fix: PR takatak-v1#553** (open, CI green, not merged — owner) | runs 48165209690, 48064780361 |
+| P1a migration `20261206190000_growth_experiments_p1` | **Still not applied.** Last production reconcile 47788481520 (2026-12-07 09:17 UTC) stops on the unfinished row `20261007190000_customer_intelligence_foundation` (§4c). No run since. | Actions API |
+| P1b + P2a | #534 / #535 drafts are stacked on the merged #533 branch (40 commits behind `main`). Their two feature commits re-apply on current `main` **with no code conflict**: **draft PR takatak-v1#554** (flag `TAKATAK_EXPERIMENTS_MANAGER` OFF). #534/#535 left open. | local cherry-pick; PR #554 exact-head CI `linux-quality-and-artifact` **success** on `451e64a2` |
+| Old site (takatak repo `ceaced7`) | 7/7 redirects to takatak.ca verified 2026-12-09 08:15–10:21 UTC | Firecrawl, no cache |
+
+Owner order of operations, unchanged in substance: (1) review/merge #553; (2) settle the `20261007190000` row after a verified backup (§4c); (3) audit, then apply P1a; (4) merge #554 instead of #534+#535; (5) set `TAKATAK_EXPERIMENTS_MANAGER=on` and verify (§5); (6) P2 counsel review before any enrolment (row 8).
+
+## 1. Verified live state (historical) (re-checked 2026-12-07 03:12 UTC)
 
 | Item | Value | Evidence |
 | --- | --- | --- |

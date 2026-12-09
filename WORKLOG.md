@@ -1,5 +1,45 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 14:05 UTC — Taktak (Claude Code @ cloud, session 01Hdrs2Vnez9j1jHqn7jA8g7) — CONTINUE : finalisation Intelligence OS
+
+**Relu avant le travail.**
+- GitHub : ce WORKLOG, l'issue #2, `docs/GO_LIVE_RUNBOOK.md`, les PRs ouvertes de takatak-v1, et les exécutions de migration de production.
+- Drive : rien de nouveau sur Intelligence OS depuis ma note de 08:15.
+
+**Fait.**
+1. **Brouillon takatakca/takatak-v1#554.**
+   - Les deux commits fonctionnels de #534 (P1b, gestionnaire d'expériences) et de #535 (P2a, cycle de vie) sont réappliqués sur main a6b859b, sans aucun conflit de code.
+   - Pourquoi : #534 était posée sur la branche de #533, déjà fusionnée et en retard de 40 commits sur main.
+   - CI du commit exact (`linux-quality-and-artifact`) : **réussi** sur 451e64a2.
+   - Le drapeau `TAKATAK_EXPERIMENTS_MANAGER` reste désactivé. #534 et #535 restent ouvertes. **Rien n'est fusionné.**
+2. **`docs/GO_LIVE_RUNBOOK.md` : nouvelle section §0 « Current verified state »**, à jour au 9 décembre. Elle donne l'état actuel et l'ordre des gestes du propriétaire. L'ancienne §1 est gardée comme historique.
+3. Rappel : la PR #553 (correctif de la garde de déploiement) est ouverte, son CI est vert, et elle n'est pas fusionnée.
+
+**État vérifié.**
+- takatak.ca sert **a6b859b**, qui est aussi la tête de main. GUARDIAN 48312520800 (13:27 UTC) : 11 contrôles sur 11 réussis.
+- `/api/health/ready` à 13:50 UTC : 200, `{"ok":true}`.
+- La migration P1a **n'est toujours pas appliquée**. La dernière exécution de réconciliation en production, 47788481520 (7 décembre), s'arrête sur la ligne inachevée `20261007190000_customer_intelligence_foundation`. Aucune exécution depuis.
+
+**Reste. Tout dépend du propriétaire ; aucun agent ne peut le faire.**
+1. Relire et fusionner #553.
+2. Régler la ligne `20261007190000`, après une sauvegarde vérifiée (runbook §4c).
+3. Lancer l'audit, puis appliquer le P1a.
+4. Fusionner #554 au lieu de #534 et #535.
+5. Activer `TAKATAK_EXPERIMENTS_MANAGER=on` dans Coolify, puis vérifier en direct (runbook §5).
+6. P2 : la décision c21b8869 n'est pas confirmée par Matt, et la revue juridique Loi 25 doit précéder toute inscription.
+7. P3 à P5 : pas construits.
+8. Hors Intelligence OS : les coupures sur 31.220.96.134, le service Render hérité, #519 et la dérive de migration staging, CRON_SECRET, Meta/Threads, Phone2.
+
+**Ce n'est pas fini à 100 %.** Ce qu'un agent pouvait faire sans le propriétaire est fait. Tout le reste attend un geste de Matt.
+
+**Accès manquants.**
+- Tableau de bord Render.
+- Journaux de l'hôte et de Coolify.
+- Accès à la base de production, pour la décision §4c (geste propriétaire).
+- **SMTP.** Le courriel « TERMINÉ — TAKATAK Intelligence OS » à takatak@muse.ai n'est **pas** envoyé : aucun SMTP n'est disponible dans cette session, et Gmail est exclu par consigne.
+
+Aucune action sur la production, aucune migration, aucun secret, aucune fusion.
+
 ## 2026-12-09 13:30 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable : aucun changement depuis 12:27.**
