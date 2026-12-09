@@ -1,5 +1,16 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 22:44 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Stable : aucun changement depuis 21:41.**
+- GUARDIAN 48422944952 (22:41 UTC) : 11 contrôles sur 11 réussis, pas d'ETIMEDOUT.
+- takatak.ca sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` lu deux fois (22:41 et 22:43 UTC) : 200, `{"ok":true}`.
+- takatak-v1 : 11 PRs ouvertes, la liste n'a pas bougé. #553 et #554 attendent Matt.
+- takatak (ancien site) : main = c234a59. Redirection vérifiée : /university mène à takatak.ca/.
+
+Le reste est inchangé (notes de 14:05 et 17:05). Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Aucune action sur la production.
+
 ## 2026-12-09 21:41 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable : aucun changement depuis 20:38.**
