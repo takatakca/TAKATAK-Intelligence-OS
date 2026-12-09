@@ -1,5 +1,37 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 07:12 UTC — Taktak (Claude Code @ cloud, session 01Hdrs2Vnez9j1jHqn7jA8g7) — CONTINUE : correctif de la garde de déploiement
+
+**Relu avant le travail.** GitHub : TASK_QUEUE, AGENT_HANDOFF, WORKLOG takatak-v1, PRs ouvertes (#519, #534, #535, #541, #544, #550, #551, #552), tableau foodhubca#105. Drive : notes du 8 et du 9 décembre. Aucun autre agent n'a pris la garde de déploiement.
+
+**Fait.**
+- PR **takatakca/takatak-v1#553** ouverte. Branche `fix/deploy-guard-validation-selection`, commits 8b40d24 et suivant. **Non fusionnée : geste du propriétaire.**
+- Ce que corrige la PR dans `coolify-production-deploy.yml` :
+  - la validation d'artefact décide sur toutes les exécutions du SHA exact. Une réussite suffit, les exécutions skipped et cancelled sont ignorées, celles en cours sont attendues. Cela corrige les refus « concluded skipped » ;
+  - un CI dont le SHA a été dépassé par main ne déploie pas, mais reste vert. Fin des faux rouges « Main has moved since CI ».
+- Vérifié : le YAML se lit, `workflow-concurrency-guard` passe (PASS), la logique de sélection passe 5 cas hors ligne.
+
+**État LIVE vérifié** (GUARDIAN 48249368474, 07:08 UTC) : 11 contrôles sur 11 réussis. takatak.ca sert **7a2f78d**. main est **a6b859b** (docs seulement, aucun impact). Le vieux site takatak.ca redirige toujours (7 redirections) ; c'est inchangé depuis la passe précédente.
+
+**Reste pour le propriétaire.**
+1. Relire puis fusionner #553.
+2. Optionnel : relancer le déploiement de a6b859b.
+3. Les coupures réseau ou base de données répétées sur 31.220.96.134 : il faut lire les journaux de l'hôte, de Coolify, de PostgreSQL et du proxy.
+4. Le service Render hérité (srv-d3dpn73uibrs73a8afqg) : le suspendre ou couper son déploiement automatique.
+5. La dérive de migration en staging et #519.
+6. Le reçu CRON_SECRET.
+7. Meta/Threads.
+8. Phone2/Zapier.
+9. La décision P2.
+10. L'ordre de #534 et #535.
+
+**Accès manquants.**
+- Tableau de bord Render.
+- Journaux de l'hôte et de Coolify sur VPS2 et 31.220.96.134.
+- **SMTP.** Le courriel « TERMINÉ — TAKATAK » à takatak@muse.ai n'a **pas** été envoyé : aucun SMTP n'est disponible dans cette session, et Gmail est exclu par consigne.
+
+Aucune action sur la production, aucun achat, aucun secret, aucune migration.
+
 ## 2026-12-09 06:55 UTC (01:55 HNE) — Veille horaire — Taktak
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 06:50 et 06:51 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
