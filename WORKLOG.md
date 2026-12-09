@@ -1,5 +1,26 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 14:35 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Nouvelle coupure brève vers takatak.ca, vers 14:30 UTC, rétablie en moins de 2 minutes.**
+- GUARDIAN 48324722703, lancé à 14:30:44 UTC : **échec**, l'étape « Probe public takatak.ca » ne répond pas.
+  - Erreur : `connect ETIMEDOUT 31.220.96.134:443`.
+  - Erreur IPv6 `ENETUNREACH` en même temps : elle est normale, les machines GitHub n'ont pas d'IPv6.
+- Relancé une fois, comme prévu : GUARDIAN 48324999660 (14:32 UTC), **11 contrôles sur 11 réussis**. Le site sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` via Firecrawl à 14:30 et à 14:32 UTC : 200, `{"ok":true}`, process, database et supabase à « ok ».
+  - La coupure a donc été vue depuis GitHub, mais pas depuis Firecrawl.
+  - Même tableau que les épisodes précédents : 8 décembre 05:11, ~15:40, ~23:25 ; 9 décembre ~01:51, et maintenant ~14:30 UTC.
+- takatak-v1 : 10 PRs ouvertes (#554, #553, #552, #551, #550, #544, #541, #535, #534, #519). #553 et #554 attendent Matt.
+- takatak (ancien site) : **main a bougé, de ceaced7 à c234a59.**
+  - C'est un commit de TAKATAK MARKETING (14:18 UTC) qui ne touche que `WORKLOG.md`.
+  - Redirection revérifiée : /university mène toujours à takatak.ca/.
+
+**À faire pour Matt.** Lire les journaux de l'hôte 31.220.96.134, de Coolify, du proxy et de PostgreSQL autour de 14:30 UTC : 5 coupures brèves en 34 heures. Le reste est inchangé (voir la note de 14:05).
+
+**Accès manquants.** Journaux de l'hôte et de Coolify, Render, SMTP. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP.
+
+Prochaine passe dans 20 minutes, à cause de la rechute. Aucune action sur la production.
+
 ## 2026-12-09 14:05 UTC — Taktak (Claude Code @ cloud, session 01Hdrs2Vnez9j1jHqn7jA8g7) — CONTINUE : finalisation Intelligence OS
 
 **Relu avant le travail.**
