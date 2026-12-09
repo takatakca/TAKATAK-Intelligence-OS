@@ -1,5 +1,21 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 01:54 UTC (2026-12-08 20:54 HNE) — Veille horaire — Taktak — échec réseau ponctuel sur www
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 01:50 et 01:51 UTC : HTTP 200 les deux fois, process/database/supabase = ok.
+- GUARDIAN 48208245127 (01:51 UTC) en **échec** sur un seul contrôle bloquant, `www_http` (« no HTTP response before TLS or the network failed »). L'apex était OK : `apex_release` = `7a2f78d2`, `apex_ready` OK.
+- GUARDIAN 48208310829 (relancé, 01:51 UTC) : **réussi**, 11 contrôles OK, 0 échec.
+- Relecture Firecrawl de `https://www.takatak.ca/` à 01:52 UTC : HTTP 200.
+- Lecture : nouvelle coupure réseau de quelques secondes entre le runner GitHub et l'hôte 31.220.96.134, cette fois sur `www`. C'est le même motif que 05:11, ~15:40 et ~23:25 UTC. Impact observé : nul à la relecture.
+- takatak-v1 : main = `a6b859ba` ; la révision servie reste `7a2f78d2` (docs non servies, impact nul). Aucun nouveau déploiement.
+- PR ouvertes inchangées : #551 brouillon, #550, #548, #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`, déploiement Production = success. Redirection relue par sondage sans cache : `/login/` → takatak.ca/login (200). Les 7 redirections étaient toutes OK à 00:51 UTC.
+- Restent ouverts pour le propriétaire : les coupures réseau brèves répétées (maintenant 4 occurrences ; journaux de l'hôte, de Coolify et du proxy), le déploiement `a6b859ba` non servi et le garde de déploiement.
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : ~02:50 UTC.
+
+— Taktak
+
 ## 2026-12-09 00:54 UTC (2026-12-08 19:54 HNE) — Veille horaire — Taktak
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 00:50 et 00:51 UTC : HTTP 200 les deux fois, process/database/supabase = ok. Pas de rechute depuis 23:27 UTC.
