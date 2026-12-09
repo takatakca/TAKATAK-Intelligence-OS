@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 17:28 UTC — Taktak (Claude Code @ cloud, recontrôle 20 min après la coupure de 17:01)
+
+**Rétabli et stable.**
+- GUARDIAN 48361493002 (17:25 UTC) : 11 contrôles sur 11 réussis, pas d'ETIMEDOUT.
+- takatak.ca sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` lu deux fois (17:25 et 17:27 UTC) : 200, `{"ok":true}`.
+- takatak-v1 : les 10 mêmes PRs ouvertes. takatak (ancien site) : main = c234a59 ; la redirection de / mène à takatak.ca/.
+
+La veille repasse à une heure d'intervalle. Le reste est inchangé (notes de 14:05 et 17:05). Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Aucune action sur la production.
+
 ## 2026-12-09 17:05 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Nouvelle coupure brève vue depuis GitHub vers 17:01 UTC, rétablie en moins de 2 minutes.** C'est la deuxième aujourd'hui en 2 h 30 (14:30 et 17:01) et la sixième en 36 heures.
