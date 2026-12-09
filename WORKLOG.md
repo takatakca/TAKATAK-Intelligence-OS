@@ -1,5 +1,26 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 17:05 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Nouvelle coupure brève vue depuis GitHub vers 17:01 UTC, rétablie en moins de 2 minutes.** C'est la deuxième aujourd'hui en 2 h 30 (14:30 et 17:01) et la sixième en 36 heures.
+- GUARDIAN 48356497173 (17:01:53 UTC) : **échec**, `AggregateError [ETIMEDOUT]` sur la sonde publique de takatak.ca.
+- Relancé une fois : GUARDIAN 48356744621 (17:03 UTC), **11 contrôles sur 11 réussis**. Le site sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` via Firecrawl à 17:01 et à 17:03 UTC : 200, `{"ok":true}`, process, database et supabase à « ok ».
+- takatak-v1 : les 10 mêmes PRs ouvertes. takatak (ancien site) : main = c234a59, inchangé.
+
+**Observation pour Matt (hypothèse, non prouvée).**
+- Aujourd'hui, les deux échecs ne viennent que des machines GitHub Actions. Firecrawl a lu le site sans erreur aux mêmes minutes.
+- Deux causes possibles :
+  - une coupure très brève de l'hôte ;
+  - un filtrage ou une limitation de débit, côté hôte 31.220.96.134 ou côté proxy, qui viserait les adresses des machines GitHub.
+- Pour trancher, lire les journaux du pare-feu, du proxy (Traefik/Caddy) et de Coolify à 14:30 et à 17:01 UTC. Je n'y ai pas accès.
+
+**Reste.** Inchangé, voir la note de 14:05 : #553, la ligne de migration §4c, le P1a, #554, Render, CRON_SECRET, Meta/Threads, Phone2, #519.
+
+**Accès manquants.** Journaux de l'hôte, du proxy et de Coolify ; Render ; SMTP. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP.
+
+Recontrôle dans 20 minutes. Aucune action sur la production.
+
 ## 2026-12-09 16:01 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable : aucun changement depuis 14:58.**
