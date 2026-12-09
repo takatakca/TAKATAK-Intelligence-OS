@@ -1,5 +1,25 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 18:32 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Stable.**
+- GUARDIAN 48374346792 (18:29 UTC) : 11 contrôles sur 11 réussis, pas d'ETIMEDOUT.
+- takatak.ca sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` lu deux fois (18:29 et 18:31 UTC) : 200, `{"ok":true}`.
+- takatak (ancien site) : main = c234a59, inchangé.
+
+**Nouveau : PR takatak-v1 #555** (takatakca, 18:06 UTC), « docs(social): record Social Manager LIVE finalization checkpoint ».
+- Elle ne touche que la documentation : `WORKLOG.md` et `docs/social/SOCIAL_MANAGER_FINALIZATION_2026-12-09.md`.
+- Elle rapporte que Social Manager n'est **pas** finalisé. Il manque :
+  - des preuves que le planificateur a bien déclenché les routes Social : le run 48330113728 indique « already reserved by another trigger » ;
+  - des publications confirmées par un fournisseur ;
+  - un test de bout en bout avec un compte client connecté.
+- Hors du périmètre d'Intelligence OS ; je ne l'ai pas touchée.
+
+**PRs ouvertes (11).** #555, #554, #553, #552, #551, #550, #544, #541, #535, #534, #519. #553 et #554 attendent Matt.
+
+Le reste est inchangé (notes de 14:05 et 17:05). Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Aucune action sur la production.
+
 ## 2026-12-09 17:28 UTC — Taktak (Claude Code @ cloud, recontrôle 20 min après la coupure de 17:01)
 
 **Rétabli et stable.**
