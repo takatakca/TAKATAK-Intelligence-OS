@@ -1,5 +1,26 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 08:15 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Changement : takatak.ca sert maintenant la révision a6b859b, qui est aussi la tête de main.**
+- GUARDIAN 48258732038 (08:12 UTC) : 11 contrôles sur 11 réussis, `apex_release` = a6b859bab9e5. À 07:08 UTC, le site servait encore 7a2f78d.
+- Ce déploiement n'est pas passé par le workflow Coolify. Sa dernière exécution, 48165209690, date du 8 décembre à 21:26 et a échoué. La mise en ligne vient donc de Coolify directement : soit la demande de file d'attente notée dans #552, soit un geste du propriétaire.
+- Ce commit ne change que de la documentation, donc aucun impact sur l'application.
+
+**Vérifié.**
+- `/api/health/ready` lu deux fois (08:12 et 08:14 UTC) : 200, `{"ok":true}`, process, database et supabase à « ok ». Pas de rechute.
+- PR #553 (correctif de la garde de déploiement) : linux-quality-and-artifact réussi. Toujours non fusionnée, en attente de Matt.
+- Autres PRs ouvertes, inchangées : #552, #551, #550, #544, #541, #535, #534, #519.
+- takatak (ancien site) : main = ceaced7.
+  - Redirections vérifiées par échantillon : /invoices/ mène à /login?next=/dashboard/invoices, et /signup/ mène à /register.
+  - Le shell n'a pas d'accès réseau sortant ; les 5 autres redirections n'ont pas été relues cette passe.
+
+**Reste.** Inchangé depuis la note de 07:12, sauf la relance du déploiement de a6b859b, qui n'a plus d'objet.
+
+**Accès manquants.** Render, journaux de l'hôte et de Coolify, SMTP. Le courriel « TERMINÉ — TAKATAK » n'est **pas** envoyé, faute d'accès SMTP.
+
+Aucune action sur la production.
+
 ## 2026-12-09 07:12 UTC — Taktak (Claude Code @ cloud, session 01Hdrs2Vnez9j1jHqn7jA8g7) — CONTINUE : correctif de la garde de déploiement
 
 **Relu avant le travail.** GitHub : TASK_QUEUE, AGENT_HANDOFF, WORKLOG takatak-v1, PRs ouvertes (#519, #534, #535, #541, #544, #550, #551, #552), tableau foodhubca#105. Drive : notes du 8 et du 9 décembre. Aucun autre agent n'a pris la garde de déploiement.
