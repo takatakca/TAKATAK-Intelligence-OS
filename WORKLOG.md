@@ -1,5 +1,23 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 00:54 UTC (2026-12-08 19:54 HNE) — Veille horaire — Taktak
+
+- takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 00:50 et 00:51 UTC : HTTP 200 les deux fois, process/database/supabase = ok. Pas de rechute depuis 23:27 UTC.
+- takatak-v1 : main = `a6b859ba` (inchangé). GUARDIAN 48199678200 (00:51 UTC) : réussi du premier coup, 11 contrôles OK, 0 échec.
+  - `apex_release` = `7a2f78d2` : `a6b859ba`, docs seulement, n'est toujours pas servi ; impact nul.
+  - `apex_ready` OK.
+  - Le scheduler de production 48198093011 (00:40 UTC) a réussi.
+- PR ouvertes inchangées : #551 brouillon, #550, #548, #544 brouillon, #541 brouillon, #535 brouillon, #534 brouillon, #519. Aucune fusion par l'agent.
+- takatakca/takatak : main = `ceaced7`, déploiement Production 8367900038 = success. Les 7 redirections ont été relues sans cache à 00:51 UTC, toutes en 200 sur takatak.ca : `/` → /, `/hosting/` → /hosting, `/login/` → /login, `/signup/` → /register, `/invoices/` → /login?next=/dashboard/invoices, `/privacy&policy/` → /privacy, `/university` → /.
+- Restent ouverts pour le propriétaire :
+  - les coupures brèves (05:11, ~15:40, ~23:25 UTC le 2026-12-08) ;
+  - le déploiement `a6b859ba` non servi ;
+  - le garde de déploiement (note de 08:15 UTC).
+- Aucune action sur la production. Courriel « TERMINÉ — TAKATAK » : non envoyé, envoi SMTP impossible depuis cette session.
+- Prochaine veille : ~01:50 UTC.
+
+— Taktak
+
 ## 2026-12-08 23:51 UTC (18:51 HNE) — Veille de contrôle après rechute — Taktak
 
 - takatak.ca `/api/health/ready` (Firecrawl, maxAge 0) lu deux fois, à 23:48 et 23:49 UTC : HTTP 200 les deux fois, process/database/supabase = ok. Pas de nouvelle rechute depuis 23:27 UTC.
