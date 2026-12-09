@@ -1,5 +1,22 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-09 10:21 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Stable : aucun changement depuis 09:18.**
+- GUARDIAN 48279821180 (10:18 UTC) : 11 contrôles sur 11 réussis.
+- takatak.ca sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` lu deux fois (10:18 et 10:20 UTC) : 200, `{"ok":true}`, process, database et supabase à « ok ». Pas de rechute.
+- takatak-v1 : 9 PRs ouvertes, la liste n'a pas bougé. #553 attend la relecture de Matt.
+- takatak (ancien site) : main = ceaced7.
+  - Cette passe : / mène à takatak.ca/, /login/ à /login, et /privacy&policy/ à /privacy.
+  - Avec les passes de 08:15 et 09:18, **les 7 redirections ont été vérifiées**, et elles sont toutes bonnes.
+
+**Reste pour le propriétaire.** Fusionner #553. Les coupures sur 31.220.96.134. Le service Render hérité. La dérive de migration staging et #519. Le reçu CRON_SECRET. Meta/Threads. Phone2. La décision P2. L'ordre de #534 et #535.
+
+**Accès manquants.** Render, journaux de l'hôte et de Coolify, SMTP. Le courriel « TERMINÉ — TAKATAK » n'est **pas** envoyé, faute d'accès SMTP.
+
+Aucune action sur la production.
+
 ## 2026-12-09 09:18 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable : aucun changement depuis 08:15.**
