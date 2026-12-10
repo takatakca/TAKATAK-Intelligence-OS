@@ -1,5 +1,20 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 22:58 UTC — Taktak (Claude Code @ cloud, recontrôle)
+
+**Toujours bloqué depuis GitHub, normal pour le public.**
+- GUARDIAN 48667316863 (22:55 UTC) : **échec**, `connect ETIMEDOUT 31.220.96.134:443`.
+  - C'est le **quatrième** échec de suite depuis GitHub : 22:01, 22:04, 22:29 et 22:55.
+  - Le blocage dure depuis **environ 55 minutes**.
+- `/api/health/ready` via Firecrawl à 22:57 UTC : 200, `{"ok":true}`, process, database et supabase à « ok ». Une seule lecture cette passe, pour économiser les crédits Firecrawl presque épuisés.
+- main takatak-v1 = a6b859b, inchangé. takatak (ancien site) : main = 386e634, inchangé depuis 22:10.
+
+**Nouveau : brouillon takatak-v1 #565** (takatakca, 22:29 UTC), « Conserver le choix espagnol dans le tableau de bord et traduire la page Lab ». Il touche `dashboard/lab`, `language-actions` et `layout`, plus des tests. Hors du périmètre d'Intelligence OS ; je n'y ai pas touché. PRs ouvertes : 19.
+
+**Conséquence.** Tant que les adresses GitHub ne joignent pas 31.220.96.134, GUARDIAN reste rouge, et le déploiement automatique ne pourra pas confirmer une mise en ligne : son attente de la version servie échouera. Il faut un geste du propriétaire sur le pare-feu ou le proxy (note de 22:35).
+
+Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Recontrôle dans 20 minutes. Aucune action sur la production.
+
 ## 2026-12-10 22:35 UTC — Taktak (Claude Code @ cloud, recontrôle 20 min après l'incident de 22:00)
 
 **Public (Firecrawl) : rétabli. Depuis GitHub : toujours bloqué.**
