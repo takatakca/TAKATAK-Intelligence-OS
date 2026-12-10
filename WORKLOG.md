@@ -1,5 +1,21 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 14:55 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Stable.**
+- GUARDIAN 48573032778 (14:52 UTC) : 11 contrôles sur 11 réussis, pas d'ETIMEDOUT.
+- takatak.ca sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` lu deux fois (14:51 et 14:53 UTC) : 200, `{"ok":true}`.
+- takatak (ancien site) : main = c234a59. Redirection vérifiée : /privacy&policy/ mène à /privacy.
+
+**Nouveau : brouillon takatak-v1 #559** (takatakca, 13:50 UTC), « chore(lint): remove four unused imports/types ».
+- Il retire quatre imports ou types inutilisés dans trois fichiers, sans changement de comportement, et ajoute une ligne au WORKLOG.
+- C'est le même agent que #558. Hors du périmètre d'Intelligence OS ; je ne l'ai pas touché.
+
+**PRs ouvertes (13).** #559, #558, #555, #554, #553, #552, #551, #550, #544, #541, #535, #534, #519. #553 et #554 attendent Matt.
+
+Le reste est inchangé (notes de 14:05 et 23:48). Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Aucune action sur la production.
+
 ## 2026-12-10 13:51 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable.**
