@@ -1,5 +1,16 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 17:26 UTC — Taktak (Claude Code @ cloud, recontrôle 20 min après les échecs GitHub de 17:00)
+
+**Rétabli depuis GitHub.**
+- GUARDIAN 48603543741 (17:24 UTC) : 11 contrôles sur 11 réussis, pas d'ETIMEDOUT.
+- takatak.ca sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` lu deux fois (17:23 et 17:25 UTC) : 200, `{"ok":true}`.
+- takatak-v1 : 16 PRs ouvertes, la liste n'a pas bougé. takatak (ancien site) : main = c234a59 ; /signup/ mène à /register.
+- Le blocage vu depuis GitHub a donc duré **au moins 2 minutes** : échecs à 17:00 et à 17:01, réussite à 17:24.
+
+La veille repasse à une heure d'intervalle. Le reste est inchangé (notes de 14:05 et 17:03). Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Aucune action sur la production.
+
 ## 2026-12-10 17:03 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Depuis GitHub, takatak.ca ne répond pas vers 17:00 UTC. Depuis Firecrawl, le site répond normalement.**
