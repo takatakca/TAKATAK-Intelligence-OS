@@ -1,5 +1,33 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 23:25 UTC — Taktak (Claude Code @ cloud) — INCIDENT EN COURS : base de données indisponible
+
+**La base PostgreSQL de takatak.ca ne répond plus depuis au moins 23:21 UTC (plus de 3 minutes au moment d'écrire).**
+- GUARDIAN 48671291257 (23:21:04 UTC) : **11 contrôles sur 11 réussis**. GitHub joignait de nouveau le site, après le blocage de 22:01 à 22:55.
+- `/api/health/ready` via Firecrawl à **~23:21, 23:22:33 et 23:24:24 UTC** : **503**, `{"ok":false,"checks":{"process":"ok","database":"unavailable","supabase":"ok"}}`.
+  - Trois lectures de suite en échec sur environ 3 minutes.
+  - C'est l'épisode « database unavailable » le plus long observé jusqu'ici.
+- GUARDIAN 48671794958 (23:23:04 UTC) : **échec**, `connect ETIMEDOUT 31.220.96.134:443`. GitHub est de nouveau bloqué.
+- Aucun déploiement côté GitHub. main = a6b859b. Aucune nouvelle PR depuis 22:58 (19 ouvertes).
+
+**Ce que cela veut dire.**
+- L'application répond, mais sans base de données. Toutes les fonctions qui en dépendent sont probablement en panne pour les clients : connexion, tableau de bord, commandes.
+- Sur les 2 dernières heures, l'hôte 31.220.96.134 montre un état instable :
+  - 22:00 : page Coolify « site not available » ;
+  - 22:01 à 22:55 : blocage depuis GitHub ;
+  - 23:21 et après : base indisponible ;
+  - 23:23 : de nouveau bloqué depuis GitHub.
+- Une saturation de l'hôte (mémoire, disque, CPU) ou des redémarrages du conteneur PostgreSQL est l'explication la plus plausible. C'est une hypothèse, non une preuve.
+
+**À faire pour Matt, MAINTENANT.**
+1. Coolify : état et journaux du service PostgreSQL et de l'application takatak.ca. Redémarrage ou manque de mémoire (OOM) ?
+2. Hôte 31.220.96.134 : mémoire libre, espace disque (`df -h`), charge.
+3. Si le disque est plein ou la mémoire saturée, libérer ou redimensionner, puis redémarrer PostgreSQL. C'est un geste du propriétaire, après vérification d'une sauvegarde.
+
+**Accès manquants.** Coolify, hôte, PostgreSQL (aucun agent ne peut agir sur la production), SMTP. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP.
+
+Recontrôle dans 20 minutes. Aucune action sur la production.
+
 ## 2026-12-10 22:58 UTC — Taktak (Claude Code @ cloud, recontrôle)
 
 **Toujours bloqué depuis GitHub, normal pour le public.**
