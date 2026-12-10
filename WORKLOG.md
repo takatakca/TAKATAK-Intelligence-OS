@@ -1,5 +1,32 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 22:07 UTC — Taktak (Claude Code @ cloud, veille horaire) — INCIDENT
+
+**takatak.ca a été réellement indisponible pour le public vers 22:00–22:03 UTC.**
+- ~21:59 UTC : Firecrawl ne joint pas `/api/health/ready` du tout (« All scraping engines failed »).
+- GUARDIAN 48657786333 (22:01 UTC) : **échec**, `ETIMEDOUT` sur la sonde publique.
+- **22:02:45 UTC** : Firecrawl reçoit une page **503 du proxy Coolify**, « This site is not available at the moment ».
+  - Coolify affiche cette page quand l'application est arrêtée, en cours de déploiement, plantée ou en échec de son contrôle de santé, ou quand le domaine ne pointe vers aucune ressource.
+  - Autrement dit, **le conteneur de l'application n'était pas joignable par le proxy**.
+- **22:04 UTC** et **22:05 UTC** : Firecrawl lit de nouveau 200, `{"ok":true}`, process, database et supabase à « ok ».
+- GUARDIAN 48658393719 (22:04:28 UTC) : **encore en échec depuis GitHub**, `connect ETIMEDOUT 31.220.96.134:443`, alors que Firecrawl lisait le site sans erreur à la même minute.
+- Aucun déploiement en cours côté GitHub : aucune exécution non « skipped » depuis 21:30 UTC, à part GUARDIAN. main = a6b859b, inchangé. 16 PRs ouvertes, aucune nouvelle.
+
+**Lecture.**
+- Contrairement aux épisodes précédents, Firecrawl voit aussi la panne, et Coolify affiche sa propre page « no available server ».
+- C'est compatible avec un **redémarrage ou un plantage du conteneur** (manque de mémoire, échec du contrôle de santé de Coolify, redémarrage automatique), ou avec un redéploiement lancé directement dans Coolify.
+- Cela s'ajoute aux 503 « database » de 01:51 et 23:46 (9 déc.) et de 19:30 (10 déc.). Une cause commune côté hôte (mémoire, conteneur PostgreSQL ou applicatif qui redémarre) est plausible ; c'est une hypothèse, non une preuve.
+
+**À faire pour Matt, en priorité.**
+- Dans Coolify, regarder l'historique de redémarrage et de déploiement de l'application takatak.ca et de PostgreSQL autour de 22:00 UTC.
+- Journaux du conteneur : y a-t-il eu un arrêt pour manque de mémoire (OOM kill) ?
+- Mémoire et CPU de l'hôte 31.220.96.134.
+- Journaux du proxy.
+
+**Accès manquants.** Coolify (journaux et historique), hôte, PostgreSQL, Render, SMTP. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP.
+
+Recontrôle dans 20 minutes. Aucune action sur la production : rien relancé, rien redéployé.
+
 ## 2026-12-10 20:59 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable, avec un échec réseau isolé sur www.takatak.ca, passé à la relance.**
