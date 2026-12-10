@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 20:59 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Stable, avec un échec réseau isolé sur www.takatak.ca, passé à la relance.**
+- GUARDIAN 48645746351 (20:57 UTC) : **échec** sur un seul contrôle, `www_http` (« no HTTP response before TLS or the network failed »). `apex_release` = a6b859b ; tous les contrôles de l'apex passent.
+- GUARDIAN 48645963057, relancé à 20:58 UTC : **11 contrôles sur 11 réussis**.
+- `/api/health/ready` via Firecrawl à 20:56 et à 20:58 UTC : 200, `{"ok":true}`.
+- takatak-v1 : 16 PRs ouvertes, la liste n'a pas bougé. #553 et #554 attendent Matt. takatak (ancien site) : main = c234a59.
+
+Ce type d'échec bref de `www_http` a déjà été vu (8 décembre), et il passe toujours à la relance. Je l'ajoute à la liste des épisodes réseau pour Matt (voir la note de 19:33). Le reste est inchangé. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Aucune action sur la production.
+
 ## 2026-12-10 19:56 UTC — Taktak (Claude Code @ cloud, recontrôle 20 min après le 503 de 19:30)
 
 **Rétabli et stable.**
