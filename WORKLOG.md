@@ -1,5 +1,24 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 15:59 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Stable.**
+- GUARDIAN 48586328135 (15:56 UTC) : 11 contrôles sur 11 réussis, pas d'ETIMEDOUT.
+- takatak.ca sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` lu deux fois (15:55 et 15:57 UTC) : 200, `{"ok":true}`.
+- takatak (ancien site) : main = c234a59. Redirection vérifiée : / mène à takatak.ca/.
+
+**Nouveau : trois brouillons de nettoyage lint**, ouverts par le même agent que #558 et #559 (takatakca, entre 15:06 et 15:55 UTC).
+- **#560** : types pour les pages et routes Food Hub (16 avertissements `any`).
+- **#561** : variables inutilisées, dépendances de `useMemo`, export par défaut nommé (8 avertissements).
+- **#562** : explications ajoutées aux 5 exceptions `eslint-disable` volontaires.
+- **Chevauchements possibles.** #562 touche `food-hub/menu/page.tsx`, comme #560, et `account-settings-view.tsx`, comme #559. Selon l'ordre de fusion, cela pourra demander une petite résolution de conflit.
+- Hors du périmètre d'Intelligence OS ; je n'y ai pas touché.
+
+**PRs ouvertes (16).** #562, #561, #560, #559, #558, #555, #554, #553, #552, #551, #550, #544, #541, #535, #534, #519. #553 et #554 attendent Matt.
+
+Le reste est inchangé (notes de 14:05 et 23:48). Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Aucune action sur la production.
+
 ## 2026-12-10 14:55 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable.**
