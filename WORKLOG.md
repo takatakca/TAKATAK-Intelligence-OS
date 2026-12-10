@@ -1,5 +1,31 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 19:33 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**`/api/health/ready` a répondu 503 vers 19:30 UTC ; rétabli en moins de 2 minutes.**
+- 19:29 UTC : Firecrawl lit 200, `{"ok":true}`.
+- GUARDIAN 48628808967 (19:30:20 UTC) : **échec**, un seul contrôle bloquant en défaut, `apex_ready` (« readiness HTTP 503 »).
+  - Les autres contrôles passent : TLS, release, pages.
+  - `apex_release` = a6b859b ; le site sert toujours la tête de main.
+- 19:31 UTC : Firecrawl lit de nouveau 200, `{"ok":true}`. GUARDIAN 48629079293, relancé : **11 contrôles sur 11 réussis**.
+
+**Lecture.**
+- Ce n'est pas un ETIMEDOUT réseau. Le serveur a répondu, mais sa vérification interne a échoué.
+- C'est le même symptôme que l'épisode « database unavailable » du 9 décembre vers 23:46 UTC. GUARDIAN ne donne pas le détail du composant en échec ; c'est très probablement la base PostgreSQL, comme les fois précédentes.
+
+**Récapitulatif des épisodes à transmettre à Matt.**
+- 503 « database » : 9 déc. ~01:51, 9 déc. ~23:46, 10 déc. ~19:30.
+- ETIMEDOUT vus seulement depuis GitHub : 9 déc. 14:30 et 17:01 ; 10 déc. ~17:00 (deux exécutions de suite).
+- Il faut les journaux PostgreSQL, Coolify, du proxy et de l'hôte autour de ces heures.
+
+**Inchangé.**
+- takatak-v1 : 16 PRs ouvertes ; #553 et #554 attendent Matt.
+- takatak (ancien site) : main = c234a59.
+
+**Accès manquants.** Journaux de l'hôte, de PostgreSQL et de Coolify ; Render ; SMTP. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP.
+
+Recontrôle dans 20 minutes. Aucune action sur la production.
+
 ## 2026-12-10 18:29 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable : aucun changement depuis 17:26.**
