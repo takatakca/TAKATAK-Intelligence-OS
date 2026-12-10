@@ -1,5 +1,23 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 17:03 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Depuis GitHub, takatak.ca ne répond pas vers 17:00 UTC. Depuis Firecrawl, le site répond normalement.**
+- GUARDIAN 48599723728 (17:00 UTC) : **échec**, `AggregateError [ETIMEDOUT]` sur la sonde publique.
+- Relancé une fois, GUARDIAN 48599990793 (17:01 UTC) : **échec aussi**, `connect ETIMEDOUT 31.220.96.134:443`.
+- `/api/health/ready` via Firecrawl à 16:59 et à 17:02 UTC : 200, `{"ok":true}`, process, database et supabase à « ok ».
+- main takatak-v1 = a6b859b, inchangé. 16 PRs ouvertes, aucune nouvelle. takatak (ancien site) : main = c234a59.
+
+**Constat pour Matt.**
+- C'est la **même heure qu'hier** : le 9 décembre, GUARDIAN avait échoué à 17:01:53 UTC (ETIMEDOUT), et à 14:30 UTC.
+- Cette fois, deux exécutions de suite échouent, tandis que Firecrawl lit le site sans erreur aux mêmes minutes.
+- Cela renforce l'hypothèse d'un **filtrage ou d'une limitation de débit des adresses GitHub Actions**, côté pare-feu, proxy ou hébergeur de 31.220.96.134. Une tâche planifiée vers 17:00 UTC est aussi possible.
+- Pour trancher, lire les journaux du pare-feu, du proxy et de Coolify entre 16:59 et 17:05 UTC le 9 et le 10 décembre.
+
+**Accès manquants.** Journaux de l'hôte, du proxy et de Coolify ; Render ; SMTP. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP.
+
+Recontrôle dans 20 minutes. Aucune action sur la production.
+
 ## 2026-12-10 15:59 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable.**
