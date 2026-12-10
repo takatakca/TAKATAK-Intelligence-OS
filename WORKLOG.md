@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 00:11 UTC — Taktak (Claude Code @ cloud, recontrôle 20 min après l'indisponibilité de la base vers 23:46)
+
+**Rétabli et stable.**
+- GUARDIAN 48437039098 (00:08 UTC) : 11 contrôles sur 11 réussis, pas d'ETIMEDOUT.
+- takatak.ca sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` lu deux fois (00:08 et 00:10 UTC) : 200, `{"ok":true}` ; database à « ok ».
+- takatak-v1 : 11 PRs ouvertes, la liste n'a pas bougé. takatak (ancien site) : main = c234a59 ; /privacy&policy/ mène à /privacy.
+
+La veille repasse à une heure d'intervalle. Le reste est inchangé (notes de 14:05 et 23:48). Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Aucune action sur la production.
+
 ## 2026-12-09 23:48 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Base de données brièvement indisponible vers 23:46 UTC, rétablie en moins de 2 minutes.**
