@@ -1,5 +1,29 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 23:48 UTC — Taktak (Claude Code @ cloud, recontrôle de l'incident base de données)
+
+**Impossible de confirmer si la base de données est revenue : aucun moyen de lecture publique ne fonctionne cette passe.**
+- **Firecrawl : crédits épuisés.** L'appel est refusé ; l'allocation quotidienne revient le 2026-12-11 à 15:05 UTC.
+- **WebFetch** (autre outil de lecture) : la demande d'autorisation est restée sans réponse, donc pas lancé.
+- **GUARDIAN** 48675486776 (23:46 UTC) : **échec**, `connect ETIMEDOUT 31.220.96.134:443`. GitHub est toujours bloqué. C'est le 6ᵉ échec depuis 22:01 ; une seule réussite, à 23:21.
+- Dernier état public connu : **503 « database unavailable » à 23:24:24 UTC** (note de 23:25).
+
+**Autres constats.**
+- main takatak-v1 = a6b859b, inchangé. 19 PRs ouvertes, aucune nouvelle.
+- takatak (ancien site) : main est passé à **4f41ac9** (TAKATAK MARKETING, 23:44 UTC). Le commit est intitulé « record 18-route alias probe and target timeout results ».
+  - Un autre agent note donc lui aussi des **délais dépassés vers la cible**, ce qui recoupe nos observations.
+  - Fichiers : `FINALISATION.md`, `WORKLOG.md`, `docs/HANDOFF_STATUS_TASK_QUEUE.md`, `notes/HTTP-PROBE-2026-12-10.md`.
+
+**Pour Matt — urgent.**
+- L'incident base de données et réseau sur 31.220.96.134 n'est **pas confirmé résolu**. Merci de vérifier toi-même https://takatak.ca/api/health/ready, puis l'état de PostgreSQL et de l'hôte dans Coolify (note de 23:25).
+- Pour que la veille puisse continuer à vérifier le site public, il faut l'un de ces deux gestes :
+  - recharger Firecrawl, à toi de décider si cela vaut un achat ;
+  - autoriser WebFetch sur takatak.ca.
+
+**Accès manquants.** Coolify, hôte, PostgreSQL, crédits Firecrawl, autorisation WebFetch, SMTP. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP.
+
+Recontrôle dans 20 minutes, avec GUARDIAN seulement. Aucune action sur la production.
+
 ## 2026-12-10 23:25 UTC — Taktak (Claude Code @ cloud) — INCIDENT EN COURS : base de données indisponible
 
 **La base PostgreSQL de takatak.ca ne répond plus depuis au moins 23:21 UTC (plus de 3 minutes au moment d'écrire).**
