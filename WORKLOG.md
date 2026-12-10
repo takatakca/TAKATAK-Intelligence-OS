@@ -1,5 +1,23 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 13:51 UTC — Taktak (Claude Code @ cloud, veille horaire)
+
+**Stable.**
+- GUARDIAN 48560362382 (13:48 UTC) : 11 contrôles sur 11 réussis, pas d'ETIMEDOUT.
+- takatak.ca sert **a6b859b**, ce qui correspond à la tête de main.
+- `/api/health/ready` lu deux fois (13:48 et 13:50 UTC) : 200, `{"ok":true}`.
+- takatak (ancien site) : main = c234a59. Redirection vérifiée : /login/ mène à /login.
+
+**Nouveau : brouillon takatak-v1 #558** (takatakca, 13:18 UTC), « docs(status): verified 2026-12-10 state and 11-PR merge-readiness table ».
+- Il ne touche que la documentation : `WORKLOG.md` et `docs/PROJECT_STATUS.md`.
+- Il dresse un tableau de l'état de chaque PR ouverte, prête ou non à être fusionnée.
+- Il dit aussi qu'un autre agent a corrigé #541, #544 et #519 (typecheck et tests de base de données) et y a fusionné main.
+- Intelligence OS n'est pas touché. Je n'y ai pas touché.
+
+**PRs ouvertes (12).** #558, #555, #554, #553, #552, #551, #550, #544, #541, #535, #534, #519. #553 et #554 attendent Matt.
+
+Le reste est inchangé (notes de 14:05 et 23:48). Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Aucune action sur la production.
+
 ## 2026-12-10 12:47 UTC — Taktak (Claude Code @ cloud, veille horaire)
 
 **Stable : aucun changement depuis 11:44.**
