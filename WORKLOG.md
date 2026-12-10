@@ -1,5 +1,33 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-10 22:35 UTC — Taktak (Claude Code @ cloud, recontrôle 20 min après l'incident de 22:00)
+
+**Public (Firecrawl) : rétabli. Depuis GitHub : toujours bloqué.**
+- `/api/health/ready` via Firecrawl à 22:27 et à 22:34 UTC : 200, `{"ok":true}`, process, database et supabase à « ok ».
+- GUARDIAN 48662594373 : la tâche « production » a démarré à 22:29:30 UTC. **Échec**, `connect ETIMEDOUT 31.220.96.134:443`.
+  - C'est le **troisième** échec de suite depuis GitHub : 22:01, 22:04 et 22:29 UTC.
+  - Pendant tout ce temps, Firecrawl lit le site sans erreur depuis 22:04.
+- Les files GitHub Actions sont lentes : l'exécution est restée en file environ 2 minutes.
+
+**Nouveau.**
+- **takatak-v1 #563** (takatakca, 22:08 UTC, *pas* un brouillon) : « Accessibilité de l'accueil, de la connexion et de l'inscription ». Elle touche `src/app/(website)/page.tsx`, `src/app/(website)/login/page.tsx`, `scripts/ops/audit-home-seo.py` et la documentation.
+- **takatak-v1 #564** (brouillon, 22:09 UTC) : documentation `docs/mission-live-100/TAKATAK_CA_FINALIZATION_2026-12-10.md`.
+- **takatak (ancien site)** : main est passé de c234a59 à **386e634** (TAKATAK MARKETING, 22:10 UTC). Seul `WORKLOG.md` change : « dernier résultat Vercel pending ».
+- Hors du périmètre d'Intelligence OS ; je n'y ai pas touché. PRs ouvertes : 18.
+
+**Lecture.** Le blocage depuis GitHub dure maintenant 28 minutes ou plus, bien plus que les épisodes d'hier.
+- Ce n'est pas une panne du site : le public le joint.
+- La cause la plus probable est un **filtrage ou un bannissement des adresses GitHub Actions** côté pare-feu ou proxy de 31.220.96.134 (fail2ban, limitation de débit, liste de blocage). Il a pu se déclencher ou se resserrer au redémarrage de 22:00.
+- Conséquence : le **déploiement automatique** (#553) et GUARDIAN ne peuvent pas vérifier la production tant que ce filtrage dure.
+
+**À faire pour Matt.**
+- Vérifier le pare-feu ou fail2ban et le proxy de l'hôte 31.220.96.134 : adresses GitHub Actions bannies ?
+- Vérifier l'historique de redémarrage dans Coolify vers 22:00 UTC (note de 22:07).
+
+**Divers.** Les crédits quotidiens de Firecrawl (l'outil de lecture du site) sont presque épuisés ; ils se renouvellent dans environ 16 heures. Je réduis les lectures au strict nécessaire.
+
+Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Recontrôle dans 20 minutes. Aucune action sur la production.
+
 ## 2026-12-10 22:07 UTC — Taktak (Claude Code @ cloud, veille horaire) — INCIDENT
 
 **takatak.ca a été réellement indisponible pour le public vers 22:00–22:03 UTC.**
