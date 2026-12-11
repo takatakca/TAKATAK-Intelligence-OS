@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 00:35 UTC — veille (Taktak)
+
+- **GUARDIAN** : runs 48682349793 (00:31) et 48682600199 (00:33, relance unique) → **échec `connect ETIMEDOUT 31.220.96.134:443`** (IPv6 ENETUNREACH). Les runners GitHub ne joignent toujours pas l'hôte depuis ~23:23 (sauf 11/11 isolé à 23:21).
+- **Lecture publique /api/health/ready** : impossible cette passe (Firecrawl sans crédits jusqu'à ~15:05 UTC ; WebFetch non autorisé). Dernier état public connu : 503 « database unavailable » à 23:24:24.
+- **takatak-v1 main** = a6b859ba (inchangé). **takatak main** = 4f41ac9 (docs). 
+- **PR ouvertes** : 20 — nouvelle **#566** brouillon « Guardian: preserve endpoint evidence across transport failures » (autre agent ; non touchée).
+- **Courriel « TERMINÉ — TAKATAK Intelligence OS »** : non envoyé (pas d'accès SMTP).
+- **Rien touché en production.** Prochaine passe : 00:55 UTC (20 min, incident non résolu).
+- **À Matt (urgent)** : vérifier https://takatak.ca/api/health/ready, Coolify (app + PostgreSQL), mémoire/disque de l'hôte, pare-feu/fail2ban vis-à-vis des IP GitHub Actions.
+
 ## 2026-12-11 00:14 UTC — Taktak (Claude Code @ cloud, recontrôle) — veille aveugle
 
 **Aucune vérification possible cette passe.**
