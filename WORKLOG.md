@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 03:38 UTC — veille (Taktak) — rétabli
+
+- **GUARDIAN** run 48706942404 (03:36) : **11/11 OK**. apex_release = a6b859ba (= main), base de données et Supabase OK, pages 200, /dashboard anonyme → login, formulaire de demande actif (sonde vide refusée 403, rien stocké).
+- La rechute partielle de 03:11–03:13 (formulaire et une page en 503, puis ETIMEDOUT) a duré au plus ~25 min.
+- Schéma de la nuit : 23:21–01:46 (dont 503 public ≥ 00:56–01:21), 02:11 ETIMEDOUT isolé, 03:11–03:13 dégradation, rétabli à 03:36. Cause inconnue (pas d'accès Coolify/hôte/PostgreSQL).
+- takatak-v1 main = a6b859ba ; takatak main = 3b3bcf9 ; PR ouvertes inchangées (22).
+- Courriel « TERMINÉ — TAKATAK Intelligence OS » : non envoyé (pas d'accès SMTP).
+- Rien touché en production. Prochaine passe 04:35 UTC (horaire).
+- **À Matt** : examiner les logs Coolify/PostgreSQL/proxy de la nuit (23:20 → 03:40 UTC).
+
 ## 2026-12-11 03:15 UTC — veille (Taktak) — RECHUTE partielle
 
 - **GUARDIAN** run 48703826519 (03:11) : **7/11**. Santé JSON OK, readiness « database and Supabase ok », apex_release = a6b859ba (= main), TLS apex + www OK, une page HTTP 200. **Échecs** : une page HTTP 503, **formulaire de demande HTTP 503**, /dashboard anonyme non redirigé vers le login, et un contrôle de santé initial en échec.
