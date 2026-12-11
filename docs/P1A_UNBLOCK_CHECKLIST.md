@@ -1,6 +1,6 @@
 # P1a unblock — settle `20261007190000_customer_intelligence_foundation` (checklist)
 
-Prepared **2026-12-11 22:55 UTC by Taktak**. This checklist turns runbook §4c, step 1 ("read-only first: compare what that migration creates with what already exists in production"), into a single query whose result says which of the two allowed resolutions is safe. No agent has run it against production.
+Prepared **2026-12-11 22:42 UTC by Taktak**. This checklist turns runbook §4c, step 1 ("read-only first: compare what that migration creates with what already exists in production"), into a single query whose result says which of the two allowed resolutions is safe. No agent has run it against production.
 
 ## Where things stand (re-checked 2026-12-11 22:40 UTC)
 

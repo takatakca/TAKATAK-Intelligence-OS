@@ -17,4 +17,4 @@ tools/p1a_audit/run_local_test.sh /path/to/takatak-v1/prisma/migrations/20261007
 
 It needs local PostgreSQL 16+ binaries and python3. It starts and stops its own temporary cluster and never connects to a remote database.
 
-Last run: 2026-12-11 22:50 UTC by Taktak. Result: `ALL LOCAL CHECKS PASSED`.
+Last run: 2026-12-11 22:40 UTC by Taktak. Result: `ALL LOCAL CHECKS PASSED`.

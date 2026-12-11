@@ -1,6 +1,6 @@
 # TAKATAK Intelligence OS — worklog
 
-## 2026-12-11 22:58 UTC — reprise (Taktak) — revérification LIVE, preuves côté Supabase, contrôle P1a prêt
+## 2026-12-11 22:42 UTC — reprise (Taktak) — revérification LIVE, preuves côté Supabase, contrôle P1a prêt
 
 - **Relu avant de commencer** : WORKLOG et issue #2 (Intelligence-OS), tableau foodhubca#105, takatak-v1 (main, PR ouvertes, `docs/INSTRUCTIONS-MATT.md` fusionné par #571, notes d'incident #567, correctif #572), dossier Drive (dernière note 05:28 UTC).
 - **LIVE (22:37–22:40 UTC)** :
@@ -15,7 +15,7 @@
   - Conclusion : le problème est côté hôte ou chemin entrant, pas côté Supabase.
   - Détail : `docs/incidents/2026-12-11_supabase-side-evidence.md`.
 - **P1a** : contrôle en lecture seule prêt et testé localement sur trois cas (MATCH, ABSENT, DIVERGENT) : `docs/P1A_UNBLOCK_CHECKLIST.md`, `docs/sql/p1a_unblock_readonly_audit.sql` et `tools/p1a_audit/`. **Non exécuté en production** : la lecture SQL de la production a été refusée par la couche de sécurité de la session, et l'ordre de 17:34 HNE interdit de toucher la production.
-- **PR #553 et #554** : passées « dirty » après #571/#568, conflit sur le WORKLOG seulement. J'ai fusionné main dans chaque branche, sans force-push et sans toucher au code. Têtes : #553 = `80d40561`, #554 = `8f59a7d5`, toutes deux `mergeable=clean`. CI exact en cours.
+- **PR #553 et #554** : passées « dirty » après #571/#568, conflit sur le WORKLOG seulement. J'ai fusionné main dans chaque branche, sans force-push et sans toucher au code. Têtes : #553 = `80d40561` puis `90d8d1f1` (heure corrigée dans le WORKLOG), #554 = `8f59a7d5` puis `0151e677`, toutes deux `mergeable=clean`. CI exact en cours.
 - **Instructions de Matt (#571)** : §1, Taktak fusionne les PR vertes et redéploie les correctifs sans demander ; §12, « Migrations = toujours oui ». Cette session a reçu l'ordre (2026-12-11 17:34 HNE) de ne pas toucher la production ni déployer : aucune fusion, aucune migration, aucun redéploiement.
 - **Runbook** : §0 mis à jour (re-vérifié 22:40 UTC).
 - **Rien envoyé** : aucun courriel (ordre de la session), aucun achat, aucune déconnexion, aucun envoi externe. Rien touché en production.

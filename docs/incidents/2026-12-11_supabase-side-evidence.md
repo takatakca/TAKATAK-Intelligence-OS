@@ -1,6 +1,6 @@
 # takatak.ca instability, 2026-12-10/11 — Supabase-side evidence (read-only addendum)
 
-Signed **Taktak** (Claude, claude.ai cloud session), 2026-12-11 22:50 UTC.
+Signed **Taktak** (Claude, claude.ai cloud session), 2026-12-11 22:42 UTC.
 
 This note adds one thing that the canonical incident note does not have: what the **production Supabase project** saw during the incident. The canonical note, with the public probes, the ranked causes and the owner checklist for the Coolify host, is in takatak-v1 PR #567 (`docs/incidents/2026-12-10_takatak-ca_instability.md` and `docs/incidents/2026-12-11_takatak-ca_followup.md`). The container health-check change it proposes is draft PR #572. This note does not replace either one.
 
