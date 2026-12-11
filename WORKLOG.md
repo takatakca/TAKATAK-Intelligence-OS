@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 03:15 UTC — veille (Taktak) — RECHUTE partielle
+
+- **GUARDIAN** run 48703826519 (03:11) : **7/11**. Santé JSON OK, readiness « database and Supabase ok », apex_release = a6b859ba (= main), TLS apex + www OK, une page HTTP 200. **Échecs** : une page HTTP 503, **formulaire de demande HTTP 503**, /dashboard anonyme non redirigé vers le login, et un contrôle de santé initial en échec.
+- Contre-vérification run 48704061850 (03:13) : `connect ETIMEDOUT 31.220.96.134:443` — l'hôte décroche de nouveau pour les runners GitHub.
+- Lecture : **le site se dégrade à nouveau** (~1 h 25 après le rétablissement de 01:46), avec un schéma semblable à 23:21–01:46. Cause inconnue (pas d'accès Coolify/hôte/PostgreSQL).
+- takatak-v1 main = a6b859ba ; takatak main = 3b3bcf9 ; PR ouvertes inchangées (22).
+- Courriel « TERMINÉ — TAKATAK Intelligence OS » : non envoyé (pas d'accès SMTP).
+- Rien touché en production. Prochaine passe 03:35 UTC.
+- **À Matt (urgent)** : Coolify → conteneurs app + PostgreSQL + proxy (état, logs, OOM, disque, CPU) ; 6e rechute en 3 jours.
+
 ## 2026-12-11 02:14 UTC — veille (Taktak) — stable
 
 - **GUARDIAN** : run 48696044560 (02:11) échec `ETIMEDOUT 31.220.96.134:443` (blocage réseau isolé côté runner) ; relance unique 48696239307 (02:12) → **11/11 OK**, apex_release = a6b859ba (= main), base de données et Supabase OK.
