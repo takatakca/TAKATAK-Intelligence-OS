@@ -1,5 +1,13 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 02:14 UTC — veille (Taktak) — stable
+
+- **GUARDIAN** : run 48696044560 (02:11) échec `ETIMEDOUT 31.220.96.134:443` (blocage réseau isolé côté runner) ; relance unique 48696239307 (02:12) → **11/11 OK**, apex_release = a6b859ba (= main), base de données et Supabase OK.
+- Site rétabli depuis la passe de 01:46 et toujours en ligne. Les coupures réseau intermittentes vers l'hôte persistent (cause à examiner par Matt).
+- takatak-v1 main = a6b859ba ; takatak main = 3b3bcf9 ; PR ouvertes inchangées (22).
+- Courriel « TERMINÉ — TAKATAK Intelligence OS » : non envoyé (pas d'accès SMTP).
+- Rien touché en production. Retour au rythme horaire : prochaine passe 03:10 UTC.
+
 ## 2026-12-11 01:48 UTC — veille (Taktak) — RÉTABLI
 
 - **GUARDIAN** run 48692724531 (01:46) : **11/11 OK**. apex_release = a6b859bab9e5d8e997c9c4648c92fce44ff6f1f1 (= main). Santé JSON minimale, readiness « database and Supabase ok », pages HTTP 200, /dashboard anonyme renvoie au login, intake actif (sonde vide refusée 403, rien stocké).
