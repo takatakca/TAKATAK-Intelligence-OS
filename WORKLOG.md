@@ -1,5 +1,33 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 23:53 UTC — APRÈS (Taktak) — note de décision #572, paquet conseil P2, suivi #553/#554
+
+- **Reprise** après une limite d'usage (arrêt vers 23:06 UTC, reprise à 23:50 UTC). Avant de continuer, j'ai revérifié l'état réel :
+  - takatak-v1 main = `d8df45db` (inchangé).
+  - #553 `90d8d1f1`, #554 `0151e677` et #572 `a9174633` : toutes `mergeable=clean`, CI exact vert.
+  - Aucune fusion par un autre agent.
+  - Nouveaux commentaires sur #572 (ChatGPT/Taktak) : contrôles du planificateur et des règles d'accès aux données, sans effet sur la décision.
+- **LIVE 23:50 UTC** : GUARDIAN 48901203780 **11/11**, servi `d8df45db` = main.
+- **#572, note de décision** : `docs/decisions/2026-12-11_PR572_HEALTHCHECK_DECISION.md`.
+  - **Recommandation** : fusionner après #553, en période calme, avec le plan de vérification et de retour arrière.
+  - **Pourquoi** : Traefik retire tout conteneur qui n'est pas `healthy` (traefik#7732). Le contrôle actuel dépend de la base, et une lenteur de base devient alors une panne totale.
+  - **Vérifié de façon indépendante** :
+    - le proxy et la redirection HTTPS exemptent `/api/health/*` ;
+    - le script testé localement réussit 7 cas sur 7 (`tools/pr572_healthcheck/run.sh`), dont « base en panne » → sortie 0 et « réponse lente » → abandon à 5 s ;
+    - seul `WORKLOG.md` est commun avec #553.
+  - **Point à vérifier côté Coolify** : si le contrôle de santé propre à Coolify est activé, il prend le pas sur celui du Dockerfile.
+  - Branche de l'autre agent non touchée.
+- **Paquet pour le conseiller P2 (Loi 25)** : `docs/P2_COUNSEL_PACKAGE.md`.
+  - **Contenu** : faits, données (schéma P1a et politique P0), hébergement (projet Supabase en `eu-west-1`, Irlande), texte de consentement v1, durées, écarts de la page /privacy lue le 2026-12-11, 11 questions précises (art. 8.1, 2, 14, 9.1, 3.3/17, anonymisation, 8/8.2, 3.1, 4.1, `metadata`, sites clients) et références.
+  - **Brouillon d'accompagnement : NON envoyé.** Le choix du conseiller et l'envoi reviennent à Matt.
+  - La décision P2 `c21b8869` n'est toujours PAS confirmée par Matt.
+- **Runbook §0** : lignes ajoutées pour #572 et pour le paquet P2.
+- **Rien fait de ce qui revient à Matt** : aucune fusion, migration, déploiement, secret, paiement, signature ni envoi externe ; aucun courriel.
+- **Reste** :
+  - Matt (ou session autorisée sous §1/§12) : fusionner #553 puis #572 selon la note ; régler la ligne P1a `20261007190000` avec le contrôle prêt ; appliquer P1a ; fusionner #554.
+  - Matt seul : confirmer la décision P2, confirmer le pays et le fournisseur du serveur Coolify, choisir le conseiller et lui envoyer le paquet.
+- **Prochaine vérification** de #553/#554/#572 et GUARDIAN : veille horaire, 00:55 UTC.
+
 ## 2026-12-11 23:01 UTC — AVANT (Taktak) — #572, paquet conseil P2, suivi #553/#554
 
 - **État lu** :
