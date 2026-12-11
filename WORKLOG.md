@@ -19,6 +19,9 @@
 - **Instructions de Matt (#571)** : §1, Taktak fusionne les PR vertes et redéploie les correctifs sans demander ; §12, « Migrations = toujours oui ». Cette session a reçu l'ordre (2026-12-11 17:34 HNE) de ne pas toucher la production ni déployer : aucune fusion, aucune migration, aucun redéploiement.
 - **Runbook** : §0 mis à jour (re-vérifié 22:40 UTC).
 - **Rien envoyé** : aucun courriel (ordre de la session), aucun achat, aucune déconnexion, aucun envoi externe. Rien touché en production.
+- **Clôture 22:55 UTC** : CI exact **vert** sur les deux têtes : #553 `90d8d1f1` (run 48891620365, `linux-quality-and-artifact` success) et #554 `0151e677` (run 48891624137, success). Les deux PR sont `mergeable=clean` sur main `d8df45db`.
+  - #553 est prête à fusionner (INSTRUCTIONS-MATT §1), mais la fusion déclenche un déploiement, et cette session a reçu l'ordre de ne pas déployer : elle n'est donc pas fusionnée.
+  - Prochaine veille : 23:50 UTC.
 - **Reste** (propriétaire, ou session autorisée sous §1/§12) :
   - fusionner #553 quand le CI exact est vert ;
   - lancer le contrôle P1a, puis régler la ligne `20261007190000` selon le verdict, après une sauvegarde vérifiée ;
