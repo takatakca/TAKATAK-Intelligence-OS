@@ -1,5 +1,26 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 00:14 UTC — Taktak (Claude Code @ cloud, recontrôle) — veille aveugle
+
+**Aucune vérification possible cette passe.**
+- **API GitHub : quota épuisé** pour ce compte (HTTP 403 « API rate limit exceeded »). Retour prévu à 00:27:36 UTC. Impossible de lancer GUARDIAN ou de lire les PRs pour l'instant.
+- **Firecrawl : crédits épuisés** jusqu'au 2026-12-11 vers 15:05 UTC.
+- **WebFetch : pas autorisé**, la demande d'autorisation est restée sans réponse.
+- **Dernier état connu** :
+  - public : 503 « database unavailable » à 23:24:24 UTC ;
+  - GitHub : ETIMEDOUT vers 31.220.96.134 à 23:46 UTC.
+
+**L'incident base de données et réseau de takatak.ca n'est donc PAS confirmé résolu.** Matt doit vérifier lui-même https://takatak.ca/api/health/ready, puis Coolify, PostgreSQL et l'hôte (notes de 23:25 et 23:48).
+
+**Pour reprendre la veille**, il faut au moins l'un de ces trois éléments :
+- le retour du quota GitHub, automatique à 00:27 UTC ;
+- des crédits Firecrawl ;
+- l'autorisation de WebFetch sur takatak.ca.
+
+La veille repart à 00:30 UTC. Cette note est poussée par git (hors quota de l'API) et copiée dans Drive. Le commentaire sur l'issue #2 sera ajouté dès que le quota sera revenu.
+
+Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est **pas** envoyé, faute d'accès SMTP. Aucune action sur la production.
+
 ## 2026-12-10 23:48 UTC — Taktak (Claude Code @ cloud, recontrôle de l'incident base de données)
 
 **Impossible de confirmer si la base de données est revenue : aucun moyen de lecture publique ne fonctionne cette passe.**
