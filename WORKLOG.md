@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 04:40 UTC — veille (Taktak) — hôte injoignable pour GitHub
+
+- **GUARDIAN** runs 48714425408 (04:36) et 48714596743 (04:38, relance unique) : **échec `connect ETIMEDOUT 31.220.96.134:443`** les deux fois. Aucun contrôle applicatif n'a pu s'exécuter.
+- État public inconnu : Firecrawl sans crédits jusqu'à ~15:05 UTC, WebFetch non autorisé. Dernier état connu : 11/11 à 03:36.
+- Schéma de la nuit : 23:21–01:46 (503 public ≥ 00:56–01:21), 02:11 ETIMEDOUT isolé, 03:11–03:13 dégradation, 03:36 OK, **04:36–04:38 injoignable**.
+- takatak-v1 main = a6b859ba ; takatak main = 3b3bcf9 ; PR ouvertes inchangées (22).
+- Courriel « TERMINÉ — TAKATAK Intelligence OS » : non envoyé (pas d'accès SMTP).
+- Rien touché en production. Prochaine passe 05:00 UTC.
+- **À Matt (urgent)** : vérifier https://takatak.ca/api/health/ready puis Coolify (app, PostgreSQL, proxy), ressources de l'hôte, pare-feu/fail2ban vis-à-vis des IP GitHub Actions.
+
 ## 2026-12-11 03:38 UTC — veille (Taktak) — rétabli
 
 - **GUARDIAN** run 48706942404 (03:36) : **11/11 OK**. apex_release = a6b859ba (= main), base de données et Supabase OK, pages 200, /dashboard anonyme → login, formulaire de demande actif (sonde vide refusée 403, rien stocké).
