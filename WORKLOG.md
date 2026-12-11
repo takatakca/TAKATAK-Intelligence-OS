@@ -1,5 +1,19 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 23:05 UTC — AVANT (Taktak) — #572, paquet conseil P2, suivi #553/#554
+
+- **État lu** :
+  - Skills TAKATAK relus : coordination_taktak, github_taktak, verification_deploiement. Le texte complet de suivi_sessions_dev n'a pas été reçu ; il n'existe que sa ligne d'index.
+  - takatak-v1 main = `d8df45db`.
+  - #553 : tête `90d8d1f1`, CI vert, clean.
+  - #554 : tête `0151e677`, CI vert, clean.
+  - #572 : tête `a9174633`, CI 48876756517 et image Coolify 48876756534 vertes, clean. Un autre agent (ChatGPT/Taktak) suit #572 ; je ne touche pas à sa branche.
+- **Plan** :
+  1. Note de décision #572 : vérifications indépendantes, options, recommandation, plan de fusion et de retour arrière.
+  2. Paquet pour le conseiller juridique P2 (Loi 25) : relire d'abord ce qui existe déjà.
+  3. Revérifier #553/#554 pendant et à la fin.
+- **Interdits** : aucune fusion, migration, déploiement, secret, paiement, signature ni envoi externe ; aucun courriel.
+
 ## 2026-12-11 22:42 UTC — reprise (Taktak) — revérification LIVE, preuves côté Supabase, contrôle P1a prêt
 
 - **Relu avant de commencer** : WORKLOG et issue #2 (Intelligence-OS), tableau foodhubca#105, takatak-v1 (main, PR ouvertes, `docs/INSTRUCTIONS-MATT.md` fusionné par #571, notes d'incident #567, correctif #572), dossier Drive (dernière note 05:28 UTC).
