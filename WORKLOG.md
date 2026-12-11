@@ -1,6 +1,6 @@
 # TAKATAK Intelligence OS — worklog
 
-## 2026-12-11 23:53 UTC — APRÈS (Taktak) — note de décision #572, paquet conseil P2, suivi #553/#554
+## 2026-12-11 23:52 UTC — APRÈS (Taktak) — note de décision #572, paquet conseil P2, suivi #553/#554
 
 - **Reprise** après une limite d'usage (arrêt vers 23:06 UTC, reprise à 23:50 UTC). Avant de continuer, j'ai revérifié l'état réel :
   - takatak-v1 main = `d8df45db` (inchangé).
