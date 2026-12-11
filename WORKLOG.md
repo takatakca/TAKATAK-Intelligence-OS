@@ -1,5 +1,33 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 22:58 UTC — reprise (Taktak) — revérification LIVE, preuves côté Supabase, contrôle P1a prêt
+
+- **Relu avant de commencer** : WORKLOG et issue #2 (Intelligence-OS), tableau foodhubca#105, takatak-v1 (main, PR ouvertes, `docs/INSTRUCTIONS-MATT.md` fusionné par #571, notes d'incident #567, correctif #572), dossier Drive (dernière note 05:28 UTC).
+- **LIVE (22:37–22:40 UTC)** :
+  - main takatak-v1 = `d8df45db` (docs seulement depuis `a6b859ba` : #571, #568).
+  - GUARDIAN 48890609173 → **11/11**, `apex_release` = `d8df45db` = main.
+  - `/api/health/ready` 200 `ok` deux fois, à ~1 min d'écart.
+  - Ancien site : `/signup/` → `/register` et `/invoices/` → `/login?next=…` OK (Firecrawl sans cache) ; main de l'ancien site = `11f0aa6` (docs).
+- **Incident de la nuit** : la note canonique est la PR #567 (autre agent), le correctif HEALTHCHECK est la PR #572 (CI vert, non fusionnée). J'y ajoute les preuves côté Supabase, tirées des journaux en lecture seule lus ~06:05–06:15 UTC :
+  - PostgreSQL : aucune erreur, aucun redémarrage, aucune saturation de connexions entre 21:45 et 06:20 Z.
+  - Toutes les requêtes de l'hôte 31.220.96.134 vers Supabase ont abouti, sans 5xx.
+  - 04:36–04:39 Z : l'hôte servait des sessions connectées pendant que GUARDIAN prenait `ETIMEDOUT`.
+  - Conclusion : le problème est côté hôte ou chemin entrant, pas côté Supabase.
+  - Détail : `docs/incidents/2026-12-11_supabase-side-evidence.md`.
+- **P1a** : contrôle en lecture seule prêt et testé localement sur trois cas (MATCH, ABSENT, DIVERGENT) : `docs/P1A_UNBLOCK_CHECKLIST.md`, `docs/sql/p1a_unblock_readonly_audit.sql` et `tools/p1a_audit/`. **Non exécuté en production** : la lecture SQL de la production a été refusée par la couche de sécurité de la session, et l'ordre de 17:34 HNE interdit de toucher la production.
+- **PR #553 et #554** : passées « dirty » après #571/#568, conflit sur le WORKLOG seulement. J'ai fusionné main dans chaque branche, sans force-push et sans toucher au code. Têtes : #553 = `80d40561`, #554 = `8f59a7d5`, toutes deux `mergeable=clean`. CI exact en cours.
+- **Instructions de Matt (#571)** : §1, Taktak fusionne les PR vertes et redéploie les correctifs sans demander ; §12, « Migrations = toujours oui ». Cette session a reçu l'ordre (2026-12-11 17:34 HNE) de ne pas toucher la production ni déployer : aucune fusion, aucune migration, aucun redéploiement.
+- **Runbook** : §0 mis à jour (re-vérifié 22:40 UTC).
+- **Rien envoyé** : aucun courriel (ordre de la session), aucun achat, aucune déconnexion, aucun envoi externe. Rien touché en production.
+- **Reste** (propriétaire, ou session autorisée sous §1/§12) :
+  - fusionner #553 quand le CI exact est vert ;
+  - lancer le contrôle P1a, puis régler la ligne `20261007190000` selon le verdict, après une sauvegarde vérifiée ;
+  - auditer puis appliquer P1a ;
+  - fusionner #554, puis passer le drapeau ON ;
+  - obtenir la revue P2 ;
+  - décider #572 ;
+  - examiner le pooler Supabase et les journaux Coolify/Traefik de la nuit.
+
 ## 2026-12-11 05:28 UTC — veille (Taktak) — joignable, 11/11
 
 - **GUARDIAN** run 48720562221 (05:26) : **11/11 OK**. apex_release = a6b859ba (= main), base de données et Supabase OK, pages 200, /dashboard anonyme → login, formulaire de demande actif (sonde vide refusée 403, rien stocké).

@@ -2,7 +2,28 @@
 
 Prepared 2026-12-06 by **Taktak**. Names only: no secret value, token, password or database URL belongs in this public repository, in an issue, or on the agent board.
 
-## 0. Current verified state (re-checked 2026-12-09 13:50 UTC, Taktak)
+## 0. Current verified state (re-checked 2026-12-11 22:40 UTC, Taktak)
+
+| Item | Value | Evidence |
+| --- | --- | --- |
+| V1 `main` | `d8df45db7059afe4b257b29bb9b797d7f353ed0c`. The only changes since `a6b859ba` are docs: #571 `docs/INSTRUCTIONS-MATT.md` and #568 (newbuy). | GitHub API |
+| Served release | `d8df45db…` = `main` | GUARDIAN 48890609173 (22:36 UTC): 11/11 checks. `/api/health/ready` returned 200 `{"ok":true}` twice, about one minute apart (22:37–22:38 UTC). |
+| Availability incident, 2026-12-10/11 | Intermittent 503s and connection timeouts, about 17:00 Z → 05:45 Z. The site has been clean since the redeploy around 08:30 Z. The cause is not established. | Canonical note: takatak-v1 PR #567. Health-check fix: draft PR #572 (liveness-only, CI green). Supabase side clean: [`docs/incidents/2026-12-11_supabase-side-evidence.md`](incidents/2026-12-11_supabase-side-evidence.md). |
+| Automatic deploy fix | **PR #553**: CI was green on `ea1bd903`. Merging #571/#568 into `main` created a WORKLOG-only conflict. It was resolved on 2026-12-11 by merging `main` into the branch, with no force-push and no code change. The new head is `80d40561`, `mergeable=clean`. | PR API |
+| P1a migration `20261206190000_growth_experiments_p1` | **Still not applied.** It is blocked by the unfinished row `20261007190000_customer_intelligence_foundation` (§4c). There has been no reconcile run since 47788481520 (2026-12-07). A read-only check that decides between `--applied` and `--rolled-back` was prepared and tested locally (not run in production): [`docs/P1A_UNBLOCK_CHECKLIST.md`](P1A_UNBLOCK_CHECKLIST.md). | Actions API; local test `tools/p1a_audit/run_local_test.sh` |
+| P1b + P2a | **Draft PR #554**, flag OFF. It had the same WORKLOG-only conflict, resolved the same way on 2026-12-11. The new head is `8f59a7d5`, `mergeable=clean`. | PR API |
+| Old site (takatak repo `11f0aa6`) | `/signup/` → `takatak.ca/register` and `/invoices/` → `takatak.ca/login?next=%2Fdashboard%2Finvoices`, re-verified 22:37–22:38 UTC. All 7 redirects were verified on 2026-12-09/10. | Firecrawl, no cache |
+| Authority | `docs/INSTRUCTIONS-MATT.md` (takatak-v1, merged 2026-12-11): §1 says Taktak merges green PRs and redeploys fixes without asking; §12 says "Migrations = toujours oui". RESET, payments and external sends stay Matt's, item by item. This session was ordered not to touch production or deploy (2026-12-11 17:34 EST). | takatak-v1 `docs/INSTRUCTIONS-MATT.md` |
+
+Order of operations (owner, or Taktak under INSTRUCTIONS-MATT §1/§12 in a session allowed to act):
+1. Merge #553 once the exact-head CI on `80d40561` is green.
+2. Run the P1a read-only check, then settle the `20261007190000` row as its verdict says, after a verified backup.
+3. Audit, then apply P1a.
+4. Merge #554 instead of #534+#535.
+5. Set `TAKATAK_EXPERIMENTS_MANAGER=on` and verify it (§5).
+6. Get the P2 counsel review before any enrolment.
+
+## 0-bis. Verified state (historical) (re-checked 2026-12-09 13:50 UTC, Taktak)
 
 | Item | Value | Evidence |
 | --- | --- | --- |
