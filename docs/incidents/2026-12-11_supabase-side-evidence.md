@@ -6,7 +6,7 @@ This note adds one thing that the canonical incident note does not have: what th
 
 ## Method and limits
 
-- Source: the Supabase unified log stream of the production project `pcjfahhlozsseqqevimi` ("TAKATAK User Official Dashboard V1"), read through the Supabase connector's log query tool on 2026-12-11 between about 06:05 and 06:15 UTC. Window: 2026-12-10 21:00 Z to 2026-12-11 06:20 Z.
+- Source: the Supabase unified log stream of the production project `pcjfahhlozsseqqevimi` ("TAKATAK User Official Dashboard V1"), read through the Supabase connector's log query tool on 2026-12-11 between about 06:17 and 06:23 UTC. Window: 2026-12-10 21:00 Z to 2026-12-11 06:20 Z.
 - Read-only. Aggregate counts only. No user identifier, email, token or client address was copied, except the public address of the takatak.ca host itself (`31.220.96.134`, the DNS A record).
 - No SQL ran against the database. One attempt to read the system catalog was refused by the session's safety layer; it was not retried another way.
 - Log sources present in that window: `auth_logs` 538 lines, `edge_logs` 492, `auth_audit_logs` 60, `postgres_logs` 47. **The connection pooler (Supavisor) is not in this stream**, so pooler queues and waits stay unverified.

@@ -8,7 +8,7 @@
   - GUARDIAN 48890609173 → **11/11**, `apex_release` = `d8df45db` = main.
   - `/api/health/ready` 200 `ok` deux fois, à ~1 min d'écart.
   - Ancien site : `/signup/` → `/register` et `/invoices/` → `/login?next=…` OK (Firecrawl sans cache) ; main de l'ancien site = `11f0aa6` (docs).
-- **Incident de la nuit** : la note canonique est la PR #567 (autre agent), le correctif HEALTHCHECK est la PR #572 (CI vert, non fusionnée). J'y ajoute les preuves côté Supabase, tirées des journaux en lecture seule lus ~06:05–06:15 UTC :
+- **Incident de la nuit** : la note canonique est la PR #567 (autre agent), le correctif HEALTHCHECK est la PR #572 (CI vert, non fusionnée). J'y ajoute les preuves côté Supabase, tirées des journaux en lecture seule lus ~06:17–06:23 UTC :
   - PostgreSQL : aucune erreur, aucun redémarrage, aucune saturation de connexions entre 21:45 et 06:20 Z.
   - Toutes les requêtes de l'hôte 31.220.96.134 vers Supabase ont abouti, sans 5xx.
   - 04:36–04:39 Z : l'hôte servait des sessions connectées pendant que GUARDIAN prenait `ETIMEDOUT`.
