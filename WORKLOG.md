@@ -1,5 +1,13 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 01:23 UTC — veille (Taktak) — panne 503 toujours en cours
+
+- **GUARDIAN** run 48689342356 (01:21) : **identique à 00:56** — 3/11 OK (TLS apex + www, marqueur FR), 8 échecs : santé non-JSON, readiness 503, X-TAKATAK-Release absent, pages 503, formulaire de demande 503, /dashboard anonyme non redirigé. Hôte joignable ; **application indisponible depuis au moins 00:56** (instable depuis ~23:21 le 12-10).
+- takatak-v1 main = a6b859ba ; takatak main = 3b3bcf9 ; PR ouvertes inchangées (22).
+- Courriel « TERMINÉ — TAKATAK Intelligence OS » : non envoyé (pas d'accès SMTP).
+- Rien touché en production. Prochaine passe 01:45 UTC.
+- **À Matt (urgent)** : Coolify → conteneurs app + PostgreSQL (état, logs, OOM, disque).
+
 ## 2026-12-11 01:00 UTC — veille (Taktak) — PANNE PUBLIQUE
 
 - **GUARDIAN** run 48685842333 (00:56) : l'hôte 31.220.96.134 **répond de nouveau** aux runners GitHub (TLS OK pour takatak.ca et www), mais **le site renvoie HTTP 503 partout** : santé non-JSON, readiness 503, en-tête X-TAKATAK-Release absent, pages publiques 503, formulaire de demande 503. Seulement 3/11 OK (2 TLS + marqueur de connexion FR non contredit).
