@@ -1,5 +1,14 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 01:48 UTC — veille (Taktak) — RÉTABLI
+
+- **GUARDIAN** run 48692724531 (01:46) : **11/11 OK**. apex_release = a6b859bab9e5d8e997c9c4648c92fce44ff6f1f1 (= main). Santé JSON minimale, readiness « database and Supabase ok », pages HTTP 200, /dashboard anonyme renvoie au login, intake actif (sonde vide refusée 403, rien stocké).
+- **Bilan de l'incident** : instabilité dès ~23:21 UTC (12-10), runners GitHub bloqués (ETIMEDOUT) ~23:23 → ~00:35, puis **site public en 503 au moins de 00:56 à 01:21**, rétabli entre 01:21 et 01:46. Cause inconnue (aucun accès Coolify/hôte/PostgreSQL depuis cette session) ; je ne sais pas si Matt est intervenu.
+- takatak-v1 main = a6b859ba ; takatak main = 3b3bcf9 ; PR ouvertes inchangées (22).
+- Courriel « TERMINÉ — TAKATAK Intelligence OS » : non envoyé (pas d'accès SMTP).
+- Rien touché en production. Recontrôle de stabilité à 02:10 UTC, puis retour au rythme horaire.
+- **À Matt** : examiner les logs Coolify/PostgreSQL de 23:20 à 01:45 UTC pour la cause (OOM, disque, redémarrage, pare-feu) — c'est la 5e rechute en 3 jours.
+
 ## 2026-12-11 01:23 UTC — veille (Taktak) — panne 503 toujours en cours
 
 - **GUARDIAN** run 48689342356 (01:21) : **identique à 00:56** — 3/11 OK (TLS apex + www, marqueur FR), 8 échecs : santé non-JSON, readiness 503, X-TAKATAK-Release absent, pages 503, formulaire de demande 503, /dashboard anonyme non redirigé. Hôte joignable ; **application indisponible depuis au moins 00:56** (instable depuis ~23:21 le 12-10).
