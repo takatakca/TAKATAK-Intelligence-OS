@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 23:54 UTC — veille (Taktak) — stable
+
+- **GUARDIAN** 48901203780 (23:50 UTC) : **11/11**, servi `d8df45db` = main.
+- **`/api/health/ready`** : 200 avec process, database et supabase à `ok`, deux fois, à 23:53 et 23:53:40 UTC (Firecrawl sans cache).
+- **Ancien site** : `/privacy&policy/` → `https://takatak.ca/privacy` (200). Sa branche main est à `582116e` (docs seulement : neuvième sonde verte sur 18 routes).
+- **PR** : #553, #554 et #572 inchangées, `mergeable=clean`, CI vert.
+- Courriel « TERMINÉ — TAKATAK Intelligence OS » : non envoyé (aucun courriel dans cette session ; pas d'accès SMTP).
+- Rien touché en production.
+- Prochaine passe : 00:55 UTC.
+
 ## 2026-12-11 23:52 UTC — APRÈS (Taktak) — note de décision #572, paquet conseil P2, suivi #553/#554
 
 - **Reprise** après une limite d'usage (arrêt vers 23:06 UTC, reprise à 23:50 UTC). Avant de continuer, j'ai revérifié l'état réel :
