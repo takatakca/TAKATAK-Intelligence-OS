@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 01:00 UTC — veille (Taktak) — PANNE PUBLIQUE
+
+- **GUARDIAN** run 48685842333 (00:56) : l'hôte 31.220.96.134 **répond de nouveau** aux runners GitHub (TLS OK pour takatak.ca et www), mais **le site renvoie HTTP 503 partout** : santé non-JSON, readiness 503, en-tête X-TAKATAK-Release absent, pages publiques 503, formulaire de demande 503. Seulement 3/11 OK (2 TLS + marqueur de connexion FR non contredit).
+- Interprétation (non prouvée) : le proxy/Coolify est vivant, **l'application (ou sa base PostgreSQL) est arrêtée ou en boucle de redémarrage**. Panne visible par le public, depuis au moins ~23:21 UTC le 12-10 par intermittence.
+- takatak-v1 main = a6b859ba (inchangé). takatak main = 3b3bcf9 (docs). PR ouvertes : 22 — nouvelles brouillons #567 (note de preuves d'instabilité) et #568 (newbuy) d'autres agents ; non touchées.
+- Pas de lecture Firecrawl (crédits jusqu'à ~15:05 UTC) ; WebFetch non autorisé.
+- Courriel « TERMINÉ — TAKATAK Intelligence OS » : non envoyé (pas d'accès SMTP).
+- **Rien touché en production.** Prochaine passe 01:20 UTC.
+- **À Matt (urgent)** : ouvrir Coolify → état/logs du conteneur app et PostgreSQL, OOM, disque plein ; redémarrer si besoin (geste propriétaire).
+
 ## 2026-12-11 00:35 UTC — veille (Taktak)
 
 - **GUARDIAN** : runs 48682349793 (00:31) et 48682600199 (00:33, relance unique) → **échec `connect ETIMEDOUT 31.220.96.134:443`** (IPv6 ENETUNREACH). Les runners GitHub ne joignent toujours pas l'hôte depuis ~23:23 (sauf 11/11 isolé à 23:21).
