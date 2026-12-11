@@ -1,5 +1,15 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-11 05:28 UTC — veille (Taktak) — joignable, 11/11
+
+- **GUARDIAN** run 48720562221 (05:26) : **11/11 OK**. apex_release = a6b859ba (= main), base de données et Supabase OK, pages 200, /dashboard anonyme → login, formulaire de demande actif (sonde vide refusée 403, rien stocké).
+- Les runners GitHub ont été bloqués de ~04:36 à au moins 05:03 (~30 min). L'état public pendant ce temps est inconnu.
+- Bilan de la nuit (UTC) : 23:21–01:46 instable (503 public ≥ 00:56–01:21) ; 02:11 ETIMEDOUT isolé ; 03:11–03:13 dégradation (formulaire 503) ; 04:36–05:03 injoignable pour GitHub ; OK à 01:46, 02:12, 03:36, 05:26. Cause inconnue (pas d'accès Coolify/hôte/PostgreSQL).
+- takatak-v1 main = a6b859ba ; takatak main = 3b3bcf9 ; PR ouvertes inchangées (22).
+- Courriel « TERMINÉ — TAKATAK Intelligence OS » : non envoyé (pas d'accès SMTP).
+- Rien touché en production. Prochaine passe 06:25 UTC (horaire).
+- **À Matt** : examiner les logs Coolify/PostgreSQL/proxy et le pare-feu de la nuit (23:20 → 05:30 UTC).
+
 ## 2026-12-11 05:05 UTC — veille (Taktak) — hôte toujours injoignable pour GitHub
 
 - **GUARDIAN** runs 48717431594 (05:01) et 48717610639 (05:03, relance unique) : **`connect ETIMEDOUT 31.220.96.134:443`** les deux fois. Injoignable depuis les runners depuis au moins 04:36 (~30 min).
