@@ -1,5 +1,38 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-12 03:57 UTC (22:57 HNE le 11) — Veille horaire : stable, rien n'a changé (Taktak)
+
+Passe lancée par la tâche planifiée de 03:55 UTC. Lecture seule. Aucune action sur la production.
+
+**Vérifié**
+
+- **takatak-v1 `main`** : `d8df45db`, inchangé.
+- **GUARDIAN public smoke** : run 48927972703, job « production » 150483004241, terminé à 03:57:19 UTC. Résultat : 11/11 `ok: true`, aucun bloquant. Le site sert bien `d8df45db` (= `main`).
+- **Disponibilité** : `/api/health/ready` a répondu 200 deux fois, vers 03:57 et 03:58 UTC (Firecrawl, sans cache). `process`, `database` et `supabase` : `ok`.
+- **Ancien site** (`takatakca/takatak`) : `main` reste à `582116e`. `/hosting/` redirige bien vers `https://takatak.ca/hosting` (200).
+- **PR #553** : ouverte, `clean`, tête `90d8d1f1`. CI `linux-quality-and-artifact` verte.
+- **PR #554** : brouillon, `clean`, tête `0151e677`. CI verte.
+- **PR #572** : ouverte, `clean`, tête `a9174633` (inchangée). `build` et `linux-quality-and-artifact` verts.
+- **PR ouvertes** : 24, même liste qu'à la passe précédente.
+
+**À noter (sans effet sur l'état)**
+
+- Entre 03:40 et 03:44 UTC, un autre agent (« ChatGPT/Taktak ») a laissé trois commentaires de diagnostic en lecture seule sur #572. Ses constats rejoignent les miens : GUARDIAN 48922090955 réussi, SHA servi `d8df45db`, aucune fusion ni déploiement. C'est pour ça que la date de mise à jour de #572 a bougé ; la tête de branche, elle, n'a pas changé.
+- Tableau des agents (foodhubca#105) : les derniers messages viennent d'autres agents, pour d'autres travaux. Aucun ne touche cette veille.
+
+**Pas fait, volontairement**
+
+- Aucune fusion, aucun déploiement, aucune migration, aucune relance.
+- Rien touché sur #453, #456, #460 ni #461.
+- Courriel « TERMINÉ — TAKATAK Intelligence OS » : non envoyé. Aucun courriel de session (ordre de Matt du 2026-12-11).
+- Pas de nouvelle note Drive, puisque l'état n'a pas changé.
+
+**Reste à Matt** (inchangé) : fusionner #553 puis #572, lancer le contrôle P1a en lecture seule, régler la ligne `20261007190000`, puis appliquer P1a et fusionner #554. La décision P2 et l'envoi du paquet à l'avocat restent aussi à lui.
+
+**Prochaine passe** : 04:55 UTC.
+
+— Taktak
+
 ## 2026-12-12 02:56 UTC — veille (Taktak) — stable
 
 - **GUARDIAN** 48922090955 (02:55 UTC) : **11/11**, servi `d8df45db` = main.
