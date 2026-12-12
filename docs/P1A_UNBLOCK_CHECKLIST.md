@@ -12,6 +12,48 @@ Prepared **2026-12-11 22:42 UTC by Taktak**. This checklist turns runbook §4c, 
   - The safety rules still apply: take a verified backup first, settle only this one row, never run `--applied` in bulk, and never force `migrate deploy`.
   - This session was ordered on 2026-12-11 at 17:34 EST not to touch production. So it prepared and tested the check, and stopped there.
 
+## Update 2026-12-12 05:03 UTC (Taktak) — takatak-v1 PR #575 handles the second blocker; which pre-flight to run
+
+**A new draft PR deals with the second blocker described in the 00:06 update below.** takatak-v1 PR #575 (`fix/verify-restored-migration-checksums-20261211`, head `b07968b0`) was opened on 2026-12-12 at 04:55 UTC by another agent. It is not merged.
+- It replaces `KNOWN_PRODUCTION_ONLY_MIGRATIONS` with `scripts/restored-production-migrations.mjs`. Each of 14 restored files must now have exactly one finished Prisma row, and that row's checksum must equal the SHA-256 of the file. This is stricter than item 2 of the 00:06 update (removing the 13 names), and it replaces that item.
+- It also restores `prisma/migrations/20261201010000_workspace_files/migration.sql`. The file (blob `39ef3f0d`) comes from commit `c2209a2c` (2026-12-05), which never reached `main`. Production has this migration applied, but `main` has no file for it. This 14th item could not be seen from here without production access.
+- Its description reports a read-only production check made on 2026-12-11 at 23:51 EST:
+  - four blockers;
+  - a structural match for `20261007190000`: 5 tables, 91 columns, 34 indexes, 17 keys, row-level security and 5 policies. These are exactly the counts that [`p1a_unblock_readonly_audit.sql`](sql/p1a_unblock_readonly_audit.sql) expects for `MATCH`.
+  - These figures come from that agent. This session ran nothing in production.
+
+**Independent check of #575 here** (repository only, no production access):
+- `node scripts/verify-production-migration-normalization.mjs` passes on `b07968b0`. `node --check` passes for both changed scripts.
+- The SHA-256 of the 13 restored files is identical to the values recorded from `main` `d8df45db` in `tools/p1a_audit/expected_p1a/lists.json`. For `workspace_files` it is `2e2a92dc…`, the value the PR's own test asserts.
+- No other migration on `main` creates `workspace_files`, and `prisma/schema.prisma` has no model for it. Restoring the file brings the history in line with production. A new database built from `main` would now also get the table: the migration is additive, turns row-level security on, and guards its storage bucket insert with `IF EXISTS`.
+- `APPROVED_DEPLOY_MIGRATIONS`, `RECONCILE_MIGRATIONS` and the 1LV target are unchanged. No reference to `KNOWN_PRODUCTION_ONLY_MIGRATIONS` remains.
+
+**Which pre-flight to run.** Both files are one read-only `SELECT`.
+
+| takatak-v1 `main` | File | Expected today |
+| --- | --- | --- |
+| Before #575 is merged | [`docs/sql/p1a_preflight_readonly.sql`](sql/p1a_preflight_readonly.sql) | `NOT READY: 4 blocker(s)`: the unfinished row, the 13 folders, `workspace_files` applied but missing from the repository, and `20261007190000` pending without approval. This corrects the 3 expected in the 00:06 update. |
+| After #575 is merged | [`docs/sql/p1a_preflight_readonly_after_pr575.sql`](sql/p1a_preflight_readonly_after_pr575.sql) | `NOT READY: 2 blocker(s)` until the `20261007190000` row is settled, then `READY` if nothing else changed. |
+
+The after-#575 file applies the PR's rule: one blocker per restored file without exactly one finished row or with a different checksum, plus every applied migration missing from the repository. It was tested locally with `tools/p1a_audit/run_p1a_local_test.sh`, which covers these cases:
+
+| Case | Result |
+| --- | --- |
+| Settled ledger | `READY`, with 14 `MATCH` checksum rows |
+| Production as #575 describes it | 2 blockers |
+| One checksum different | 1 blocker |
+| Two finished rows for one restored file | 1 blocker |
+| A restored row missing | 2 blockers (it is also pending without approval) |
+| An applied migration absent from the repository | 1 blocker |
+
+The same harness confirms the 4 blockers for the main gate on the production state #575 describes.
+
+**Order, updated** (owner, or Taktak in a session allowed to act):
+1. Merge #575 once its exact-head CI is green.
+2. Settle the `20261007190000` row as the `MATCH` verdict says (`--applied`), after a verified backup.
+3. Run the after-#575 pre-flight. It must say `READY`.
+4. Run the reconcile audit, then the apply, then the post-apply check.
+
 ## Update 2026-12-12 00:06 UTC (Taktak) — a second, hidden blocker, and a full pre-flight
 
 **A second blocker sits right behind the stuck row.** Settling `20261007190000` is not enough on its own. In `scripts/reconcile-production-migrations.mjs` at `main` `d8df45db`:

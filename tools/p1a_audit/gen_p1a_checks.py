@@ -3,9 +3,13 @@
   docs/sql/p1a_postapply_verify_readonly.sql (after apply: runbook section 4, step 6)
 Inputs (tools/p1a_audit/expected_p1a/):
   lists.json  - migration lists read from takatak-v1 scripts/reconcile-production-migrations.mjs and prisma/migrations
+  lists_after_pr575.json - the same lists at takatak-v1 PR #575 head, whose gate replaces
+                KNOWN_PRODUCTION_ONLY_MIGRATIONS with scripts/restored-production-migrations.mjs
+Usage: gen_p1a_checks.py                      -> both checks from lists.json (main gate)
+       gen_p1a_checks.py LISTS OUT.sql        -> pre-flight only, from expected_p1a/LISTS.json, into docs/sql/OUT.sql
   *.json      - P1a objects taken from a local database built from the P1a migration file (run_p1a_local_test.sh)
 Signed: Taktak."""
-import json, os
+import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXP = os.path.join(HERE, "expected_p1a")
@@ -24,7 +28,13 @@ def values(rows):
     return ",\n    ".join("(" + ", ".join(q(v) for v in r) + ")" for r in rows)
 
 
-L = load("lists")
+LISTS = sys.argv[1] if len(sys.argv) > 1 else "lists"
+PRE_OUT = sys.argv[2] if len(sys.argv) > 2 else None
+L = load(LISTS)
+# "prod_only": main d8df45db, KNOWN_PRODUCTION_ONLY_MIGRATIONS exemption list.
+# "restored": takatak-v1 PR #575, each restored file needs exactly one finished Prisma row with the same SHA-256.
+GATE = L.get("gate", "prod_only")
+assert GATE in ("prod_only", "restored")
 cols, idx, con, types, funcs, trigs = (load(n) for n in ("cols", "idx", "con", "types", "funcs", "trigs"))
 tables = sorted({c["t"] for c in cols})
 tlist = ", ".join(q(t) for t in tables)
@@ -33,9 +43,15 @@ p1a = "20261206190000_growth_experiments_p1"
 blocking_row = "20261007190000_customer_intelligence_foundation"
 sites_mig = "20261009020000_growth_analytics_and_conversations"  # creates analytics_sites
 assert p1a in L["approved"] and all(a in L["repo"] for a in L["approved"])
-# Repository-side guard (script lines 211-216): production-only names must NOT exist as folders in prisma/migrations.
-restored = sorted(set(L["prod_only"]) & set(L["repo"]))
-sha = L.get("prod_only_repo_sha256", {})
+if GATE == "restored":
+    # PR #575 gate: verifyRestoredHistory() — one finished row per restored file, checksum = SHA-256 of the file.
+    restored = sorted(L["restored"])
+    sha = L["restored_repo_sha256"]
+    assert not L["prod_only"] and all(n in L["repo"] and n in sha for n in restored)
+else:
+    # Repository-side guard (script lines 211-216): production-only names must NOT exist as folders in prisma/migrations.
+    restored = sorted(set(L["prod_only"]) & set(L["repo"]))
+    sha = L.get("prod_only_repo_sha256", {})
 
 HEADER = """-- Source lists: takatak-v1 main {sha} (scripts/reconcile-production-migrations.mjs, prisma/migrations).
 -- One SELECT statement. It reads the system catalog, public._prisma_migrations and
@@ -43,6 +59,34 @@ HEADER = """-- Source lists: takatak-v1 main {sha} (scripts/reconcile-production
 -- Where: Supabase SQL editor of the production project (ref pcjfahhlozsseqqevimi).
 -- Prepared 2026-12-12 by Taktak (TAKATAK-Intelligence-OS docs/P1A_UNBLOCK_CHECKLIST.md). First row = verdict.
 """.format(sha=L["source_sha"])
+if GATE == "restored":
+    HEADER = HEADER.replace("-- Source lists: takatak-v1 main", "-- Source lists: takatak-v1 PR #575 head", 1) + (
+        "-- Gate: scripts/restored-production-migrations.mjs (PR #575). Run this file only once PR #575 is merged;\n"
+        "-- before that, use docs/sql/p1a_preflight_readonly.sql (KNOWN_PRODUCTION_ONLY_MIGRATIONS gate).\n")
+
+PROD_ONLY_GUARDS = """  select 'repository', count(*)::text || ' production-only migration folder(s) present in prisma/migrations',
+         'BLOCKER: the script stops at its "reappeared locally" guard (lines 211-216). Fix in a reviewed PR after the checksum rows below match: remove these names from KNOWN_PRODUCTION_ONLY_MIGRATIONS.'
+  from restored where name is not null having count(*) > 0
+  union all
+  select 'ledger', p.name, 'BLOCKER: expected production-only history entry is missing'
+  from prod_only p where p.name not in (select name from applied)
+  union all
+  select 'ledger', a.name, 'BLOCKER: applied in production but missing from the repository'
+  from applied a where a.name not in (select name from repo) and a.name not in (select name from prod_only)
+"""
+RESTORED_GUARDS = """  select 'ledger', r.name,
+         case when f.n <> 1
+              then 'BLOCKER: restored file needs exactly one finished Prisma row (verifyRestoredHistory); found ' || f.n::text
+              else 'BLOCKER: Prisma checksum differs from the SHA-256 of the restored repository file' end
+  from restored r cross join lateral (
+    select count(*) as n, min(m.checksum) as checksum from public._prisma_migrations m
+    where m.migration_name = r.name and m.finished_at is not null and m.rolled_back_at is null) f
+  where r.name is not null and (f.n <> 1 or f.checksum is distinct from r.repo_sha256)
+  union all
+  select 'ledger', a.name, 'BLOCKER: applied in production but missing from the repository'
+  from applied a where a.name not in (select name from repo)
+"""
+REPO_GUARDS = RESTORED_GUARDS if GATE == "restored" else PROD_ONLY_GUARDS
 
 pre = f"""-- TAKATAK V1 — P1a PRE-FLIGHT (READ-ONLY): would the production reconcile audit pass, and can
 -- migration {p1a} run cleanly?
@@ -54,7 +98,7 @@ approved(name) as (values
 reconcile(name) as (values
     {values([(n,) for n in L["reconcile"]])}),
 prod_only(name) as (values
-    {values([(n,) for n in L["prod_only"]])}),
+    {values([(n,) for n in L["prod_only"]]) or "(NULL::text)"}),
 restored(name, repo_sha256) as (values
     {values([(n, sha.get(n)) for n in restored]) if restored else "(NULL::text, NULL::text)"}),
 p1a_tables(name) as (values
@@ -74,16 +118,7 @@ checks(kind, object, status) as (
   select 'ledger', name, 'BLOCKER: unfinished row (finished_at and rolled_back_at both empty); settle it first (docs/P1A_UNBLOCK_CHECKLIST.md)'
   from ledger where finished_at is null and rolled_back_at is null
   union all
-  select 'repository', count(*)::text || ' production-only migration folder(s) present in prisma/migrations',
-         'BLOCKER: the script stops at its "reappeared locally" guard (lines 211-216). Fix in a reviewed PR after the checksum rows below match: remove these names from KNOWN_PRODUCTION_ONLY_MIGRATIONS.'
-  from restored where name is not null having count(*) > 0
-  union all
-  select 'ledger', p.name, 'BLOCKER: expected production-only history entry is missing'
-  from prod_only p where p.name not in (select name from applied)
-  union all
-  select 'ledger', a.name, 'BLOCKER: applied in production but missing from the repository'
-  from applied a where a.name not in (select name from repo) and a.name not in (select name from prod_only)
-  union all
+{REPO_GUARDS}  union all
   select 'history', 'rentauto_vehicle_authority_service_role_fix', 'BLOCKER: required Rentauto hotfix missing from Supabase history'
   where not exists (select 1 from history where name = 'rentauto_vehicle_authority_service_role_fix')
   union all
@@ -303,6 +338,10 @@ select kind, object, status from (
 order by ord, kind, object;
 """
 
-open(os.path.join(OUT, "p1a_preflight_readonly.sql"), "w").write(pre)
-open(os.path.join(OUT, "p1a_postapply_verify_readonly.sql"), "w").write(post)
-print("written", len(pre.splitlines()), len(post.splitlines()))
+if PRE_OUT:
+    open(os.path.join(OUT, PRE_OUT), "w").write(pre)
+    print("written", PRE_OUT, len(pre.splitlines()))
+else:
+    open(os.path.join(OUT, "p1a_preflight_readonly.sql"), "w").write(pre)
+    open(os.path.join(OUT, "p1a_postapply_verify_readonly.sql"), "w").write(post)
+    print("written", len(pre.splitlines()), len(post.splitlines()))

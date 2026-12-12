@@ -1,5 +1,61 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-12 04:55–05:03 UTC (23:55 HNE le 11) — Veille horaire + contre-vérification de la PR #575 (Taktak)
+
+Passe lancée par la tâche planifiée de 04:55 UTC. Aucune action sur la production.
+
+**Vérifié en direct**
+
+- **takatak-v1 `main`** : `d8df45db`, inchangé.
+- **GUARDIAN public smoke** : run 48933399078, job « production » 150500869085 (04:55:52 UTC). Résultat : 11/11 `ok: true`, aucun bloquant. Le site sert bien `d8df45db`.
+- **Disponibilité** : `/api/health/ready` a répondu 200 deux fois, vers 04:55 et 04:56 UTC. `process`, `database` et `supabase` : `ok`.
+- **Ancien site** : `main` reste à `582116e`. `/login/` redirige bien vers `https://takatak.ca/login` (200).
+- **PR #553** (`90d8d1f1`), **#554** (brouillon, `0151e677`) et **#572** (`a9174633`) : inchangées, sans conflit, CI verte. Sur #572, deux nouveaux commentaires en lecture seule de « ChatGPT/Taktak » (04:53 et 04:55 UTC).
+- **PR ouvertes** : 25, la nouvelle étant #575.
+
+**Ce qui a changé : nouvelle PR brouillon #575**
+
+Un autre agent l'a ouverte à 04:55 UTC (`fix/verify-restored-migration-checksums-20261211`, tête `b07968b0`). Elle traite le deuxième blocage de P1a.
+- Elle remplace `KNOWN_PRODUCTION_ONLY_MIGRATIONS` par une vérification de 14 fichiers restaurés. Chacun doit avoir une seule ligne Prisma terminée, avec la même empreinte SHA-256 que le fichier.
+- Elle rétablit `20261201010000_workspace_files`. Cette migration est appliquée en production mais absente de `main`, parce que le commit `c2209a2c` du 5 décembre n'y est jamais arrivé.
+- Sa description rapporte un contrôle en lecture seule de la production, fait le 11 décembre à 23 h 51 HNE. Il a trouvé quatre blocages. La structure de `20261007190000` correspond : 5 tables, 91 colonnes, 34 index, 17 clés, 5 politiques. Ce sont exactement les comptes qu'attend notre requête d'audit. Ces chiffres viennent de cet agent ; je n'ai rien lancé en production.
+
+**Ma contre-vérification**, sur le dépôt seulement :
+- Le script `verify-production-migration-normalization.mjs` passe, et la syntaxe des deux scripts est valide.
+- Le fichier `workspace_files` est identique à l'original de `c2209a2c` (blob `39ef3f0d`, SHA-256 `2e2a92dc…`).
+- Les 13 empreintes SHA-256 sont identiques à celles que j'avais relevées sur `main` le 11 décembre.
+- Aucune autre migration ne crée `workspace_files`, et `schema.prisma` n'a pas de modèle pour cette table. La PR remet donc seulement l'historique à niveau.
+- Les listes de migrations approuvées, de réconciliation et la cible 1LV n'ont pas changé.
+
+**Préparé ici, en lecture seule, testé localement**
+
+- [`docs/sql/p1a_preflight_readonly_after_pr575.sql`](https://github.com/takatakca/TAKATAK-Intelligence-OS/blob/main/docs/sql/p1a_preflight_readonly_after_pr575.sql) : le pré-contrôle P1a à lancer une fois #575 fusionnée. Il applique la nouvelle règle. Tant que la ligne `20261007190000` n'est pas réglée, il doit afficher `NOT READY: 2 blocker(s)`.
+- **Tests locaux** : 21 vérifications, toutes réussies. Elles couvrent le registre prêt, la production telle que #575 la décrit, une empreinte différente, une ligne en double, une ligne manquante et une migration inconnue.
+- **Correction** : avant la fusion de #575, le pré-contrôle actuel doit afficher 4 blocages aujourd'hui, pas 3 comme je l'avais écrit. Le quatrième est `workspace_files`.
+- **Documents mis à jour** : `docs/P1A_UNBLOCK_CHECKLIST.md`, `docs/GO_LIVE_RUNBOOK.md` §0 (ordre des opérations) et `tools/p1a_audit/README.md`.
+
+**Pas fait, volontairement**
+
+- Aucune fusion, approbation, déploiement, migration ni relance.
+- Aucune requête sur la production.
+- Rien touché sur #453, #456, #460 ni #461.
+- Aucun courriel. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est pas envoyé.
+
+**Reste à Matt, dans l'ordre**
+
+1. Fusionner #553.
+2. Fusionner #575, une fois sa CI verte (elle tournait encore à 05:03 UTC).
+3. Régler la ligne `20261007190000` après une sauvegarde vérifiée. La structure correspond, donc `--applied`.
+4. Lancer le pré-contrôle après #575 : il doit afficher `READY`.
+5. Lancer l'audit, puis l'application, puis le contrôle après application.
+6. Fusionner #554.
+
+Restent aussi #572 et la décision P2.
+
+**Prochaine passe** : 05:55 UTC.
+
+— Taktak
+
 ## 2026-12-12 03:57 UTC (22:57 HNE le 11) — Veille horaire : stable, rien n'a changé (Taktak)
 
 Passe lancée par la tâche planifiée de 03:55 UTC. Lecture seule. Aucune action sur la production.

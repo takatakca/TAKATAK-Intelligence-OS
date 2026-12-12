@@ -12,18 +12,19 @@ Prepared 2026-12-06 by **Taktak**. Names only: no secret value, token, password 
 | Health-check fix #572 (decision) | CI green on `a9174633` (CI 48876756517, Coolify image 48876756534), `mergeable=clean`, not merged. Analysis and recommendation (merge after #553, with a verification and rollback plan): [`docs/decisions/2026-12-11_PR572_HEALTHCHECK_DECISION.md`](decisions/2026-12-11_PR572_HEALTHCHECK_DECISION.md). | PR API; local test `tools/pr572_healthcheck/run.sh` (7/7) |
 | P2 counsel package | Ready for Matt to send himself (not sent): facts, data, hosting (`eu-west-1`), consent text v1, retention, privacy-page gaps and 11 questions for counsel. The P2 decision `c21b8869` is still NOT confirmed by Matt. [`docs/P2_COUNSEL_PACKAGE.md`](P2_COUNSEL_PACKAGE.md) | Supabase project list; https://takatak.ca/privacy read 2026-12-11 |
 | Automatic deploy fix | **PR #553**: CI was green on `ea1bd903`. Merging #571/#568 into `main` created a WORKLOG-only conflict. It was resolved on 2026-12-11 by merging `main` into the branch, with no force-push and no code change. The new head is `90d8d1f1`, `mergeable=clean`; exact-head CI is **green** (run 48891620365). | PR API |
-| P1a migration `20261206190000_growth_experiments_p1` | **Still not applied.** It is blocked by the unfinished row `20261007190000_customer_intelligence_foundation` (§4c). There has been no reconcile run since 47788481520 (2026-12-07). A read-only check that decides between `--applied` and `--rolled-back` was prepared and tested locally (not run in production): [`docs/P1A_UNBLOCK_CHECKLIST.md`](P1A_UNBLOCK_CHECKLIST.md). **Second blocker found 2026-12-12:** the 13 `KNOWN_PRODUCTION_ONLY_MIGRATIONS` exist as folders on `main` (commit `5d3d33a1`), so the script's "reappeared locally" guard (lines 211–216) will stop the next audit. A gate-script PR is needed after a checksum check; the read-only pre-flight and post-apply queries are in the checklist. | Actions API; local test `tools/p1a_audit/run_local_test.sh` |
+| P1a migration `20261206190000_growth_experiments_p1` | **Still not applied.** It is blocked by the unfinished row `20261007190000_customer_intelligence_foundation` (§4c). There has been no reconcile run since 47788481520 (2026-12-07). A read-only check that decides between `--applied` and `--rolled-back` was prepared and tested locally (not run in production): [`docs/P1A_UNBLOCK_CHECKLIST.md`](P1A_UNBLOCK_CHECKLIST.md). **Second blocker found 2026-12-12:** the 13 `KNOWN_PRODUCTION_ONLY_MIGRATIONS` exist as folders on `main` (commit `5d3d33a1`), so the script's "reappeared locally" guard (lines 211–216) will stop the next audit. A gate-script PR is needed after a checksum check; the read-only pre-flight and post-apply queries are in the checklist. **2026-12-12 05:03 UTC:** draft PR #575 (head `b07968b0`, another agent) is that gate-script PR. It checks 14 restored files against the Prisma checksums, the 13 plus `20261201010000_workspace_files`, which is applied in production but missing from `main`. It was cross-checked here without production access. The pre-flight to run after it merges is `docs/sql/p1a_preflight_readonly_after_pr575.sql`. | Actions API; local test `tools/p1a_audit/run_local_test.sh` |
 | P1b + P2a | **Draft PR #554**, flag OFF. It had the same WORKLOG-only conflict, resolved the same way on 2026-12-11. The new head is `0151e677`, `mergeable=clean`; exact-head CI is **green** (run 48891624137). | PR API |
 | Old site (takatak repo `11f0aa6`) | `/signup/` → `takatak.ca/register` and `/invoices/` → `takatak.ca/login?next=%2Fdashboard%2Finvoices`, re-verified 22:37–22:38 UTC. All 7 redirects were verified on 2026-12-09/10. | Firecrawl, no cache |
 | Authority | `docs/INSTRUCTIONS-MATT.md` (takatak-v1, merged 2026-12-11): §1 says Taktak merges green PRs and redeploys fixes without asking; §12 says "Migrations = toujours oui". RESET, payments and external sends stay Matt's, item by item. This session was ordered not to touch production or deploy (2026-12-11 17:34 EST). | takatak-v1 `docs/INSTRUCTIONS-MATT.md` |
 
 Order of operations (owner, or Taktak under INSTRUCTIONS-MATT §1/§12 in a session allowed to act):
 1. Merge #553: the exact-head CI on `90d8d1f1` is green (run 48891620365).
-2. Run the P1a read-only check, then settle the `20261007190000` row as its verdict says, after a verified backup.
-3. Audit, then apply P1a.
-4. Merge #554 instead of #534+#535.
-5. Set `TAKATAK_EXPERIMENTS_MANAGER=on` and verify it (§5).
-6. Get the P2 counsel review before any enrolment.
+2. Merge #575 (restored-migration checksums) once its exact-head CI is green.
+3. Settle the `20261007190000` row as the read-only verdict says, after a verified backup. #575 reports a structural `MATCH`, which means `--applied`.
+4. Run the after-#575 pre-flight (`READY`), then audit, then apply P1a, then the post-apply check.
+5. Merge #554 instead of #534+#535.
+6. Set `TAKATAK_EXPERIMENTS_MANAGER=on` and verify it (§5).
+7. Get the P2 counsel review before any enrolment.
 
 ## 0-bis. Verified state (historical) (re-checked 2026-12-09 13:50 UTC, Taktak)
 
