@@ -371,9 +371,14 @@ info as (
                    order by m.finished_at desc limit 1), 'NO APPLIED ROW')
   from restored r where r.name is not null
   union all
-  select 3, 'ledger', '20261007190000_customer_intelligence_foundation',
-         coalesce((select 'finished ' || coalesce(finished_at::text, 'NULL') || ', rolled back ' || coalesce(rolled_back_at::text, 'NULL')
-                   from ledger where name = '20261007190000_customer_intelligence_foundation' order by finished_at desc nulls first limit 1), 'no row')
+  -- every ledger row of the stuck migration (production has several attempts), oldest first
+  select 3, 'ledger', m.migration_name::text,
+         'started ' || coalesce(m.started_at::text, '?') || ', finished ' || coalesce(m.finished_at::text, 'NULL')
+         || ', rolled back ' || coalesce(m.rolled_back_at::text, 'NULL')
+  from public._prisma_migrations m where m.migration_name = '20261007190000_customer_intelligence_foundation'
+  union all
+  select 3, 'ledger', '20261007190000_customer_intelligence_foundation', 'no row'
+  where not exists (select 1 from public._prisma_migrations m where m.migration_name = '20261007190000_customer_intelligence_foundation')
   union all
   select 3, 'lock estimate', 'public.analytics_sites',
          coalesce((select n_live_tup::text from pg_stat_user_tables where schemaname = 'public' and relname = 'analytics_sites'), '?')
@@ -384,4 +389,4 @@ select kind, object, status from (
   select 1, kind, object, status from checks where status <> 'OK'
   union all
   select ord, kind, object, status from info) all_rows
-order by ord, kind, object;
+order by ord, kind, object, status;

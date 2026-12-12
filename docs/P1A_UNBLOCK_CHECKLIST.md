@@ -48,6 +48,12 @@ The after-#575 file applies the PR's rule: one blocker per restored file without
 
 The same harness confirms the 4 blockers for the main gate on the production state #575 describes.
 
+**Confirmed 2026-12-12 05:56 UTC.** #575's exact-head CI is green: run 48933403340 on `b07968b0`. The PR author re-ran its read-only pre-flight with the branch's 149 folders and reported (comment of 05:06 UTC):
+- all 14 checksums match single finished entries;
+- the four findings on `main` drop to two on the branch, both for `20261007190000`: the unfinished entry and the pending migration. These are the counts our two files expect.
+- The production ledger has three rows for `20261007190000`: two older attempts that were rolled back, and a third attempt from 2026-11-21 06:58:16 UTC with both `finished_at` and `rolled_back_at` empty. Only that third row is the blocker. Both pre-flight files now list every ledger row of `20261007190000` with its start time, oldest first (fixed 05:58 UTC). Before, they showed only one of the three, chosen arbitrarily, which could have been a rolled-back attempt.
+- Before settling it, they ask the operator to prove a restore on a separate instance and to review the history. The full reconcile audit must then pass on the approved SHA.
+
 **Order, updated** (owner, or Taktak in a session allowed to act):
 1. Merge #575 once its exact-head CI is green.
 2. Settle the `20261007190000` row as the `MATCH` verdict says (`--applied`), after a verified backup.

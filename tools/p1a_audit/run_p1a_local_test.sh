@@ -109,6 +109,12 @@ $P -d prod575 -c "delete from public._prisma_migrations where migration_name='20
   -c "insert into public._prisma_migrations(id,checksum,migration_name) values ('stuck','x','20261007190000_customer_intelligence_foundation')" \
   -c "insert into public._prisma_migrations(id,checksum,migration_name,finished_at,applied_steps_count) values ('wf','2e2a92dc5b3fbefd480918ffe6e1c601143789e6b034e0978b83252f7523863d','20261201010000_workspace_files',now(),1)"
 expect "$(verdict prod575 "$PRE")" "NOT READY: 4 blocker(s)" "pre-flight (main gate), production as described in takatak-v1 PR #575"
+# Production keeps two earlier rolled-back attempts of 20261007190000 besides the unfinished one (#575, 05:06 UTC).
+$P -d prod575 -c "insert into public._prisma_migrations(id,checksum,migration_name,started_at,rolled_back_at) values ('rb1','x','20261007190000_customer_intelligence_foundation','2026-10-07 19:00+00','2026-10-08 00:00+00'),('rb2','x','20261007190000_customer_intelligence_foundation','2026-11-20 00:00+00','2026-11-20 01:00+00')"
+expect "$(verdict prod575 "$PRE")" "NOT READY: 4 blocker(s)" "pre-flight (main gate), same with two rolled-back attempts"
+L3=$($P -d prod575 -At -F '|' -f "$PRE" | grep -c '^ledger|20261007190000_customer_intelligence_foundation|started' || true)
+U1=$($P -d prod575 -At -F '|' -f "$PRE" | grep -c '^ledger|20261007190000_customer_intelligence_foundation|BLOCKER: unfinished' || true)
+[ "$L3" = 3 ] && [ "$U1" = 1 ] && echo "PASS pre-flight, 3 ledger rows listed, 1 unfinished blocker" || { echo "FAIL ledger rows ($L3/$U1)"; fails=$((fails+1)); }
 
 # 3b. Pre-flight variant for after takatak-v1 PR #575 (restored-files gate)
 if [ -f "$V575" ]; then

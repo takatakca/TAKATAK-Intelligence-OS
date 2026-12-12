@@ -1,5 +1,52 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-12 05:55–05:59 UTC (00:55 HNE) — Veille horaire : stable ; #575 a sa CI verte (Taktak)
+
+Passe lancée par la tâche planifiée de 05:55 UTC. Aucune action sur la production.
+
+**Vérifié en direct**
+
+- **takatak-v1 `main`** : `d8df45db`, inchangé.
+- **GUARDIAN public smoke** : run 48938827760, job « production » 150518584658 (05:56:13 UTC). Résultat : 11/11 `ok: true`, aucun bloquant. Le site sert bien `d8df45db`.
+- **Disponibilité** : `/api/health/ready` a répondu 200 deux fois, vers 05:55 et 05:57 UTC. `process`, `database` et `supabase` : `ok`.
+- **Ancien site** : `main` reste à `582116e`. Je n'ai pas vérifié de redirection cette fois. Les crédits quotidiens Firecrawl sont presque épuisés jusqu'à leur renouvellement vers 15:05 UTC, alors je les garde pour la lecture de disponibilité. Une autre lecture web aurait demandé une approbation, et personne n'était là pour la donner.
+- **PR #553** (`90d8d1f1`), **#554** (brouillon, `0151e677`) et **#572** (`a9174633`) : inchangées, sans conflit, CI verte.
+- **PR ouvertes** : 25, toujours la même liste.
+
+**Du nouveau sur la PR brouillon #575** (tête `b07968b0`, inchangée)
+
+- Sa CI sur la tête exacte est verte : run 48933403340, terminé à 05:04 UTC.
+- Son auteur a refait son pré-contrôle en lecture seule (commentaire de 05:06 UTC) :
+  - les 14 empreintes correspondent chacune à une seule ligne terminée ;
+  - les quatre blocages de `main` tombent à deux sur la branche, tous deux pour `20261007190000`. Ce sont les nombres qu'annoncent nos deux fichiers de pré-contrôle.
+- Le registre de production contient trois lignes pour `20261007190000` : deux anciennes tentatives annulées, et une troisième du 21 novembre à 06:58:16 UTC, ni terminée ni annulée. Seule cette dernière bloque.
+
+**Corrigé ici**
+
+Les deux pré-contrôles n'affichaient qu'une seule ligne de `20261007190000`, prise au hasard. Ce pouvait être une tentative annulée, et donc induire en erreur. Ils listent maintenant les trois lignes, avec leur heure de début, de la plus ancienne à la plus récente. Deux cas de test ont été ajoutés : 23 vérifications locales, toutes réussies. J'ai mis à jour la checklist P1a et le README des outils.
+
+**Pas fait, volontairement**
+
+- Aucune fusion, approbation, déploiement, migration ni relance.
+- Aucune requête sur la production.
+- Rien touché sur #453, #456, #460 ni #461.
+- Aucun courriel. Le courriel « TERMINÉ — TAKATAK Intelligence OS » n'est pas envoyé.
+
+**Reste à Matt, inchangé**
+
+1. Fusionner #553.
+2. Fusionner #575 : CI verte, mais encore en brouillon.
+3. Prouver une restauration séparée, puis régler la ligne `20261007190000` (`--applied`) après une sauvegarde vérifiée.
+4. Lancer le pré-contrôle après #575 : il doit afficher `READY`.
+5. Lancer l'audit, puis l'application, puis le contrôle après application.
+6. Fusionner #554.
+
+Restent aussi #572 et la décision P2.
+
+**Prochaine passe** : 06:55 UTC.
+
+— Taktak
+
 ## 2026-12-12 04:55–05:03 UTC (23:55 HNE le 11) — Veille horaire + contre-vérification de la PR #575 (Taktak)
 
 Passe lancée par la tâche planifiée de 04:55 UTC. Aucune action sur la production.
