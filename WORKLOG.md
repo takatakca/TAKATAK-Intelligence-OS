@@ -1,5 +1,30 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-12 00:07 UTC — APRÈS (Taktak) — revérification LIVE, PR, contrôle P1a en lecture seule (second blocage trouvé)
+
+- **LIVE** :
+  - GUARDIAN 48902323069 (23:59 UTC) : **11/11**, servi `d8df45db` = main.
+  - `/api/health/ready` : 200 deux fois à 23:53 UTC.
+- **PR, revérifiées à 00:06 UTC** : #553 `90d8d1f1`, #554 `0151e677` et #572 `a9174633` sont toutes ouvertes, non fusionnées, `mergeable=clean`, CI exact vert. main = `d8df45db`.
+- **Second blocage P1a, nouveau** :
+  - Dans `scripts/reconcile-production-migrations.mjs` (main `d8df45db`), le garde des lignes 211–216 (« production-only migration file reappeared locally ») suit immédiatement celui de la ligne 195, qui a arrêté le run 47788481520.
+  - Les **13** noms de `KNOWN_PRODUCTION_ONLY_MIGRATIONS` (lignes 53–67) existent tous comme dossiers dans `prisma/migrations`, depuis le commit `5d3d33a1` du 2026-10-07.
+  - Le prochain audit ou application s'arrêtera donc là, même après le règlement de la ligne `20261007190000`.
+  - Aucun run n'a jamais atteint ce garde, et aucune note ne le mentionnait.
+  - **Correctif** : une PR relue du script de garde, seulement si les 13 sommes de contrôle concordent.
+- **Contrôles en lecture seule prêts, non exécutés en production** :
+  - `docs/sql/p1a_preflight_readonly.sql` reprend les gardes du script de réconciliation, compare les 13 sommes de contrôle (SHA-256 des fichiers du dépôt calculés à `d8df45db`), vérifie les dépendances de P1a (`clients`, `analytics_sites`), cherche les collisions de noms et liste le train approuvé en attente. Aujourd'hui, attendu : `NOT READY: 3 blocker(s)`.
+  - `docs/sql/p1a_postapply_verify_readonly.sql` vérifie, après l'application, le runbook §4 étape 6 : 6 tables, RLS, aucun accès anon/authenticated/PUBLIC, aucune politique, 65 colonnes, 23 index, 35 clés et contraintes, 3 enums, 3 déclencheurs, 2 fonctions, ligne du registre.
+  - Testé localement : `tools/p1a_audit/run_p1a_local_test.sh` → **13 vérifications réussies** (`ALL P1a LOCAL CHECKS PASSED`), et les deux requêtes passent le lint (une seule instruction, aucun mot d'écriture).
+- **Documentation** : `docs/P1A_UNBLOCK_CHECKLIST.md` (étapes 0 et 4, second blocage), `tools/p1a_audit/README.md`, runbook §0.
+- **Rien fait de ce qui revient à Matt** : aucune fusion, migration, déploiement, secret, paiement, signature ni envoi externe ; aucun courriel.
+- **Reste**, pour Matt ou une session autorisée :
+  1. lancer le pré-contrôle dans l'éditeur SQL Supabase ;
+  2. si les 13 sommes concordent, ouvrir la PR qui retire ces noms de `KNOWN_PRODUCTION_ONLY_MIGRATIONS` ;
+  3. régler la ligne `20261007190000` après une sauvegarde vérifiée ;
+  4. lancer l'audit, puis l'application, puis la vérification post-application ;
+  5. fusionner #553, #572 et #554 selon les notes.
+
 ## 2026-12-11 23:54 UTC — veille (Taktak) — stable
 
 - **GUARDIAN** 48901203780 (23:50 UTC) : **11/11**, servi `d8df45db` = main.

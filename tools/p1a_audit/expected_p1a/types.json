@@ -1,0 +1,1 @@
+[{"n" : "GrowthExperimentApprovalDecision", "labels" : "approved,revoked"}, {"n" : "GrowthExperimentEventType", "labels" : "exposure,conversion"}, {"n" : "GrowthExperimentStatus", "labels" : "draft,approved,running,paused,completed"}]

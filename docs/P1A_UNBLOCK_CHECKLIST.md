@@ -12,6 +12,70 @@ Prepared **2026-12-11 22:42 UTC by Taktak**. This checklist turns runbook §4c, 
   - The safety rules still apply: take a verified backup first, settle only this one row, never run `--applied` in bulk, and never force `migrate deploy`.
   - This session was ordered on 2026-12-11 at 17:34 EST not to touch production. So it prepared and tested the check, and stopped there.
 
+## Update 2026-12-12 00:06 UTC (Taktak) — a second, hidden blocker, and a full pre-flight
+
+**A second blocker sits right behind the stuck row.** Settling `20261007190000` is not enough on its own. In `scripts/reconcile-production-migrations.mjs` at `main` `d8df45db`:
+- The guard that stopped run 47788481520 (line 195, "incomplete Prisma migrations") runs first.
+- The guard right after it (lines 211–216) fails if any name in `KNOWN_PRODUCTION_ONLY_MIGRATIONS` (lines 53–67) also exists as a folder in `prisma/migrations`. Its message is "A production-only migration file reappeared locally. Verify its original checksum before removing the exception".
+- **All 13 of those names exist as folders on `main`.** All 13 were added on 2026-10-07 by commit `5d3d33a1` ("connected socials").
+- This guard runs before the `audit` exit. So the very next audit or apply will stop there, and P1a cannot be applied until it is fixed.
+- No run has ever reached this guard, so it is not in any earlier note.
+
+**The fix is a small change to the gate script, made in a reviewed PR.** It is not done here, because it is a code change to a safety-critical script.
+1. Run the pre-flight below. Its `checksum` rows compare each of the 13 production ledger checksums with the SHA-256 of the repository file.
+2. If **all 13 say `MATCH`**, the restored files are the originals. Remove those 13 names from `KNOWN_PRODUCTION_ONLY_MIGRATIONS` in a reviewed PR, with exact-head CI green.
+3. If any says `MISMATCH` or `NO APPLIED ROW`, stop and investigate before changing anything.
+
+**One apply runs the whole pending approved train, not P1a alone.** The script applies every migration in `APPROVED_DEPLOY_MIGRATIONS` that is still pending: 34 are listed at `d8df45db`. The pre-flight lists exactly which ones are pending in production (`approved pending` rows). For example, if `20261009020000_growth_analytics_and_conversations` is pending, it creates `analytics_sites` in the same run, before P1a needs it.
+
+### Step 0 — pre-flight (read-only, before anything else)
+
+Paste [`docs/sql/p1a_preflight_readonly.sql`](sql/p1a_preflight_readonly.sql) into the Supabase SQL editor of `pcjfahhlozsseqqevimi`. It is one `SELECT`, and it changes nothing. It shows every guard the reconcile script checks, in the order the script runs them:
+
+| Check | What it looks at |
+| --- | --- |
+| Stuck rows | Unfinished ledger rows |
+| Restored folders | The 13 folders, with their checksum rows |
+| Production-only entries | Production-only entries missing from the ledger |
+| Unknown applied rows | Applied rows that are not in the repository |
+| Supabase history | Hotfix and reconcile names in the Supabase history (by name only; the script also compares the SQL text) |
+| Rentauto hardening | The two Rentauto hardening functions |
+| Unapproved pending | Pending migrations that are not approved |
+| P1a dependencies | `clients`, and `analytics_sites` with a unique `id` |
+| Name collisions | Any P1a table, type, function or index that already exists |
+
+The first row is the verdict, `READY` or `NOT READY: n blocker(s)`. With the stuck row and the 13 folders, expect `NOT READY: 3 blocker(s)` today:
+- the unfinished row;
+- `20261007190000` counted as pending and not approved;
+- the restored folders.
+
+### Step 4 — after the apply: verification (read-only)
+
+Paste [`docs/sql/p1a_postapply_verify_readonly.sql`](sql/p1a_postapply_verify_readonly.sql). It checks runbook §4, step 6 against a database built from the P1a migration file:
+- the 6 tables exist, with row-level security on;
+- **no** `anon`, `authenticated` or `PUBLIC` access remains (Supabase grants new tables to them by default, and the migration revokes it);
+- no policy exists on these tables;
+- all 65 columns, 23 indexes (including `analytics_sites_id_clientId_key`) and 35 keys and checks match;
+- the 3 enums, 3 triggers and 2 guard functions exist, and `PUBLIC` cannot execute the functions;
+- the ledger row exists.
+
+The first row says `VERIFIED` or `PROBLEMS: n`.
+
+**How both were verified (local, 2026-12-12):** `tools/p1a_audit/run_p1a_local_test.sh <P1a migration.sql>` builds a local database that stands in for Supabase (roles, default grants, Prisma ledger, Supabase history, Rentauto functions). All 13 checks passed (`ALL P1a LOCAL CHECKS PASSED`):
+
+| Query | Case | Verdict |
+| --- | --- | --- |
+| Pre-flight | Settled ledger | `NOT READY: 1 blocker(s)` (the restored folders), with 13 `MATCH` checksum rows |
+| Pre-flight | Stuck row | 3 blockers |
+| Pre-flight | Existing P1a table | 2 blockers |
+| Pre-flight | `analytics_sites` missing though its migration is recorded | 3 blockers |
+| Pre-flight | `analytics_sites` created by an approved pending migration in the same run | 2 warnings, no extra blocker |
+| Pre-flight | Unapproved pending migration | 2 blockers |
+| Post-apply | Migration applied | `VERIFIED` |
+| Post-apply | Grant to `authenticated`, row-level security off, dropped index, added policy (four separate cases) | `PROBLEMS: 1 difference(s)` each |
+
+Both files passed the one-statement, no-write-keyword lint.
+
 ## Step 1 — read-only comparison (one minute, changes nothing)
 
 1. Open the Supabase **SQL editor** of the production project `pcjfahhlozsseqqevimi`.
