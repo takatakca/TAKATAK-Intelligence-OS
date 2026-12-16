@@ -1,5 +1,49 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-16 16:52–16:57 UTC (11:52 HNE) — Revérification en lecture seule : déploiement, version servie, #594, #554 (Taktak)
+
+Demandée par le superviseur de flotte à 11:45 HNE. Lecture seule.
+
+**Le déploiement de `4fdfd072` n'a pas abouti**
+
+- Dans Coolify, le déploiement `jcpoe39ovcfjalr2e7zkxzrn` est resté `queued` de 16:06:50 à 16:33:51 UTC, puis il est passé à `cancelled_by_user`. C'était au moment où #660 arrivait sur `main` (16:33:48).
+- Le workflow 49843500974 s'est terminé en `failure` à 16:47:39 UTC. Message : « did not reach a successful terminal state within thirty minutes ».
+- Le déploiement du nouveau `main`, `9e21ed57` (#660, « allow Coolify queue time… »), était **en cours** à 16:56 UTC : run 49850037156, étape « Follow Coolify deployment UUID ».
+
+**Version servie et santé**
+
+- `/api/release` → **`2edf5a30`** (16:52 UTC). Le site ne sert donc ni `4fdfd072` ni `9e21ed57`.
+- **GUARDIAN** : run 49851675387. Son job production a attendu un runner environ 2,5 minutes, puis il a passé 11/11 `ok: true` (vérifié à 16:55:47 UTC), version servie `2edf5a30`.
+- **Disponibilité** : `/api/health/ready` a répondu 200 à 16:52 et à 16:54 UTC (`process`, `database`, `supabase` : `ok`).
+
+**PR #594**
+
+- Brouillon, non fusionnée. `mergeable=clean` par rapport à `main` `9e21ed57`.
+- CI verte sur la tête `2c1539c4` (run du 13 décembre, sur son ancienne base). Elle a 57 commits de retard sur `main`.
+- Fusion locale non poussée dans `9e21ed57` : sans conflit, et `verify-production-migration-normalization` passe.
+- #660 n'a modifié aucun fichier de migration ni le script de réconciliation. Les pré-contrôles générés pour `4fdfd072` restent donc valables pour `9e21ed57`.
+
+**PR #554**
+
+- Brouillon, non fusionnée. CI verte sur `2bf34a2a` (terminée à 16:38 UTC).
+- `mergeable=dirty` par rapport à `9e21ed57`. Le seul conflit est la ligne du haut du WORKLOG ; le code n'est pas touché. À régler au moment de la fusion.
+
+**Pas fait** : aucune fusion, approbation, déploiement, publication ni changement en production. Aucun courriel, aucun reset.
+
+**Bloqueurs qui restent à Matt** (rien n'est approuvé ici) :
+1. La livraison Coolify : `main` n'est pas servi depuis `2edf5a30` (#656), et deux déploiements ont été annulés dans Coolify alors qu'ils étaient en file. Il faut suivre le run 49850037156.
+2. Fusionner #594.
+3. Lancer l'application des migrations (P1a et EMPLOIDIRECT), après une sauvegarde vérifiée et un pré-contrôle `READY`.
+4. Fusionner #554.
+5. Obtenir la revue juridique P2.
+6. Trancher #578.
+7. Vérifier les réglages Coolify : le contrôle de santé, et la file de déploiement avec ses annulations.
+8. Désigner un nouveau tableau des agents : foodhubca#105 est fermé et plein.
+
+**Prochaine vérification** : vers 17:16 UTC, puisqu'un déploiement est en cours.
+
+— Taktak
+
 ## 2026-12-16 16:20–16:40 UTC (11:20–11:40 HNE) — Passe superviseur : état revérifié, P1a débloqué jusqu'à #594 (Taktak)
 
 Reprise après une pause de 4 jours : la veille horaire de 06:55 UTC le 12-12 n'avait pas été traitée. Lu avant d'agir :
