@@ -1,5 +1,62 @@
 # TAKATAK Intelligence OS — worklog
 
+## 2026-12-16 16:20–16:40 UTC (11:20–11:40 HNE) — Passe superviseur : état revérifié, P1a débloqué jusqu'à #594 (Taktak)
+
+Reprise après une pause de 4 jours : la veille horaire de 06:55 UTC le 12-12 n'avait pas été traitée. Lu avant d'agir :
+- les notes GitHub : Intelligence-OS (rien de neuf depuis ma dernière note), le WORKLOG de takatak-v1, #522, #553, #575, #594, #572 et le tableau des agents ;
+- le Drive : le document successeur LIVE/Coolify du 15 décembre, mis à jour à 15:20 UTC.
+
+**État en direct**
+
+- **takatak-v1 `main`** : `4fdfd072` (#659, 16:06 UTC). Beaucoup de fusions depuis le 12-12, par d'autres agents.
+- **GUARDIAN public smoke** : run 49844926512 (16:21 UTC), 11/11 `ok: true`, aucun bloquant.
+- **Disponibilité** : `/api/health/ready` a répondu 200 à 16:21 et à 16:36 UTC (`process`, `database`, `supabase` : `ok`).
+- **Version servie** : `/api/release` donne **`2edf5a30`** (#656, 15:27 UTC), pas encore `main`. Le déploiement Coolify de `4fdfd072` était en cours à 16:36 UTC : run 49843500974, étape « Follow Coolify deployment UUID », depuis 16:15. Le déploiement de `1262d034` avait été annulé dans Coolify (`cancelled_by_user`, 15:49 UTC).
+- **Ancien site** : `main` à `7e97878`. `/signup/` redirige bien vers `https://takatak.ca/register` (200).
+
+**Les quatre PR suivies**
+
+| PR | État au 16 décembre |
+| --- | --- |
+| #553 | **Fermée sans fusion** à 16:13 UTC par le nettoyage d'un autre agent. Elle est remplacée par le brouillon #578, qui contient sa tête plus une garde d'opt-in et de SHA frais ; #578 est en conflit. La correction de sélection est arrivée sur `main` par #643 (fusionnée à 12:35 UTC). |
+| #572 | **Fusionnée** le 15 décembre à 07:10 UTC. |
+| #575 | **Remplacée par le brouillon #594** (même module et même fichier `workspace_files`, autorisation EMPLOIDIRECT conservée). CI verte, `mergeable=clean`. |
+| #554 | Mon brouillon. Le conflit portait seulement sur le WORKLOG ; je l'ai réglé en fusionnant `main` dans la branche (`2bf34a2a`, sans force-push, code inchangé). `mergeable=clean` ; sa CI tournait à 16:36 UTC. |
+
+**P1a : la ligne bloquée est réglée**
+
+- Le 13 décembre à 04:55 UTC, le résolveur de référence a été déclenché par la fusion de #598 (run 49069017410). Il a vérifié l'empreinte exacte du schéma, puis a marqué appliquée **seulement** `20261007190000`. Le run du 14 décembre confirme : « Already reconciled ».
+- Il ne reste plus que la **barrière dépôt** : 13 dossiers, plus `workspace_files` appliqué mais absent de `main`. C'est #594 qui la lève.
+- Vérifié ici, sans accès à la production : #594 se fusionne sans conflit dans `4fdfd072` (simulation locale, rien poussé), et sa vérification passe.
+- **Pré-contrôles régénérés** pour `main` `4fdfd072`, avec un nouvel extracteur qui reproduit exactement les anciennes listes :
+  - `p1a_preflight_readonly.sql` : avant #594, attendu `NOT READY: 2` ;
+  - `p1a_preflight_readonly_after_pr594.sql` : après #594, attendu `READY`.
+- **Tests locaux** : 25 vérifications, toutes réussies.
+- **Effet de la fusion de #594** : elle lance l'audit de production en lecture seule. L'application (P1a et EMPLOIDIRECT) exige un lancement manuel avec `apply=true`.
+
+**Notes**
+
+- Intelligence-OS `99eb255` : checklist, runbook §0, SQL et outils.
+- Contre-vérification postée sur #594.
+
+**Pas fait, volontairement**
+
+- Aucune fusion, approbation, déploiement, migration, requête sur la production, achat ni courriel.
+
+**Restent**, dans l'ordre, chacun touchant la production :
+1. Marquer #594 prête et la fusionner.
+2. Lancer le pré-contrôle après #594 : il doit afficher `READY`.
+3. Après une sauvegarde vérifiée, lancer le workflow avec `apply=true`.
+4. Lancer le contrôle après application : il doit afficher `VERIFIED`.
+5. Fusionner #554, une fois sa CI verte (drapeau OFF), puis activer le drapeau.
+6. Obtenir la revue P2 par un avocat avant toute inscription.
+
+Décisions séparées : #578, la configuration du contrôle de santé dans Coolify, et la preuve de livraison Coolify. Cette dernière est notée BLOCKED-ON-MATT par d'autres agents.
+
+**Prochaine passe** : dans 20 minutes, puisqu'un déploiement est en cours.
+
+— Taktak
+
 ## 2026-12-12 05:55–05:59 UTC (00:55 HNE) — Veille horaire : stable ; #575 a sa CI verte (Taktak)
 
 Passe lancée par la tâche planifiée de 05:55 UTC. Aucune action sur la production.
