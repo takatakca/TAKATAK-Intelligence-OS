@@ -10,10 +10,11 @@
 #    one more blocker each when the 20261007190000 row is unfinished, when a
 #    P1a object already exists, when analytics_sites is missing, or when an unapproved migration is pending.
 #    With the production state described in takatak-v1 PR #575 (20261007190000 unfinished, workspace_files
-#    applied but absent from main): 4 blockers.
-# 3b. Variant for after PR #575 (expected_p1a/lists_after_pr575.json, restored-files gate): READY on a settled
-#    ledger with 14 checksum MATCH rows; one blocker each for a checksum mismatch, a duplicate finished row,
-#    an applied migration absent from the repository; two when a restored row is missing or 20261007190000 is unfinished.
+#    applied but absent from main): 4 blockers; once the row is settled (2026-12-13 resolver run): 2.
+# 3b. Variant for after PR #594 (expected_p1a/lists_after_pr594.json, restored-files gate): READY on a settled
+#    ledger with 14 checksum MATCH rows, and on the production state of 2026-12-16; one blocker each for a checksum
+#    mismatch, a duplicate finished row, an applied migration absent from the repository; two when a restored row is
+#    missing or 20261007190000 is unfinished.
 # 4. Post-apply: VERIFIED after the migration; PROBLEMS after a grant to authenticated, row level security
 #    turned off, a dropped index, or an added policy.
 set -euo pipefail
@@ -58,11 +59,11 @@ $Q "select json_agg(json_build_object('n',t.typname,'labels',(select string_agg(
 $Q "select json_agg(json_build_object('sig', 'public.' || quote_ident(p.proname) || '()') order by p.proname) from pg_proc p where p.pronamespace='public'::regnamespace and p.proname like 'growth_experiment_%_guard'" > "$HERE/expected_p1a/funcs.json"
 $Q "select json_agg(json_build_object('t',c.relname,'g',t.tgname,'def',pg_get_triggerdef(t.oid)) order by t.tgname) from pg_trigger t join pg_class c on c.oid=t.tgrelid where not t.tgisinternal and c.relname in $T" > "$HERE/expected_p1a/trigs.json"
 python3 "$HERE/gen_p1a_checks.py" >/dev/null
-V575="$HERE/expected_p1a/lists_after_pr575.json"; VAR="$DOCS/p1a_preflight_readonly_after_pr575.sql"
-[ -f "$V575" ] && python3 "$HERE/gen_p1a_checks.py" lists_after_pr575 p1a_preflight_readonly_after_pr575.sql >/dev/null
+V594="$HERE/expected_p1a/lists_after_pr594.json"; VAR="$DOCS/p1a_preflight_readonly_after_pr594.sql"
+[ -f "$V594" ] && python3 "$HERE/gen_p1a_checks.py" lists_after_pr594 p1a_preflight_readonly_after_pr594.sql >/dev/null
 
 # 2. Lint: exactly one statement, no write keyword outside comments and string literals
-for f in "$DOCS/p1a_preflight_readonly.sql" "$DOCS/p1a_postapply_verify_readonly.sql" $([ -f "$V575" ] && echo "$VAR"); do
+for f in "$DOCS/p1a_preflight_readonly.sql" "$DOCS/p1a_postapply_verify_readonly.sql" $([ -f "$V594" ] && echo "$VAR"); do
 python3 - "$f" <<'PY'
 import re, sys
 s = open(sys.argv[1]).read()
@@ -115,10 +116,13 @@ expect "$(verdict prod575 "$PRE")" "NOT READY: 4 blocker(s)" "pre-flight (main g
 L3=$($P -d prod575 -At -F '|' -f "$PRE" | grep -c '^ledger|20261007190000_customer_intelligence_foundation|started' || true)
 U1=$($P -d prod575 -At -F '|' -f "$PRE" | grep -c '^ledger|20261007190000_customer_intelligence_foundation|BLOCKER: unfinished' || true)
 [ "$L3" = 3 ] && [ "$U1" = 1 ] && echo "PASS pre-flight, 3 ledger rows listed, 1 unfinished blocker" || { echo "FAIL ledger rows ($L3/$U1)"; fails=$((fails+1)); }
+# 2026-12-13 04:55 UTC: the baseline resolver marked 20261007190000 applied (takatak-v1 run 49069017410).
+$P -d prod575 -c "update public._prisma_migrations set finished_at=now(), applied_steps_count=1 where id='stuck'"
+expect "$(verdict prod575 "$PRE")" "NOT READY: 2 blocker(s)" "pre-flight (main gate), production of 2026-12-16 (row settled, workspace_files applied)"
 
-# 3b. Pre-flight variant for after takatak-v1 PR #575 (restored-files gate)
-if [ -f "$V575" ]; then
-python3 - "$V575" > "$WORK/ready_ledger_575.sql" <<'PY'
+# 3b. Pre-flight variant for after takatak-v1 PR #594 (restored-files gate, successor of #575)
+if [ -f "$V594" ]; then
+python3 - "$V594" > "$WORK/ready_ledger_575.sql" <<'PY'
 import json, sys, re
 L = json.load(open(sys.argv[1]))
 sha = L["restored_repo_sha256"]
@@ -130,25 +134,28 @@ for n in L["reconcile"] + ["00000000000000_rentauto_vehicle_authority_service_ro
 PY
 newdb575() { $P -c "create database $1"; $P -d "$1" -f "$HERE/scaffold_p1a.sql"; $P -d "$1" -f "$WORK/ready_ledger_575.sql"; }
 newdb575 v_ready
-expect "$(verdict v_ready "$VAR")" "READY" "after-#575 pre-flight, settled ledger"
+expect "$(verdict v_ready "$VAR")" "READY" "after-#594 pre-flight, settled ledger"
 C=$($P -d v_ready -At -F '|' -f "$VAR" | grep -c '^checksum|.*|MATCH' || true)
-[ "$C" = 14 ] && echo "PASS after-#575 pre-flight, 14 checksum MATCH rows" || { echo "FAIL after-#575 checksum rows ($C)"; fails=$((fails+1)); }
+[ "$C" = 14 ] && echo "PASS after-#594 pre-flight, 14 checksum MATCH rows" || { echo "FAIL after-#575 checksum rows ($C)"; fails=$((fails+1)); }
 newdb575 v_stuck
 $P -d v_stuck -c "delete from public._prisma_migrations where migration_name='20261007190000_customer_intelligence_foundation'" \
   -c "insert into public._prisma_migrations(id,checksum,migration_name) values ('stuck','x','20261007190000_customer_intelligence_foundation')"
-expect "$(verdict v_stuck "$VAR")" "NOT READY: 2 blocker(s)" "after-#575 pre-flight, production as described in PR #575 (20261007190000 unfinished)"
+expect "$(verdict v_stuck "$VAR")" "NOT READY: 2 blocker(s)" "after-#594 pre-flight, 20261007190000 unfinished (state of 2026-12-12)"
+newdb575 v_prod
+$P -d v_prod -c "insert into public._prisma_migrations(id,checksum,migration_name,started_at,rolled_back_at) values ('rb1','x','20261007190000_customer_intelligence_foundation','2026-10-07 19:00+00','2026-10-08 00:00+00'),('rb2','x','20261007190000_customer_intelligence_foundation','2026-11-20 00:00+00','2026-11-20 01:00+00')"
+expect "$(verdict v_prod "$VAR")" "READY" "after-#594 pre-flight, production of 2026-12-16 (row settled, two rolled-back attempts)"
 newdb575 v_mismatch
 $P -d v_mismatch -c "update public._prisma_migrations set checksum=repeat('0',64) where migration_name='20261201010000_workspace_files'"
-expect "$(verdict v_mismatch "$VAR")" "NOT READY: 1 blocker(s)" "after-#575 pre-flight, restored checksum differs"
+expect "$(verdict v_mismatch "$VAR")" "NOT READY: 1 blocker(s)" "after-#594 pre-flight, restored checksum differs"
 newdb575 v_dup
 $P -d v_dup -c "insert into public._prisma_migrations(id,checksum,migration_name,finished_at,applied_steps_count) select 'dup',checksum,migration_name,now(),1 from public._prisma_migrations where migration_name='20260924010000_bluesky_oauth_encrypted_store'"
-expect "$(verdict v_dup "$VAR")" "NOT READY: 1 blocker(s)" "after-#575 pre-flight, two finished rows for one restored file"
+expect "$(verdict v_dup "$VAR")" "NOT READY: 1 blocker(s)" "after-#594 pre-flight, two finished rows for one restored file"
 newdb575 v_missing
 $P -d v_missing -c "delete from public._prisma_migrations where migration_name='20260924010000_bluesky_oauth_encrypted_store'"
-expect "$(verdict v_missing "$VAR")" "NOT READY: 2 blocker(s)" "after-#575 pre-flight, restored row missing (also pending, unapproved)"
+expect "$(verdict v_missing "$VAR")" "NOT READY: 2 blocker(s)" "after-#594 pre-flight, restored row missing (also pending, unapproved)"
 newdb575 v_unknown
 $P -d v_unknown -c "insert into public._prisma_migrations(id,checksum,migration_name,finished_at,applied_steps_count) values ('u','x','20261211000000_not_in_repository',now(),1)"
-expect "$(verdict v_unknown "$VAR")" "NOT READY: 1 blocker(s)" "after-#575 pre-flight, applied migration absent from the repository"
+expect "$(verdict v_unknown "$VAR")" "NOT READY: 1 blocker(s)" "after-#594 pre-flight, applied migration absent from the repository"
 fi
 
 # 4. Post-apply

@@ -1,10 +1,10 @@
 -- TAKATAK V1 — P1a POST-APPLY VERIFICATION (READ-ONLY): runbook section 4, step 6.
 -- Run it after the reconcile apply. Expected values come from a database built from the P1a migration file.
--- Source lists: takatak-v1 main d8df45db7059afe4b257b29bb9b797d7f353ed0c (scripts/reconcile-production-migrations.mjs, prisma/migrations).
+-- Source lists: takatak-v1 main 4fdfd0723b57751f3cc34d5e787a557bf2860827 (scripts/reconcile-production-migrations.mjs, prisma/migrations).
 -- One SELECT statement. It reads the system catalog, public._prisma_migrations and
 -- supabase_migrations.schema_migrations only. It writes nothing, reads no customer row, needs no secret.
 -- Where: Supabase SQL editor of the production project (ref pcjfahhlozsseqqevimi).
--- Prepared 2026-12-12 by Taktak (TAKATAK-Intelligence-OS docs/P1A_UNBLOCK_CHECKLIST.md). First row = verdict.
+-- Prepared 2026-12-12, regenerated 2026-12-16 by Taktak (TAKATAK-Intelligence-OS docs/P1A_UNBLOCK_CHECKLIST.md). First row = verdict.
 with
 p1a_tables(table_name) as (values
     ('growth_experiment_approvals'),

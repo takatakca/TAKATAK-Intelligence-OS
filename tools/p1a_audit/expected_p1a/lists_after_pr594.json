@@ -1,7 +1,4 @@
 {
- "gate": "restored",
- "source_sha": "b07968b04de2cb3f6c912cc4a64b5ba23c10541c",
- "source_ref": "takatak-v1 PR #575 (fix/verify-restored-migration-checksums-20261211), based on main d8df45db",
  "target": "20261001155500_1lv_master_bridge",
  "target_history_names": [
   "1lv_master_bridge",
@@ -74,41 +71,9 @@
   "20261009100000_ai_provider_key_store",
   "20261010051000_integration_request_nonces",
   "20261010100000_revers_product_access",
-  "20261206190000_growth_experiments_p1"
+  "20261206190000_growth_experiments_p1",
+  "20261212141500_emploidirect_manage_employment"
  ],
- "prod_only": [],
- "restored": [
-  "20260924010000_bluesky_oauth_encrypted_store",
-  "20260924030000_google_business_independent_provider",
-  "20261001010000_web_site_provider",
-  "20261001020000_web_site_uniqueness",
-  "20261001030000_blog_provider",
-  "20261001040000_blog_uniqueness",
-  "20261001050000_twitch_account_uniqueness",
-  "20261001060000_meta_ads_provider",
-  "20261001070000_meta_ads_uniqueness",
-  "20261001080000_google_ads_provider",
-  "20261001090000_google_ads_uniqueness",
-  "20261001100000_looker_studio_provider",
-  "20261001110000_looker_studio_uniqueness",
-  "20261201010000_workspace_files"
- ],
- "restored_repo_sha256": {
-  "20260924010000_bluesky_oauth_encrypted_store": "a4984ca5021d13172199b2b72211b56acb27e647ce669b0ded67a0564d0aa3e9",
-  "20260924030000_google_business_independent_provider": "40b5b4e57a9e8e8d60070dad86cbd76bcd403908c7e2adef565681e8839d5a66",
-  "20261001010000_web_site_provider": "005786315d1260e1d12cc743fb9db4a7077977d33d101eafd66519057f031abd",
-  "20261001020000_web_site_uniqueness": "c2bc0d0ba89549ace1744ee8d59a7d2c860088090e8a9df71199be2538849d46",
-  "20261001030000_blog_provider": "e0311223a1ab64a31929576fde72bbfb2e5c3a92c6cbc943899989c022e405fe",
-  "20261001040000_blog_uniqueness": "f87b9701e22ea05943a33b2ca8893903a483b912a96d23916738c77df7dd9181",
-  "20261001050000_twitch_account_uniqueness": "f7601e2dad506e53f44b8ab5eae6111c8d2d48213bcf133e66a65709abe42de4",
-  "20261001060000_meta_ads_provider": "b4c4ab2127f8e200b323b12a86d9089350c777e0acf033ebac7e56d135dda5f3",
-  "20261001070000_meta_ads_uniqueness": "b9cdd5bb6f2038c077d4d28b81d1bda6e3a800d580fdc1c64195bbf693fdaadf",
-  "20261001080000_google_ads_provider": "72171375c219ee95ea4953678220ff1333eed90fbc7edc39e79d2b33121a90b2",
-  "20261001090000_google_ads_uniqueness": "76ae1ba562c4d747857235acdf28457245ac44a043a7c9b0b2e1e7e80012f954",
-  "20261001100000_looker_studio_provider": "38ec8a6de4856df243014605ff81f7217a2af22e6934139e5e3198cec3777298",
-  "20261001110000_looker_studio_uniqueness": "8ae6c8b8b5624ea122f20e85c9bf3f597f52d84fceea62ae64bdadefdb058964",
-  "20261201010000_workspace_files": "2e2a92dc5b3fbefd480918ffe6e1c601143789e6b034e0978b83252f7523863d"
- },
  "repo": [
   "20260710075404_phase4_core_schema",
   "20260710164714_phase5_social_foundation",
@@ -258,6 +223,43 @@
   "20261127070000_social_smartlinks",
   "20261127080000_member_brand_access",
   "20261201010000_workspace_files",
-  "20261206190000_growth_experiments_p1"
- ]
+  "20261206190000_growth_experiments_p1",
+  "20261212141500_emploidirect_manage_employment"
+ ],
+ "source_sha": "f2202476e7f5f014f3c867d6ed54549a688947f0",
+ "source_ref": "takatak-v1 main 4fdfd072 with PR #594 head 2c1539c4 merged locally (simulation, not pushed)",
+ "gate": "restored",
+ "prod_only": [],
+ "restored": [
+  "20260924010000_bluesky_oauth_encrypted_store",
+  "20260924030000_google_business_independent_provider",
+  "20261001010000_web_site_provider",
+  "20261001020000_web_site_uniqueness",
+  "20261001030000_blog_provider",
+  "20261001040000_blog_uniqueness",
+  "20261001050000_twitch_account_uniqueness",
+  "20261001060000_meta_ads_provider",
+  "20261001070000_meta_ads_uniqueness",
+  "20261001080000_google_ads_provider",
+  "20261001090000_google_ads_uniqueness",
+  "20261001100000_looker_studio_provider",
+  "20261001110000_looker_studio_uniqueness",
+  "20261201010000_workspace_files"
+ ],
+ "restored_repo_sha256": {
+  "20260924010000_bluesky_oauth_encrypted_store": "a4984ca5021d13172199b2b72211b56acb27e647ce669b0ded67a0564d0aa3e9",
+  "20260924030000_google_business_independent_provider": "40b5b4e57a9e8e8d60070dad86cbd76bcd403908c7e2adef565681e8839d5a66",
+  "20261001010000_web_site_provider": "005786315d1260e1d12cc743fb9db4a7077977d33d101eafd66519057f031abd",
+  "20261001020000_web_site_uniqueness": "c2bc0d0ba89549ace1744ee8d59a7d2c860088090e8a9df71199be2538849d46",
+  "20261001030000_blog_provider": "e0311223a1ab64a31929576fde72bbfb2e5c3a92c6cbc943899989c022e405fe",
+  "20261001040000_blog_uniqueness": "f87b9701e22ea05943a33b2ca8893903a483b912a96d23916738c77df7dd9181",
+  "20261001050000_twitch_account_uniqueness": "f7601e2dad506e53f44b8ab5eae6111c8d2d48213bcf133e66a65709abe42de4",
+  "20261001060000_meta_ads_provider": "b4c4ab2127f8e200b323b12a86d9089350c777e0acf033ebac7e56d135dda5f3",
+  "20261001070000_meta_ads_uniqueness": "b9cdd5bb6f2038c077d4d28b81d1bda6e3a800d580fdc1c64195bbf693fdaadf",
+  "20261001080000_google_ads_provider": "72171375c219ee95ea4953678220ff1333eed90fbc7edc39e79d2b33121a90b2",
+  "20261001090000_google_ads_uniqueness": "76ae1ba562c4d747857235acdf28457245ac44a043a7c9b0b2e1e7e80012f954",
+  "20261001100000_looker_studio_provider": "38ec8a6de4856df243014605ff81f7217a2af22e6934139e5e3198cec3777298",
+  "20261001110000_looker_studio_uniqueness": "8ae6c8b8b5624ea122f20e85c9bf3f597f52d84fceea62ae64bdadefdb058964",
+  "20261201010000_workspace_files": "2e2a92dc5b3fbefd480918ffe6e1c601143789e6b034e0978b83252f7523863d"
+ }
 }

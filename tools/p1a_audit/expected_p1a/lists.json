@@ -37,21 +37,6 @@
   "20261001114000_takatak_phone_first_identity_authority",
   "20261001114500_takatak_phone_identity_update_trigger"
  ],
- "prod_only": [
-  "20260924010000_bluesky_oauth_encrypted_store",
-  "20260924030000_google_business_independent_provider",
-  "20261001010000_web_site_provider",
-  "20261001020000_web_site_uniqueness",
-  "20261001030000_blog_provider",
-  "20261001040000_blog_uniqueness",
-  "20261001050000_twitch_account_uniqueness",
-  "20261001060000_meta_ads_provider",
-  "20261001070000_meta_ads_uniqueness",
-  "20261001080000_google_ads_provider",
-  "20261001090000_google_ads_uniqueness",
-  "20261001100000_looker_studio_provider",
-  "20261001110000_looker_studio_uniqueness"
- ],
  "approved": [
   "20261003062000_hockey_membership_foundation",
   "20261003063500_hockey_parent_team_preferences",
@@ -86,7 +71,8 @@
   "20261009100000_ai_provider_key_store",
   "20261010051000_integration_request_nonces",
   "20261010100000_revers_product_access",
-  "20261206190000_growth_experiments_p1"
+  "20261206190000_growth_experiments_p1",
+  "20261212141500_emploidirect_manage_employment"
  ],
  "repo": [
   "20260710075404_phase4_core_schema",
@@ -236,9 +222,26 @@
   "20261116080000_ai_file_organizer_filing_proposals",
   "20261127070000_social_smartlinks",
   "20261127080000_member_brand_access",
-  "20261206190000_growth_experiments_p1"
+  "20261206190000_growth_experiments_p1",
+  "20261212141500_emploidirect_manage_employment"
  ],
- "source_sha": "d8df45db7059afe4b257b29bb9b797d7f353ed0c",
+ "source_sha": "4fdfd0723b57751f3cc34d5e787a557bf2860827",
+ "source_ref": "takatak-v1 main 4fdfd072 (2026-12-16)",
+ "prod_only": [
+  "20260924010000_bluesky_oauth_encrypted_store",
+  "20260924030000_google_business_independent_provider",
+  "20261001010000_web_site_provider",
+  "20261001020000_web_site_uniqueness",
+  "20261001030000_blog_provider",
+  "20261001040000_blog_uniqueness",
+  "20261001050000_twitch_account_uniqueness",
+  "20261001060000_meta_ads_provider",
+  "20261001070000_meta_ads_uniqueness",
+  "20261001080000_google_ads_provider",
+  "20261001090000_google_ads_uniqueness",
+  "20261001100000_looker_studio_provider",
+  "20261001110000_looker_studio_uniqueness"
+ ],
  "prod_only_repo_sha256": {
   "20260924010000_bluesky_oauth_encrypted_store": "a4984ca5021d13172199b2b72211b56acb27e647ce669b0ded67a0564d0aa3e9",
   "20260924030000_google_business_independent_provider": "40b5b4e57a9e8e8d60070dad86cbd76bcd403908c7e2adef565681e8839d5a66",

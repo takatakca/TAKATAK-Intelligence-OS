@@ -1,10 +1,10 @@
 -- TAKATAK V1 — P1a PRE-FLIGHT (READ-ONLY): would the production reconcile audit pass, and can
 -- migration 20261206190000_growth_experiments_p1 run cleanly?
--- Source lists: takatak-v1 main d8df45db7059afe4b257b29bb9b797d7f353ed0c (scripts/reconcile-production-migrations.mjs, prisma/migrations).
+-- Source lists: takatak-v1 main 4fdfd0723b57751f3cc34d5e787a557bf2860827 (scripts/reconcile-production-migrations.mjs, prisma/migrations).
 -- One SELECT statement. It reads the system catalog, public._prisma_migrations and
 -- supabase_migrations.schema_migrations only. It writes nothing, reads no customer row, needs no secret.
 -- Where: Supabase SQL editor of the production project (ref pcjfahhlozsseqqevimi).
--- Prepared 2026-12-12 by Taktak (TAKATAK-Intelligence-OS docs/P1A_UNBLOCK_CHECKLIST.md). First row = verdict.
+-- Prepared 2026-12-12, regenerated 2026-12-16 by Taktak (TAKATAK-Intelligence-OS docs/P1A_UNBLOCK_CHECKLIST.md). First row = verdict.
 with
 repo(name) as (values
     ('20260710075404_phase4_core_schema'),
@@ -154,7 +154,8 @@ repo(name) as (values
     ('20261116080000_ai_file_organizer_filing_proposals'),
     ('20261127070000_social_smartlinks'),
     ('20261127080000_member_brand_access'),
-    ('20261206190000_growth_experiments_p1')),
+    ('20261206190000_growth_experiments_p1'),
+    ('20261212141500_emploidirect_manage_employment')),
 approved(name) as (values
     ('20261003062000_hockey_membership_foundation'),
     ('20261003063500_hockey_parent_team_preferences'),
@@ -189,7 +190,8 @@ approved(name) as (values
     ('20261009100000_ai_provider_key_store'),
     ('20261010051000_integration_request_nonces'),
     ('20261010100000_revers_product_access'),
-    ('20261206190000_growth_experiments_p1')),
+    ('20261206190000_growth_experiments_p1'),
+    ('20261212141500_emploidirect_manage_employment')),
 reconcile(name) as (values
     ('20260930164500_add_rentauto_vertical_enums'),
     ('20260930171000_create_rentauto_domain_foundation'),

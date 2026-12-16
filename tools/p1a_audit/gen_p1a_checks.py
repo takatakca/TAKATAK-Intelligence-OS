@@ -3,10 +3,12 @@
   docs/sql/p1a_postapply_verify_readonly.sql (after apply: runbook section 4, step 6)
 Inputs (tools/p1a_audit/expected_p1a/):
   lists.json  - migration lists read from takatak-v1 scripts/reconcile-production-migrations.mjs and prisma/migrations
-  lists_after_pr575.json - the same lists at takatak-v1 PR #575 head, whose gate replaces
-                KNOWN_PRODUCTION_ONLY_MIGRATIONS with scripts/restored-production-migrations.mjs
+  lists_after_pr594.json - the same lists for main with takatak-v1 PR #594 merged (its gate replaces
+                KNOWN_PRODUCTION_ONLY_MIGRATIONS with scripts/restored-production-migrations.mjs)
+  Both files come from extract_lists.py.
 Usage: gen_p1a_checks.py                      -> both checks from lists.json (main gate)
        gen_p1a_checks.py LISTS OUT.sql        -> pre-flight only, from expected_p1a/LISTS.json, into docs/sql/OUT.sql
+                                                 (e.g. lists_after_pr594 p1a_preflight_readonly_after_pr594.sql)
   *.json      - P1a objects taken from a local database built from the P1a migration file (run_p1a_local_test.sh)
 Signed: Taktak."""
 import json, os, sys
@@ -32,7 +34,7 @@ LISTS = sys.argv[1] if len(sys.argv) > 1 else "lists"
 PRE_OUT = sys.argv[2] if len(sys.argv) > 2 else None
 L = load(LISTS)
 # "prod_only": main d8df45db, KNOWN_PRODUCTION_ONLY_MIGRATIONS exemption list.
-# "restored": takatak-v1 PR #575, each restored file needs exactly one finished Prisma row with the same SHA-256.
+# "restored": takatak-v1 PR #594 (successor of #575), each restored file needs exactly one finished Prisma row with the same SHA-256.
 GATE = L.get("gate", "prod_only")
 assert GATE in ("prod_only", "restored")
 cols, idx, con, types, funcs, trigs = (load(n) for n in ("cols", "idx", "con", "types", "funcs", "trigs"))
@@ -44,7 +46,7 @@ blocking_row = "20261007190000_customer_intelligence_foundation"
 sites_mig = "20261009020000_growth_analytics_and_conversations"  # creates analytics_sites
 assert p1a in L["approved"] and all(a in L["repo"] for a in L["approved"])
 if GATE == "restored":
-    # PR #575 gate: verifyRestoredHistory() — one finished row per restored file, checksum = SHA-256 of the file.
+    # PR #594 gate: verifyRestoredHistory() — one finished row per restored file, checksum = SHA-256 of the file.
     restored = sorted(L["restored"])
     sha = L["restored_repo_sha256"]
     assert not L["prod_only"] and all(n in L["repo"] and n in sha for n in restored)
@@ -57,12 +59,13 @@ HEADER = """-- Source lists: takatak-v1 main {sha} (scripts/reconcile-production
 -- One SELECT statement. It reads the system catalog, public._prisma_migrations and
 -- supabase_migrations.schema_migrations only. It writes nothing, reads no customer row, needs no secret.
 -- Where: Supabase SQL editor of the production project (ref pcjfahhlozsseqqevimi).
--- Prepared 2026-12-12 by Taktak (TAKATAK-Intelligence-OS docs/P1A_UNBLOCK_CHECKLIST.md). First row = verdict.
+-- Prepared 2026-12-12, regenerated 2026-12-16 by Taktak (TAKATAK-Intelligence-OS docs/P1A_UNBLOCK_CHECKLIST.md). First row = verdict.
 """.format(sha=L["source_sha"])
 if GATE == "restored":
-    HEADER = HEADER.replace("-- Source lists: takatak-v1 main", "-- Source lists: takatak-v1 PR #575 head", 1) + (
-        "-- Gate: scripts/restored-production-migrations.mjs (PR #575). Run this file only once PR #575 is merged;\n"
-        "-- before that, use docs/sql/p1a_preflight_readonly.sql (KNOWN_PRODUCTION_ONLY_MIGRATIONS gate).\n")
+    HEADER = HEADER.replace("-- Source lists: takatak-v1 main", "-- Source lists: takatak-v1", 1) + (
+        "-- Source: " + L.get("source_ref", "takatak-v1 PR #594") + "\n"
+        "-- Gate: scripts/restored-production-migrations.mjs (PR #594, successor of #575). Run this file only once\n"
+        "-- PR #594 is merged; before that, use docs/sql/p1a_preflight_readonly.sql (KNOWN_PRODUCTION_ONLY_MIGRATIONS gate).\n")
 
 PROD_ONLY_GUARDS = """  select 'repository', count(*)::text || ' production-only migration folder(s) present in prisma/migrations',
          'BLOCKER: the script stops at its "reappeared locally" guard (lines 211-216). Fix in a reviewed PR after the checksum rows below match: remove these names from KNOWN_PRODUCTION_ONLY_MIGRATIONS.'

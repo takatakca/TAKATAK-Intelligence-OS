@@ -1,6 +1,6 @@
 # P1a unblock — settle `20261007190000_customer_intelligence_foundation` (checklist)
 
-Prepared **2026-12-11 22:42 UTC by Taktak**. This checklist turns runbook §4c, step 1 ("read-only first: compare what that migration creates with what already exists in production"), into a single query whose result says which of the two allowed resolutions is safe. No agent has run it against production.
+Prepared **2026-12-11 22:42 UTC by Taktak**; latest update 2026-12-16 16:30 UTC (row settled, see below). This checklist turns runbook §4c, step 1 ("read-only first: compare what that migration creates with what already exists in production"), into a single query whose result says which of the two allowed resolutions is safe. No agent has run it against production.
 
 ## Where things stand (re-checked 2026-12-11 22:40 UTC)
 
@@ -11,6 +11,44 @@ Prepared **2026-12-11 22:42 UTC by Taktak**. This checklist turns runbook §4c, 
 - **Authority:** `docs/INSTRUCTIONS-MATT.md` §12 in takatak-v1 says "Migrations = toujours oui, ne plus jamais demander (2026-12-08)".
   - The safety rules still apply: take a verified backup first, settle only this one row, never run `--applied` in bulk, and never force `migrate deploy`.
   - This session was ordered on 2026-12-11 at 17:34 EST not to touch production. So it prepared and tested the check, and stopped there.
+
+## Update 2026-12-16 16:30 UTC (Taktak) — the `20261007190000` row is settled; one repository blocker is left
+
+**The stuck row is settled.** takatak-v1 PR #598 (merged 2026-12-13 04:55 UTC) fixed the one-shot workflow "Resolve TAKATAK customer intelligence baseline" (`.github/workflows/resolve-customer-intelligence-baseline.yml`). The merge triggered it right away (run 49069017410). Its log says:
+- "Fingerprint matches exactly; resolving only 20261007190000_customer_intelligence_foundation."
+- "Migration 20261007190000_customer_intelligence_foundation marked as applied."
+- "BASELINE PASS. No migration SQL or EMPLOIDIRECT enum was applied."
+
+A second run on 2026-12-14 (49291628951) logged "Already reconciled; fingerprint still matches." No production reconcile run has happened since 2026-12-12 20:56 UTC (49025229024, stopped by a guard).
+
+**What is left for P1a** (re-checked on takatak-v1 `main` `4fdfd072`):
+- **Repository gate.** `main` still has `KNOWN_PRODUCTION_ONLY_MIGRATIONS` together with the 13 restored folders. `20261201010000_workspace_files` is applied in production but has no folder on `main`. The next audit stops at both.
+- **The fix is draft PR #594**, successor of #575 (`fix/restore-migrations-575-main-9ab5e0cc`, head `2c1539c4`).
+  - Its restored-list module and `workspace_files` file are identical to #575's.
+  - It keeps the EMPLOIDIRECT approval that `main` added.
+  - GitHub reports it `mergeable=clean` against `main`, and its exact-head CI is green (12-13). The PR is still a draft.
+- **Checked here on 2026-12-16, without production access:**
+  - #594 merges into `main` `4fdfd072` without conflict (local merge, not pushed).
+  - On that merge, `verify-production-migration-normalization.mjs` passes and both scripts pass `node --check`.
+  - The P1a migration file is unchanged since `d8df45db`.
+- **What merging #594 triggers.** Merging it starts the production reconcile workflow in **audit** mode only (push trigger). Applying the train needs a manual `workflow_dispatch` with `apply=true` and the project ref typed in.
+- **The apply train now holds two approved migrations:** `20261206190000_growth_experiments_p1` and `20261212141500_emploidirect_manage_employment`. The resolver did not apply the second one.
+
+**Which pre-flight to run now.** Both are read-only, regenerated from `main` `4fdfd072` with [`tools/p1a_audit/extract_lists.py`](../tools/p1a_audit/extract_lists.py). The extractor reproduces the old `d8df45db` lists exactly.
+
+| takatak-v1 `main` | File | Expected on today's production |
+| --- | --- | --- |
+| Before #594 is merged | [`docs/sql/p1a_preflight_readonly.sql`](sql/p1a_preflight_readonly.sql) | `NOT READY: 2 blocker(s)`: the 13 folders, and `workspace_files` applied but missing from the repository |
+| After #594 is merged | [`docs/sql/p1a_preflight_readonly_after_pr594.sql`](sql/p1a_preflight_readonly_after_pr594.sql) | `READY` if the 14 checksums match, as #575's author reported on 12-12 |
+
+These replace `p1a_preflight_readonly_after_pr575.sql`, which was removed because #594 supersedes #575. Local tests: 25 checks pass. They include today's production state as reported in the notes: the row settled, two older rolled-back attempts, and `workspace_files` applied. That state gives 2 blockers on the main gate and `READY` on the #594 gate.
+
+**Order, updated** (owner, or a session allowed to change production):
+1. Mark #594 ready and merge it.
+2. Run the after-#594 pre-flight. It must say `READY`, and the automatic audit must pass.
+3. Dispatch the reconcile workflow with `apply=true`, after a verified backup.
+4. Run [`p1a_postapply_verify_readonly.sql`](sql/p1a_postapply_verify_readonly.sql). It must say `VERIFIED`.
+5. Merge #554.
 
 ## Update 2026-12-12 05:03 UTC (Taktak) — takatak-v1 PR #575 handles the second blocker; which pre-flight to run
 

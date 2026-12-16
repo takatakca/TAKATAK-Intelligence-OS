@@ -2,7 +2,31 @@
 
 Prepared 2026-12-06 by **Taktak**. Names only: no secret value, token, password or database URL belongs in this public repository, in an issue, or on the agent board.
 
-## 0. Current verified state (re-checked 2026-12-11 22:40 UTC, Taktak)
+## 0. Current verified state (re-checked 2026-12-16 16:25 UTC, Taktak)
+
+| Item | Value | Evidence |
+| --- | --- | --- |
+| V1 `main` | `4fdfd0723b57751f3cc34d5e787a557bf2860827` (#659, 16:06 UTC). Many merges since 2026-12-12, by Matt's other agents. | GitHub API |
+| Served release | `2edf5a30` (#656, 15:27 UTC). A Coolify production deploy of `4fdfd072` was in progress at 16:25 UTC (run 49843500974, step "Follow Coolify deployment UUID to terminal state"). | `/api/release` 200; GUARDIAN 49844926512 (16:21 UTC): 11/11; `/api/health/ready` 200 |
+| Deploy validation fix (was #553) | #553 was closed without merge on 2026-12-16 at 16:13 UTC. It is superseded by draft #578, which contains its head plus an opt-in and fresh-SHA guard; #578 is `dirty`. The selection fix itself reached `main` separately through #643 (merged 12:35 UTC). | PR API |
+| Health-check fix #572 | Merged 2026-12-15 07:10 UTC. Still open from the memo: the owner checks Coolify's own health-check setting. | PR API; [decision memo](decisions/2026-12-11_PR572_HEALTHCHECK_DECISION.md) |
+| Row `20261007190000` | **Settled.** The baseline resolver checked the exact schema fingerprint and marked only this migration applied on 2026-12-13 at 04:55 UTC (run 49069017410). A run on 2026-12-14 (49291628951) logged "Already reconciled". | Actions logs |
+| P1a migration `20261206190000_growth_experiments_p1` | **Not applied.** The repository gate still blocks it: 13 production-only folders, plus `workspace_files` applied but missing. The fix is draft **#594** (successor of #575): CI green, `mergeable=clean`, and it merges cleanly into `4fdfd072` with its verification passing (local simulation). Read-only pre-flights are regenerated for today's `main`: expect `NOT READY: 2` before #594 and `READY` after it ([checklist](P1A_UNBLOCK_CHECKLIST.md)). | Local tests 25/25 |
+| EMPLOIDIRECT migration | `20261212141500_emploidirect_manage_employment` is approved on `main` and still pending in production. It will run in the same apply train as P1a. | reconcile script; resolver log |
+| P1b + P2a | **Draft #554**: the WORKLOG-only conflict was resolved on 2026-12-16 by merging `main` (no force-push, code unchanged), new head `2bf34a2a`, `mergeable=clean`. Its exact-head CI was running at 16:25 UTC. | PR API |
+| P2 | Unchanged. The counsel package is ready ([`P2_COUNSEL_PACKAGE.md`](P2_COUNSEL_PACKAGE.md)); decision `c21b8869` is not confirmed by Matt. | — |
+| Old site (takatak repo `7e97878`) | `/signup/` → `https://takatak.ca/register` (200), re-verified at 16:26 UTC. | Firecrawl, no cache |
+
+Order of operations (owner, or a session allowed to change production — this session is not):
+1. Mark #594 ready and merge it. This also starts an automatic production **audit** (read-only).
+2. Run `docs/sql/p1a_preflight_readonly_after_pr594.sql`. It must say `READY`.
+3. Dispatch "Reconcile TAKATAK production migrations" with `apply=true`, after a verified backup. This applies P1a and EMPLOIDIRECT.
+4. Run `docs/sql/p1a_postapply_verify_readonly.sql`. It must say `VERIFIED`.
+5. Merge #554 once its exact-head CI is green (flag OFF), then set `TAKATAK_EXPERIMENTS_MANAGER=on` and verify it (§5).
+6. Get the P2 counsel review before any enrolment.
+7. Separate owner decision: #578 (deploy opt-in and fresh-SHA guard, `dirty`).
+
+## 0 (2026-12-11, historical). Verified state (re-checked 2026-12-11 22:40 UTC, Taktak)
 
 | Item | Value | Evidence |
 | --- | --- | --- |

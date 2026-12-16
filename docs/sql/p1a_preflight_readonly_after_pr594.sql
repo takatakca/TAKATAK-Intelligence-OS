@@ -1,12 +1,13 @@
 -- TAKATAK V1 — P1a PRE-FLIGHT (READ-ONLY): would the production reconcile audit pass, and can
 -- migration 20261206190000_growth_experiments_p1 run cleanly?
--- Source lists: takatak-v1 PR #575 head b07968b04de2cb3f6c912cc4a64b5ba23c10541c (scripts/reconcile-production-migrations.mjs, prisma/migrations).
+-- Source lists: takatak-v1 f2202476e7f5f014f3c867d6ed54549a688947f0 (scripts/reconcile-production-migrations.mjs, prisma/migrations).
 -- One SELECT statement. It reads the system catalog, public._prisma_migrations and
 -- supabase_migrations.schema_migrations only. It writes nothing, reads no customer row, needs no secret.
 -- Where: Supabase SQL editor of the production project (ref pcjfahhlozsseqqevimi).
--- Prepared 2026-12-12 by Taktak (TAKATAK-Intelligence-OS docs/P1A_UNBLOCK_CHECKLIST.md). First row = verdict.
--- Gate: scripts/restored-production-migrations.mjs (PR #575). Run this file only once PR #575 is merged;
--- before that, use docs/sql/p1a_preflight_readonly.sql (KNOWN_PRODUCTION_ONLY_MIGRATIONS gate).
+-- Prepared 2026-12-12, regenerated 2026-12-16 by Taktak (TAKATAK-Intelligence-OS docs/P1A_UNBLOCK_CHECKLIST.md). First row = verdict.
+-- Source: takatak-v1 main 4fdfd072 with PR #594 head 2c1539c4 merged locally (simulation, not pushed)
+-- Gate: scripts/restored-production-migrations.mjs (PR #594, successor of #575). Run this file only once
+-- PR #594 is merged; before that, use docs/sql/p1a_preflight_readonly.sql (KNOWN_PRODUCTION_ONLY_MIGRATIONS gate).
 with
 repo(name) as (values
     ('20260710075404_phase4_core_schema'),
@@ -157,7 +158,8 @@ repo(name) as (values
     ('20261127070000_social_smartlinks'),
     ('20261127080000_member_brand_access'),
     ('20261201010000_workspace_files'),
-    ('20261206190000_growth_experiments_p1')),
+    ('20261206190000_growth_experiments_p1'),
+    ('20261212141500_emploidirect_manage_employment')),
 approved(name) as (values
     ('20261003062000_hockey_membership_foundation'),
     ('20261003063500_hockey_parent_team_preferences'),
@@ -192,7 +194,8 @@ approved(name) as (values
     ('20261009100000_ai_provider_key_store'),
     ('20261010051000_integration_request_nonces'),
     ('20261010100000_revers_product_access'),
-    ('20261206190000_growth_experiments_p1')),
+    ('20261206190000_growth_experiments_p1'),
+    ('20261212141500_emploidirect_manage_employment')),
 reconcile(name) as (values
     ('20260930164500_add_rentauto_vertical_enums'),
     ('20260930171000_create_rentauto_domain_foundation'),
