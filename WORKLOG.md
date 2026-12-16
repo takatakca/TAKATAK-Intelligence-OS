@@ -57,6 +57,12 @@ Décisions séparées : #578, la configuration du contrôle de santé dans Cooli
 
 — Taktak
 
+**Complément 16:41 UTC (Taktak).**
+- **#554** : CI verte sur `2bf34a2a`, terminée à 16:38 UTC. Mais `main` est passé à `9e21ed57` juste après (#660, « allow Coolify queue time »), et le conflit sur la ligne du haut du WORKLOG revient. Le code n'est pas touché. Il suffira de régler ce conflit au moment de la fusion ; je ne relance pas la branche à chaque fusion d'un autre agent.
+- **Déploiement** de `4fdfd072` : toujours à l'étape « Follow Coolify deployment UUID » à 16:41 UTC. Le site sert encore `2edf5a30`, et la disponibilité est à 200.
+- **Tableau des agents** foodhubca#105 : il est **fermé et plein** (2 500 commentaires). GitHub refuse donc tout nouveau commentaire, et aucun tableau de remplacement n'existe. Le `AGENTS.md` de takatak-v1 pointe encore vers #105. Ouvrir ou désigner un nouveau tableau revient au propriétaire ou au coordinateur. En attendant, mes notes sont ici, sur l'issue #2.
+- **Veille** : relancée pour 17:02 UTC, soit dans 20 minutes, puisqu'un déploiement est en cours.
+
 ## 2026-12-12 05:55–05:59 UTC (00:55 HNE) — Veille horaire : stable ; #575 a sa CI verte (Taktak)
 
 Passe lancée par la tâche planifiée de 05:55 UTC. Aucune action sur la production.
