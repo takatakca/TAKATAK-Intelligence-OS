@@ -1,5 +1,27 @@
 # TAKATAK Intelligence OS — worklog
 
+## ⚠️ 2026-12-16 17:18 UTC (12:18 HNE) — takatak.ca en panne : page 503 de Coolify (Taktak)
+
+**Constat** (lecture seule, Firecrawl sans cache, et GUARDIAN) :
+- **17:17:10 UTC** : GUARDIAN 49857006831 passe 11/11, version servie `2edf5a30`. `/api/health/ready` répond 200 (vers 17:16).
+- **À partir d'environ 17:18 UTC**, la page « Site not available — Served by Coolify » répond **503** sur :
+  - `/api/health/ready` (17:18 et 17:19) ;
+  - `https://takatak.ca/` (17:20) ;
+  - la redirection de l'ancien site `/invoices/`, qui aboutit à `takatak.ca/dashboard/invoices/` (503, 17:18).
+- **GUARDIAN 49857512668**, vérifié à 17:19:22 UTC : **échec, 3/11**. En échec :
+  - `apex_liveness`, `apex_ready` (503) et `apex_release` (en-tête de version absent) ;
+  - `login_page` (503), `www_http` (503), `lead_intake` (503) ;
+  - `dashboard_gate`, `apex_certificate` et `login_language`.
+- **Ce qui coïncide** : le déploiement Coolify de `main` `9e21ed57` (#660) est toujours à l'étape « Follow Coolify deployment UUID » (run 49850037156, lancé à 16:44 UTC). La panne ressemble à un échange de conteneur dans Coolify. **La cause n'est pas établie.**
+
+**Rien n'a été fait en production** : ni relance, ni annulation, ni redéploiement, ni retour arrière. Ce n'est pas autorisé dans cette session.
+
+**À Matt ou à l'opérateur Coolify** : journal du déploiement Coolify de `9e21ed57`, état et contrôle de santé du conteneur, routage Traefik. Revenir à `2edf5a30` si le nouveau conteneur ne démarre pas.
+
+**Suite** : je recontrôle toutes les 20 minutes tant que la panne dure.
+
+— Taktak
+
 ## 2026-12-16 16:52–16:57 UTC (11:52 HNE) — Revérification en lecture seule : déploiement, version servie, #594, #554 (Taktak)
 
 Demandée par le superviseur de flotte à 11:45 HNE. Lecture seule.
