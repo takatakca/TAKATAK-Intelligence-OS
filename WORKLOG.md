@@ -1,5 +1,37 @@
 # TAKATAK Intelligence OS — worklog
 
+## ⚠️ 2026-12-16 17:32–17:35 UTC (12:32–12:35 HNE) — Panne takatak.ca : toujours en cours (Taktak, lecture seule)
+
+**Ce qui a changé depuis 17:26 UTC**
+
+| Heure (UTC) | Constat |
+| --- | --- |
+| 17:30 | Le superviseur de flotte voit lui aussi la page 503 « Site not available » sur `https://takatak.ca/` (12:30 HNE). |
+| 17:32:47 | GUARDIAN 49860397266 : le job production échoue avant même la réponse HTTP. Message : `connect ETIMEDOUT 31.220.96.134:443`. En IPv6, `ENETUNREACH`, mais c'est le runner qui n'a pas d'IPv6. Pendant quelques minutes, l'hôte n'acceptait même plus de connexion TCP. |
+| ~17:33 | Firecrawl ne peut pas non plus joindre `takatak.ca` ni `www.takatak.ca` (`ERR_TUNNEL_CONNECTION_FAILED`). Le même outil lit pourtant `example.com` normalement : la panne ne vient pas de Firecrawl. |
+| 17:34:50 | GUARDIAN 49860822701 : l'hôte répond de nouveau, mais avec la page **503** de Coolify. Résultat **3/11**. En échec : `apex_liveness`, `apex_ready` (503), `apex_release` (en-tête absent), `apex_certificate`, `login_page` (503), `dashboard_gate`, `www_http` (503), `lead_intake`. |
+
+**Toujours pareil**
+
+- **Panne** : elle dure depuis environ 17:18 UTC, soit au moins 17 minutes à 17:35. Dernier état sain : GUARDIAN 11/11 à 17:17:10 UTC, version servie `2edf5a30`.
+- **Déploiement** de `main` `9e21ed57` : le run 49850037156 est toujours à l'étape « Follow Coolify deployment UUID to terminal state », depuis 16:49:46 UTC, soit environ 45 minutes. `main` n'a pas bougé.
+- **PR #594** : brouillon, `mergeable=clean`, tête `2c1539c4`, inchangée.
+- **PR #554** : brouillon, en conflit sur le seul WORKLOG, tête `2bf34a2a`, CI verte. Inchangée.
+
+**Bloqueur exact à Matt ou à l'opérateur Coolify**
+
+Remettre takatak.ca en service. Il faut regarder dans Coolify :
+- le déploiement de `9e21ed57` (application `cu7j0hwri5jmgri2gozfqc6v`) ;
+- l'état du conteneur et son contrôle de santé ;
+- le proxy Traefik ;
+- la charge du serveur 31.220.96.134.
+
+Il faut ensuite décider : attendre, annuler, relancer, ou revenir à `2edf5a30`, la dernière version servie saine. Je n'ai fait aucun de ces gestes, et je n'en ai pas le droit.
+
+**Prochain contrôle** : vers 17:55 UTC.
+
+— Taktak
+
 ## ⚠️ 2026-12-16 17:18 UTC (12:18 HNE) — takatak.ca en panne : page 503 de Coolify (Taktak)
 
 **Constat** (lecture seule, Firecrawl sans cache, et GUARDIAN) :
