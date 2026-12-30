@@ -40,3 +40,16 @@ tools/p1a_audit/run_p1a_local_test.sh /path/to/takatak-v1/prisma/migrations/2026
 Last run: 2026-12-16 16:20 UTC by Taktak, with the P1a migration file of `main` `4fdfd072` (unchanged since `d8df45db`). Result: `ALL P1a LOCAL CHECKS PASSED`.
 
 If `main` changes the migration lists or the reconcile script, refresh `expected_p1a/lists.json` first. Rebuild both lists with `extract_lists.py` when `main` or #594 changes: `python3 extract_lists.py <checkout> expected_p1a/lists.json`, and the same on a local merge of #594 into `main` for `lists_after_pr594.json`.
+
+## Offline regression tests
+
+Run `python3 tools/p1a_audit/test_fixtures.py -v` from the repository root
+with Python 3 and Git. The tests create a temporary checkout with synthetic
+migration metadata, exercise both ledger formats, check that a missing restored
+migration is rejected, and reproduce the four SQL snapshots byte for byte.
+They never connect to a database or execute the fixture JavaScript.
+
+This repository contains planning material and verification tools. The runtime
+lives in takatak-v1. Use the two PostgreSQL scripts above with the corresponding
+V1 migrations for database behavior. The offline suite cannot certify a live
+database or a deployed revision.
